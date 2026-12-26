@@ -543,6 +543,7 @@ async function checkStatus(){
     const eta = ui.eta && ui.eta[data.status];
     if (eta) text += "\n" + eta;
     if (data.msg) text += "\n" + data.msg;
+    if (data.tier && data.tier.includes("apply")) text += "\n" + ({ps:"📌 ثبت نام: صبر وکړئ، موږ به ستاسو CV او لېټر د ایمیل یا فورم له لارې ولېږو او ثبوت به درته راولېږو. که څه پاتې وي، په واټساپ اړیکه ونیسئ: 0782969523",fa:"📌 ثبت‌نام: صبر کنید، CV و نامه شما را با ایمیل یا فورم می‌فرستیم و ثبوت را برای تان می‌فرستیم. اگر چیزی ماند، در واتساپ تماس بگیرید: 0782969523",en:"📌 Application: please wait, we will send your CV and letter by email or form and send you the proof. If anything remains, contact on WhatsApp: 0782969523"}[curLang]);
     document.getElementById("st-note").textContent = text;
     const stage = STAGE[data.status] ?? 1;
     document.getElementById("st-bar").style.width = (stage/4*100) + "%";
