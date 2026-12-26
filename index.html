@@ -383,7 +383,11 @@ function showStatus(id){
 }
 function downloadFile(type){
   const url = API + "/file?id=" + encodeURIComponent(orderId) + "&type=" + type;
-  if (tg && tg.openLink) tg.openLink(url);
+  if (tg && tg.downloadFile) {
+    tg.downloadFile({url: url, file_name: "Easyjoob-CV." + type}, function(ok){
+      if (!ok && tg.openLink) tg.openLink(url);
+    });
+  } else if (tg && tg.openLink) tg.openLink(url);
   else window.open(url, "_blank");
 }
 async function checkStatus(){
