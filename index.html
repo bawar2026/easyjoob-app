@@ -164,7 +164,7 @@
 let lastScrollY = 0;
 window.addEventListener("scroll", () => {
   const y = window.scrollY;
-  const hide = y > 90 && y > lastScrollY;
+  const hide = Math.abs(y - lastScrollY) > 2;
   ["logo-bar","help-btn","bottom-nav"].forEach(id => {
     const el = document.getElementById(id);
     if (el) { el.style.transform = hide ? (id==="bottom-nav" ? "translateY(90px)" : "translateY(-80px)") : ""; el.style.opacity = hide ? "0" : "1"; }
