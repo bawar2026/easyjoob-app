@@ -113,8 +113,11 @@ en:{dir:"ltr",title:"Professional CV",sub:"Cover Letter • Job Application",pac
 };
 
 function act(data){
-  if (tg && tg.initData) { tg.sendData(JSON.stringify(data)); }
-  else { location.href = "https://t.me/easyjoob2026bot"; }
+  const payload = data.a === "tier" ? `tier-${data.tier}-${data.lang}`
+                                    : `sample-${data.n}-${data.lang}`;
+  const link = "https://t.me/easyjoob2026bot?start=" + payload;
+  if (tg && tg.initData) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 300); }
+  else { location.href = link; }
 }
 function render(lang){
   const t = T[lang];
