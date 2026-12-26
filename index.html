@@ -106,6 +106,13 @@
   <div id="st-steps" style="font-size:14px;line-height:2"></div>
   <div class="note" id="st-timer" style="text-align:center;font-size:17px"></div>
   <div id="st-files"></div>
+  <div id="edit-box" style="display:none;margin-top:14px">
+    <div class="field"><label id="edit-label"></label>
+      <textarea id="edit-text" rows="3"></textarea></div>
+    <button class="submit" id="edit-send" onclick="sendEdit()"></button>
+    <p class="err" id="edit-err"></p>
+  </div>
+  <button class="back" style="margin-top:14px" id="edit-btn" onclick="toggleEdit()"></button>
   <button class="submit" id="st-refresh" onclick="checkStatus()"></button>
   <button class="back" style="margin-top:14px" id="st-home" onclick="showHome()"></button>
 </main>
@@ -196,7 +203,7 @@ const UI = {
      stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
      steps:["📝 فورمه ترلاسه شوه","💳 تادیه تایید شوه","🛠️ CV جوړېږي","🎉 چمتو دی"],
      eta:{payment_review:"⏱️ تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⏱️ CV معمولاً په ۱ تر ۲ ساعتونو کې چمتو کېږي",delivered:"",rejected:"",need_more:""},
-     waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
+     editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
      st:{payment_review:"⏳ سکرین شاټ مو ترلاسه شو. تادیه تاییدېږي، لږ انتظار وکړه.",
          form_received:"⏳ فورمه مو ترلاسه شوه. لږ انتظار وکړه.",
          approved:"✅ تادیه تایید شوه! CV مو جوړېږي، لږ انتظار وکړه.",
@@ -214,7 +221,7 @@ const UI = {
      stTitle:"🧾 سفارش شما", refresh:"🔄 حالت را ببین", home:"⬅ صفحه اول",
      steps:["📝 فورم رسید","💳 پرداخت تایید شد","🛠️ CV ساخته می‌شود","🎉 آماده است"],
      eta:{payment_review:"⏱️ پرداخت معمولاً در ۳۰ دقیقه تایید می‌شود",form_received:"⏱️ کمی صبر کنید",approved:"⏱️ CV معمولاً در ۱ تا ۲ ساعت آماده می‌شود",delivered:"",rejected:"",need_more:""},
-     waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
+     editBtn:"✏️ ویرایش می‌خواهم", editLabel:"چه تغییری می‌خواهی؟ بنویس", editSend:"✅ بفرست", editDone:"✅ درخواست فرستاده شد، CV اصلاح می‌شود.", waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
      st:{payment_review:"⏳ اسکرین‌شات رسید. پرداخت بررسی می‌شود، کمی صبر کن.",
          form_received:"⏳ فورم رسید. کمی صبر کن.",
          approved:"✅ پرداخت تایید شد! CV ساخته می‌شود، کمی صبر کن.",
@@ -232,7 +239,7 @@ const UI = {
      stTitle:"🧾 Your order", refresh:"🔄 Check status", home:"⬅ Home",
      steps:["📝 Form received","💳 Payment approved","🛠️ CV being made","🎉 Ready"],
      eta:{payment_review:"⏱️ Payment is usually approved within 30 minutes",form_received:"⏱️ Please wait a little",approved:"⏱️ Your CV is usually ready within 1-2 hours",delivered:"",rejected:"",need_more:""},
-     waited:"Time passed", min:"min", sec:"sec", hour:"hr",
+     editBtn:"✏️ Request an edit", editLabel:"What change do you want? Write it", editSend:"✅ Send", editDone:"✅ Request sent, your CV will be fixed.", waited:"Time passed", min:"min", sec:"sec", hour:"hr",
      st:{payment_review:"⏳ Screenshot received. Payment is being checked, please wait.",
          form_received:"⏳ Form received. Please wait.",
          approved:"✅ Payment approved! Your CV is being made, please wait.",
@@ -372,6 +379,11 @@ function showStatus(id){
   document.getElementById("st-title").textContent = ui.stTitle;
   document.getElementById("st-refresh").textContent = ui.refresh;
   document.getElementById("st-home").textContent = ui.home;
+  document.getElementById("edit-btn").textContent = ui.editBtn;
+  document.getElementById("edit-label").textContent = ui.editLabel;
+  document.getElementById("edit-send").textContent = ui.editSend;
+  document.getElementById("edit-box").style.display = "none";
+  document.getElementById("edit-err").textContent = "";
   ["formview","payview"].forEach(v => document.getElementById(v).style.display = "none");
   document.querySelector("main").style.display = "none";
   document.getElementById("statusview").style.display = "";
@@ -389,6 +401,26 @@ function downloadFile(type){
     });
   } else if (tg && tg.openLink) tg.openLink(url);
   else window.open(url, "_blank");
+}
+function toggleEdit(){
+  const box = document.getElementById("edit-box");
+  box.style.display = box.style.display === "none" ? "" : "none";
+}
+async function sendEdit(){
+  const ui = UI[curLang];
+  const text = document.getElementById("edit-text").value.trim();
+  if (!text) return;
+  try {
+    const r = await fetch(API + "/edit", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({id: orderId, text})});
+    const data = await r.json();
+    if (data.ok) {
+      document.getElementById("edit-err").textContent = ui.editDone;
+      document.getElementById("edit-text").value = "";
+      checkStatus();
+    }
+  } catch(e) {}
 }
 async function checkStatus(){
   const ui = UI[curLang];
