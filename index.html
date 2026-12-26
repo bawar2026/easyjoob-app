@@ -65,7 +65,7 @@
 <div id="logo-bar" style="position:fixed;top:10px;inset-inline-start:12px;z-index:50;transition:transform .35s,opacity .35s">
   <img src="logo.jpg" style="width:44px;height:44px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.35)">
 </div>
-<button id="help-btn" onclick="showHelp()" style="position:fixed;top:12px;inset-inline-end:12px;z-index:50;border:0;border-radius:99px;padding:10px 14px;background:#ff8a3d;color:#fff;font-weight:700;font-size:14px;transition:transform .35s,opacity .35s">❓ مرسته</button>
+<button id="help-btn" onclick="toggleHelp()" style="position:fixed;top:12px;inset-inline-end:12px;z-index:50;border:0;border-radius:99px;padding:10px 14px;background:#ff8a3d;color:#fff;font-weight:700;font-size:14px;transition:transform .35s,opacity .35s">❓ مرسته</button>
 <main id="helpview" style="display:none;padding-top:64px">
   <button class="back" onclick="showHome()">⬅</button>
   <h2 id="help-title"></h2>
@@ -82,14 +82,18 @@
   </div>
 </header>
 <main style="padding-top:64px">
+  <section id="tab-packs">
   <h2 id="t-packs">📦 پیکجونه</h2>
   <div id="packs"></div>
-
+  </section>
+  <section id="tab-samples" style="display:none">
   <h2 id="t-samples">👀 نمونې وګوره</h2>
   <div class="samples" id="samples"></div>
-
+  </section>
+  <section id="tab-how" style="display:none">
   <h2 id="t-how">✅ څنګه کار کوي؟</h2>
   <div class="steps" id="steps"></div>
+  </section>
 
   <div class="pay" id="pay"></div>
   <footer>Easyjoob.com<br><span id="t-foot">هره ورځ نوې دندې په ټیلیګرام چینل کې</span><br>@Easyjoob2026</footer>
@@ -143,6 +147,8 @@ window.addEventListener("scroll", () => {
     if (el) { el.style.transform = hide ? "translateY(-80px)" : ""; el.style.opacity = hide ? "0" : "1"; }
   });
   lastScrollY = y;
+  const hv = document.getElementById("helpview");
+  if (hv && hv.style.display !== "none" && y > 120) showHome();
 }, {passive:true});
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
@@ -269,6 +275,21 @@ const UI = {
          rejected:"❌ Payment was not approved. Contact on WhatsApp: 0782969523",
          need_more:"⏳ Your form is saved."}}};
 let curLang = "ps", curTier = null;
+function showTab(tab){
+  ["packs","samples","how"].forEach(t => {
+    document.getElementById("tab-" + t).style.display = t === tab ? "" : "none";
+  });
+  document.querySelectorAll("#bottom-nav [data-tab]").forEach(b =>
+    b.style.color = b.dataset.tab === tab ? "#ffb03d" : "#fff");
+  document.getElementById("helpview").style.display = "none";
+  document.querySelector("main").style.display = "";
+  window.scrollTo(0,0);
+}
+function toggleHelp(){
+  const hv = document.getElementById("helpview");
+  if (hv.style.display !== "none") { showHome(); return; }
+  showHelp();
+}
 function showHelp(){
   const ui = UI[curLang];
   document.getElementById("help-title").textContent = ui.helpTitle;
@@ -512,6 +533,11 @@ function render(lang){
   document.getElementById("t-how").textContent = t.how;
   document.getElementById("t-foot").textContent = t.foot;
   document.getElementById("help-btn").textContent = UI[lang].help;
+  const NAV = {ps:["پکیجونه","نمونې","څنګه کار کوي","مرسته"],fa:["پکیج‌ها","نمونه‌ها","چطور کار می‌کند","کمک"],en:["Packages","Samples","How it works","Help"]}[lang];
+  document.getElementById("nav-packs").textContent = NAV[0];
+  document.getElementById("nav-samples").textContent = NAV[1];
+  document.getElementById("nav-how").textContent = NAV[2];
+  document.getElementById("nav-help").textContent = NAV[3];
   document.querySelectorAll(".langs button").forEach(b =>
     b.classList.toggle("on", b.dataset.lang === lang));
   document.getElementById("packs").innerHTML = t.cards.map(c =>
@@ -536,5 +562,11 @@ document.querySelectorAll(".langs button").forEach(b =>
 const startLang = new URLSearchParams(location.search).get("lang");
 render(T[startLang] ? startLang : "ps");
 </script>
+<nav id="bottom-nav" style="position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
+  <button data-tab="packs" onclick="showTab('packs')" style="flex:1;background:none;border:0;color:#ffb03d;font-size:13px;font-weight:700">📦<br><span id="nav-packs">پکیجونه</span></button>
+  <button data-tab="samples" onclick="showTab('samples')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">👀<br><span id="nav-samples">نمونې</span></button>
+  <button data-tab="how" onclick="showTab('how')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">✅<br><span id="nav-how">څنګه کار کوي</span></button>
+  <button onclick="toggleHelp()" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">❓<br><span id="nav-help">مرسته</span></button>
+</nav>
 </body>
 </html>
