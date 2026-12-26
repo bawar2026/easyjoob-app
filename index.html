@@ -95,7 +95,13 @@
   <div class="steps" id="steps"></div>
   </section>
 
-  <div class="pay" id="pay"></div>
+  <h2 id="t-designs">🎨 ډیزاینونه</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <img src="design1.jpg" onclick="act({a:'sample',n:1,lang:curLang})" style="width:100%;border-radius:14px;cursor:pointer">
+    <img src="design2.jpg" onclick="act({a:'sample',n:2,lang:curLang})" style="width:100%;border-radius:14px;cursor:pointer">
+    <img src="design3.jpg" onclick="act({a:'sample',n:3,lang:curLang})" style="width:100%;border-radius:14px;cursor:pointer">
+    <img src="design4.jpg" onclick="act({a:'sample',n:4,lang:curLang})" style="width:100%;border-radius:14px;cursor:pointer">
+  </div>
   <footer>Easyjoob.com<br><span id="t-foot">هره ورځ نوې دندې په ټیلیګرام چینل کې</span><br>@Easyjoob2026</footer>
 </main>
 <main id="payview" style="display:none;padding-top:64px">
@@ -556,6 +562,7 @@ function render(lang){
   document.getElementById("t-samples").textContent = t.samples;
   document.getElementById("t-how").textContent = t.how;
   document.getElementById("t-foot").textContent = t.foot;
+  document.getElementById("t-designs").textContent = {ps:"🎨 د CV ډیزاینونه — کلیک وکړئ",fa:"🎨 دیزاین‌های CV — کلیک کنید",en:"🎨 CV Designs — tap to view"}[lang];
   const NAV = {ps:["پکیجونه","نمونې","څنګه کار کوي","مرسته"],fa:["پکیج‌ها","نمونه‌ها","چطور کار می‌کند","کمک"],en:["Packages","Samples","How it works","Help"]}[lang];
   document.getElementById("nav-packs").textContent = NAV[0];
   document.getElementById("nav-samples").textContent = NAV[1];
@@ -578,7 +585,6 @@ function render(lang){
     `<button class="card" onclick="showStatus('${saved}')">
        <span class="icon">🧾</span><span><b>${UI[lang].stTitle}</b></span>
        <span class="price">›</span></button>`;
-  document.getElementById("pay").innerHTML = t.pay;
 }
 document.querySelectorAll(".langs button").forEach(b =>
   b.onclick = () => render(b.dataset.lang));
