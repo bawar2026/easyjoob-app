@@ -85,6 +85,25 @@
   <div class="pay" id="pay"></div>
   <footer>Easyjoob.com<br><span id="t-foot">هره ورځ نوې دندې په ټیلیګرام چینل کې</span><br>@Easyjoob2026</footer>
 </main>
+<main id="payview" style="display:none">
+  <h2 id="pay-title"></h2>
+  <div class="note" id="pay-note"></div>
+  <div style="text-align:center"><img src="qr.jpg" alt="HesabPay QR"
+    style="width:230px;max-width:80%;border-radius:18px;background:#fff;padding:8px"></div>
+  <div class="pay" id="pay-box"></div>
+  <div class="field" style="margin-top:16px"><label id="shot-label"></label>
+    <input id="shot" type="file" accept="image/*"></div>
+  <img id="shot-preview" style="display:none;width:100%;border-radius:16px;margin-bottom:12px">
+  <button class="submit" id="pay-submit" onclick="submitOrder()"></button>
+  <p class="err" id="pay-err"></p>
+</main>
+<main id="statusview" style="display:none">
+  <h2 id="st-title"></h2>
+  <div class="note" id="st-note"></div>
+  <div id="st-files"></div>
+  <button class="submit" id="st-refresh" onclick="checkStatus()"></button>
+  <button class="back" style="margin-top:14px" id="st-home" onclick="showHome()"></button>
+</main>
 <main id="formview" style="display:none">
   <button class="back" id="backbtn" onclick="showHome()">⬅</button>
   <h2 id="form-title"></h2>
@@ -165,20 +184,50 @@ const UI = {
      paid:"فورمه ډکه کړه. چې ولېږې، بوټ به د تادیې معلومات درکړي — پیسې په حساب پې ولېږه او سکرین شاټ بوټ ته ورکړه.",
      free:"فورمه ډکه کړه. که دې شمېر پوره وي، CV به دې جوړ شي؛ که نه وي، بوټ به دې لینک او شمېر در وښيي.",
      err:"نوم او د تلیفون سمه شمېره ولیکه، او ستوري (*) لرونکي ځایونه ډک کړه.",
-     sent:"✅ فورمه ولېږل شوه! بوټ ته لاړ شه."},
+     sent:"✅ فورمه ولېږل شوه! بوټ ته لاړ شه.",
+     payTitle:"💳 تادیه", shot:"د تادیې سکرین شاټ وټاکه *", sendOrder:"✅ امر ولېږه",
+     payNote:"پیسې په حساب پې دې شمېرې ته ولېږه، بیا سکرین شاټ دلته واچوه او امر ولېږه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه.",
+     needShot:"لومړی د تادیې سکرین شاټ وټاکه.", sending:"لېږل کېږي...",
+     stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
+     st:{payment_review:"⏳ سکرین شاټ مو ترلاسه شو. تادیه تاییدېږي، لږ انتظار وکړه.",
+         form_received:"⏳ فورمه مو ترلاسه شوه. لږ انتظار وکړه.",
+         approved:"✅ تادیه تایید شوه! CV مو جوړېږي، لږ انتظار وکړه.",
+         delivered:"🎉 CV مو چمتو دی! لاندې یې ډاونلوډ کړه:",
+         rejected:"❌ تادیه تایید نه شوه. په واټساپ اړیکه ونیسه: 0782969523",
+         need_more:"⏳ فورمه مو ساتل شوې ده."}},
  fa:{back:"⬅ برگشت",submit:"✅ فورم را بفرست",design0:"فرق نمی‌کند",sample:"نمونه",
      paid:"فورم را پر کن. وقتی فرستادی، ربات معلومات پرداخت را می‌دهد — با حساب‌پی پرداخت کن و اسکرین‌شات را به ربات بده.",
      free:"فورم را پر کن. اگر شمارت کامل باشد CV ساخته می‌شود؛ اگر نه، ربات لینک و شمارت را نشان می‌دهد.",
      err:"نام و شماره تلفن درست را بنویس و جاهای ستاره‌دار (*) را پر کن.",
-     sent:"✅ فورم فرستاده شد! به ربات برو."},
+     sent:"✅ فورم فرستاده شد! به ربات برو.",
+     payTitle:"💳 پرداخت", shot:"اسکرین‌شات پرداخت را انتخاب کن *", sendOrder:"✅ سفارش را بفرست",
+     payNote:"پول را با حساب‌پی به این شماره بفرست، بعد اسکرین‌شات را اینجا بگذار و سفارش را بفرست. اگر بلد نیستی، پیش نماینده حساب‌پی یا صرافی برو.",
+     needShot:"اول اسکرین‌شات پرداخت را انتخاب کن.", sending:"فرستاده می‌شود...",
+     stTitle:"🧾 سفارش شما", refresh:"🔄 حالت را ببین", home:"⬅ صفحه اول",
+     st:{payment_review:"⏳ اسکرین‌شات رسید. پرداخت بررسی می‌شود، کمی صبر کن.",
+         form_received:"⏳ فورم رسید. کمی صبر کن.",
+         approved:"✅ پرداخت تایید شد! CV ساخته می‌شود، کمی صبر کن.",
+         delivered:"🎉 CV آماده است! پایین دانلودش کن:",
+         rejected:"❌ پرداخت تایید نشد. در واتساپ تماس بگیر: 0782969523",
+         need_more:"⏳ فورم ذخیره شد."}},
  en:{back:"⬅ Back",submit:"✅ Send the form",design0:"No preference",sample:"Sample",
      paid:"Fill the form. After sending, the bot gives payment details — pay by HesabPay and send the screenshot to the bot.",
      free:"Fill the form. If your count is complete your CV will be made; otherwise the bot shows your link and count.",
      err:"Write your name and a correct phone number, and fill the starred (*) fields.",
-     sent:"✅ Form sent! Go to the bot."}};
+     sent:"✅ Form sent! Go to the bot.",
+     payTitle:"💳 Payment", shot:"Choose the payment screenshot *", sendOrder:"✅ Send the order",
+     payNote:"Send the money by HesabPay to this number, then add the screenshot here and send the order. If you don't know how, go to a HesabPay agent or money changer.",
+     needShot:"First choose the payment screenshot.", sending:"Sending...",
+     stTitle:"🧾 Your order", refresh:"🔄 Check status", home:"⬅ Home",
+     st:{payment_review:"⏳ Screenshot received. Payment is being checked, please wait.",
+         form_received:"⏳ Form received. Please wait.",
+         approved:"✅ Payment approved! Your CV is being made, please wait.",
+         delivered:"🎉 Your CV is ready! Download it below:",
+         rejected:"❌ Payment was not approved. Contact on WhatsApp: 0782969523",
+         need_more:"⏳ Your form is saved."}}};
 let curLang = "ps", curTier = null;
 function showHome(){
-  document.getElementById("formview").style.display = "none";
+  ["formview","payview","statusview"].forEach(v => document.getElementById(v).style.display = "none");
   document.querySelector("main").style.display = "";
   window.scrollTo(0,0);
 }
@@ -207,6 +256,7 @@ function openForm(tier){
   document.getElementById("formview").style.display = "";
   window.scrollTo(0,0);
 }
+let pendingForm = null;
 function submitForm(){
   const ui = UI[curLang];
   const f = {};
@@ -224,14 +274,95 @@ function submitForm(){
     document.getElementById("err").textContent = ui.err;
     return;
   }
-  const data = JSON.stringify({a:"form", tier:curTier, lang:curLang, f});
-  if (tg && tg.initData) {
-    tg.sendData(data);
-    document.getElementById("err").style.color = "#9fe8bb";
-    document.getElementById("err").textContent = ui.sent;
-  } else {
-    location.href = "https://t.me/easyjoob2026bot";
+  pendingForm = f;
+  if (curTier.startsWith("paid")) showPay();
+  else submitOrder();
+}
+const API = "https://easyjoob-app-api.easyjoob2026.workers.dev";
+const AMOUNT = {paid_cv:150, paid_cv_apply:250};
+function showPay(){
+  const ui = UI[curLang];
+  document.getElementById("pay-title").textContent = ui.payTitle;
+  document.getElementById("pay-note").textContent = ui.payNote;
+  document.getElementById("pay-box").innerHTML =
+    "💳 <b>HesabPay</b><br><b>0779611341</b><br><b>" + AMOUNT[curTier] + " AFN</b>";
+  document.getElementById("shot-label").textContent = ui.shot;
+  document.getElementById("pay-submit").textContent = ui.sendOrder;
+  document.getElementById("pay-err").textContent = "";
+  document.getElementById("formview").style.display = "none";
+  document.getElementById("payview").style.display = "";
+  window.scrollTo(0,0);
+}
+document.addEventListener("change", e => {
+  if (e.target.id !== "shot" || !e.target.files[0]) return;
+  const img = document.getElementById("shot-preview");
+  img.src = URL.createObjectURL(e.target.files[0]);
+  img.style.display = "";
+});
+function readShot(){
+  return new Promise(resolve => {
+    const file = document.getElementById("shot").files[0];
+    if (!file) return resolve("");
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 900 / img.width);
+      const c = document.createElement("canvas");
+      c.width = img.width * scale; c.height = img.height * scale;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/jpeg", 0.72));
+    };
+    img.onerror = () => resolve("");
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function submitOrder(){
+  const ui = UI[curLang];
+  const errEl = document.getElementById(curTier.startsWith("paid") ? "pay-err" : "err");
+  let shot = "";
+  if (curTier.startsWith("paid")) {
+    if (!document.getElementById("shot").files[0]) { errEl.textContent = ui.needShot; return; }
+    shot = await readShot();
   }
+  errEl.style.color = "#9fe8bb"; errEl.textContent = ui.sending;
+  try {
+    const r = await fetch(API + "/order", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({tier:curTier, lang:curLang, f:pendingForm, shot, tg_user:(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)?tg.initDataUnsafe.user.id:null})});
+    const data = await r.json();
+    if (!data.ok) throw new Error("bad");
+    try { localStorage.setItem("easyjoob_order", data.id); } catch(e) {}
+    showStatus(data.id);
+  } catch(e) {
+    errEl.style.color = "#ffb3b3";
+    errEl.textContent = "⚠️ " + ui.err;
+  }
+}
+let orderId = "";
+function showStatus(id){
+  orderId = id;
+  const ui = UI[curLang];
+  document.getElementById("st-title").textContent = ui.stTitle;
+  document.getElementById("st-refresh").textContent = ui.refresh;
+  document.getElementById("st-home").textContent = ui.home;
+  ["formview","payview"].forEach(v => document.getElementById(v).style.display = "none");
+  document.querySelector("main").style.display = "none";
+  document.getElementById("statusview").style.display = "";
+  window.scrollTo(0,0);
+  checkStatus();
+}
+async function checkStatus(){
+  const ui = UI[curLang];
+  try {
+    const r = await fetch(API + "/status?id=" + encodeURIComponent(orderId));
+    const data = await r.json();
+    let text = ui.st[data.status] || ui.st.form_received;
+    if (data.msg) text += "\n" + data.msg;
+    document.getElementById("st-note").textContent = text;
+    document.getElementById("st-files").innerHTML = (data.files || []).map(type =>
+      `<a class="card hot" style="text-decoration:none" href="${API}/file?id=${orderId}&type=${type}">
+         <span class="icon">📄</span><span><b>CV — ${type.toUpperCase()}</b></span>
+         <span class="price">⬇</span></a>`).join("");
+  } catch(e) {}
 }
 
 function render(lang){
@@ -257,6 +388,11 @@ function render(lang){
     `<button class="sample" onclick="act({a:'sample',n:${n},lang:'${lang}'})">
        <span>📄</span>${t.sample} ${n}</button>`).join("");
   document.getElementById("steps").innerHTML = t.steps.join("<br>");
+  let saved = ""; try { saved = localStorage.getItem("easyjoob_order") || ""; } catch(e) {}
+  if (saved) document.getElementById("packs").innerHTML +=
+    `<button class="card" onclick="showStatus('${saved}')">
+       <span class="icon">🧾</span><span><b>${UI[lang].stTitle}</b></span>
+       <span class="price">›</span></button>`;
   document.getElementById("pay").innerHTML = t.pay;
 }
 document.querySelectorAll(".langs button").forEach(b =>
