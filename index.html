@@ -567,9 +567,10 @@ async function loadJobs(){
   try{
     const r=await fetch(API+"/jobs"); const d=await r.json();
     document.getElementById("jobs-list").innerHTML=(d.jobs||[]).map(j=>
-      `<button class="card" onclick="openJob('${j.link}')"><span class="icon">💼</span><span><b>${j.title}</b></span><span class="price">›</span></button>`).join("");
+      `<div class="card" style="cursor:default"><span class="icon">💼</span><span style="flex:1"><b>${j.title}</b></span><button onclick="applyNow()" style="background:#f58c20;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700">Apply Now</button></div>`).join("");
   }catch(e){}
 }
+function applyNow(){ showTab("packs"); window.scrollTo(0,0); }
 function openJob(link){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(link); else window.open(link,"_blank"); }
 
 function render(lang){
