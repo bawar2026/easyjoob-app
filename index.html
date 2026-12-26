@@ -46,6 +46,19 @@
     border-radius:18px;padding:14px 18px;line-height:1.9;font-size:15.5px;text-align:center}
   .pay b{font-size:19px;letter-spacing:1px}
   footer{text-align:center;color:#8fb0dd;font-size:13.5px;margin-top:24px;line-height:1.8}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:15.5px;font-weight:700;margin-bottom:6px}
+  .field input,.field textarea,.field select{width:100%;padding:13px 14px;border-radius:14px;border:none;
+    font-size:16px;font-family:inherit;background:#fff;color:#12264d}
+  .field textarea{min-height:74px;resize:vertical}
+  .submit{width:100%;background:#f58c20;color:#fff;border:none;padding:17px;border-radius:16px;
+    font-size:19px;font-weight:800;cursor:pointer;margin-top:6px}
+  .submit:active{transform:scale(.98)}
+  .back{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);
+    padding:9px 20px;border-radius:999px;font-size:15px;cursor:pointer;margin-bottom:14px}
+  .note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;
+    padding:13px 16px;line-height:1.9;font-size:15px;margin-bottom:16px}
+  .err{color:#ffb3b3;font-size:15px;margin-top:10px;text-align:center;min-height:20px}
 </style>
 </head>
 <body>
@@ -71,6 +84,14 @@
 
   <div class="pay" id="pay"></div>
   <footer>Easyjoob.com<br><span id="t-foot">هره ورځ نوې دندې په ټیلیګرام چینل کې</span><br>@Easyjoob2026</footer>
+</main>
+<main id="formview" style="display:none">
+  <button class="back" id="backbtn" onclick="showHome()">⬅</button>
+  <h2 id="form-title"></h2>
+  <div class="note" id="form-note"></div>
+  <div id="fields"></div>
+  <button class="submit" id="submitbtn" onclick="submitForm()"></button>
+  <p class="err" id="err"></p>
 </main>
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
@@ -119,7 +140,102 @@ function act(data){
   if (tg && tg.initData) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 300); }
   else { location.href = link; }
 }
+
+const FIELDS = [
+ ["design","select",{ps:"کوم ډیزاین مو خوښ دی؟",fa:"کدام دیزاین را خوش دارید؟",en:"Which design do you like?"}],
+ ["full_name","text",{ps:"پوره نوم *",fa:"نام کامل *",en:"Full name *"}],
+ ["phone","tel",{ps:"د تلیفون / واټساپ شمېره *",fa:"شماره تلفن / واتساپ *",en:"Phone / WhatsApp number *"}],
+ ["email","email",{ps:"ایمیل (که لرئ)",fa:"ایمیل (اگر دارید)",en:"Email (if you have one)"}],
+ ["province","text",{ps:"ولایت / ښار *",fa:"ولایت / شهر *",en:"Province / city *"}],
+ ["education","textarea",{ps:"زده کړې (درجه، څانګه، پوهنتون/ښوونځی، کال) *",fa:"تحصیلات (درجه، رشته، پوهنتون/مکتب، سال) *",en:"Education (degree, field, university/school, year) *"}],
+ ["experience","textarea",{ps:"کاري تجربه (دنده، اداره، څو کاله) — که نشته ولیکه: نشته *",fa:"تجربه کاری (وظیفه، اداره، چند سال) — اگر نیست بنویس: ندارم *",en:"Work experience (job, organization, years) — if none write: none *"}],
+ ["skills","textarea",{ps:"مهارتونه *",fa:"مهارت‌ها *",en:"Skills *"}],
+ ["languages","text",{ps:"ژبې او کچه (پښتو مورنۍ، دري ښه...) *",fa:"زبان‌ها و سطح (دری مادری، پشتو خوب...) *",en:"Languages and level *"}],
+ ["computer","text",{ps:"کمپیوټر مهارتونه (Word, Excel...) — که نشته ولیکه: نشته *",fa:"مهارت کمپیوتر (Word, Excel...) — اگر نیست بنویس: ندارم *",en:"Computer skills — if none write: none *"}],
+ ["target_job","text",{ps:"کومې دندې ته CV غواړې؟ *",fa:"برای کدام وظیفه CV می‌خواهی؟ *",en:"Which job is the CV for? *"}]];
+const LETTER = [
+ ["letter_org","text",{ps:"Letter کومې ادارې او کومې دندې ته دی؟ *",fa:"لتر برای کدام اداره و وظیفه است؟ *",en:"Letter: which organization and job? *"}],
+ ["letter_why","textarea",{ps:"ولې د دې دندې لپاره مناسب یې؟ *",fa:"چرا برای این وظیفه مناسب هستی؟ *",en:"Why are you suitable for this job? *"}]];
+const APPLY = [
+ ["apply_job","textarea",{ps:"کومې دندې ته ثبت نام غواړې؟ (نوم او لینک) *",fa:"برای کدام وظیفه ثبت‌نام می‌خواهی؟ (نام و لینک) *",en:"Which job to apply for? (title and link) *"}],
+ ["apply_deadline","text",{ps:"ډیډلاین کله دی؟ که نه پوهېږې ولیکه: نه پوهېږم *",fa:"ددلاین چه وقت است؟ اگر نمی‌دانی بنویس: نمی‌دانم *",en:"Deadline? If unknown write: don't know *"}],
+ ["apply_docs","text",{ps:"کوم اسناد لرې؟ (تذکره، ډیپلوم...) *",fa:"کدام اسناد داری؟ (تذکره، دیپلوم...) *",en:"Which documents do you have? *"}]];
+const UI = {
+ ps:{back:"⬅ بېرته",submit:"✅ فورمه ولېږه",design0:"فرق نه کوي",sample:"نمونه",
+     paid:"فورمه ډکه کړه. چې ولېږې، بوټ به د تادیې معلومات درکړي — پیسې په حساب پې ولېږه او سکرین شاټ بوټ ته ورکړه.",
+     free:"فورمه ډکه کړه. که دې شمېر پوره وي، CV به دې جوړ شي؛ که نه وي، بوټ به دې لینک او شمېر در وښيي.",
+     err:"نوم او د تلیفون سمه شمېره ولیکه، او ستوري (*) لرونکي ځایونه ډک کړه.",
+     sent:"✅ فورمه ولېږل شوه! بوټ ته لاړ شه."},
+ fa:{back:"⬅ برگشت",submit:"✅ فورم را بفرست",design0:"فرق نمی‌کند",sample:"نمونه",
+     paid:"فورم را پر کن. وقتی فرستادی، ربات معلومات پرداخت را می‌دهد — با حساب‌پی پرداخت کن و اسکرین‌شات را به ربات بده.",
+     free:"فورم را پر کن. اگر شمارت کامل باشد CV ساخته می‌شود؛ اگر نه، ربات لینک و شمارت را نشان می‌دهد.",
+     err:"نام و شماره تلفن درست را بنویس و جاهای ستاره‌دار (*) را پر کن.",
+     sent:"✅ فورم فرستاده شد! به ربات برو."},
+ en:{back:"⬅ Back",submit:"✅ Send the form",design0:"No preference",sample:"Sample",
+     paid:"Fill the form. After sending, the bot gives payment details — pay by HesabPay and send the screenshot to the bot.",
+     free:"Fill the form. If your count is complete your CV will be made; otherwise the bot shows your link and count.",
+     err:"Write your name and a correct phone number, and fill the starred (*) fields.",
+     sent:"✅ Form sent! Go to the bot."}};
+let curLang = "ps", curTier = null;
+function showHome(){
+  document.getElementById("formview").style.display = "none";
+  document.querySelector("main").style.display = "";
+  window.scrollTo(0,0);
+}
+function openForm(tier){
+  curTier = tier;
+  const t = T[curLang], ui = UI[curLang];
+  const card = t.cards.find(c => c[1] === tier);
+  document.getElementById("form-title").textContent = card[0] + " " + card[2] + " — " + card[4];
+  document.getElementById("form-note").textContent = tier.startsWith("paid") ? ui.paid : ui.free;
+  document.getElementById("backbtn").textContent = ui.back;
+  document.getElementById("submitbtn").textContent = ui.submit;
+  document.getElementById("err").textContent = "";
+  let fields = FIELDS.slice();
+  if (tier === "paid_cv" || tier === "paid_cv_apply") fields = fields.concat(LETTER);
+  if (tier === "paid_cv_apply" || tier === "free_cv_apply") fields = fields.concat(APPLY);
+  document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
+    if (type === "select") return `<div class="field"><label>${label[curLang]}</label>
+      <select id="f-${key}"><option value="">${ui.design0}</option>
+      ${[1,2,3,4].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
+    if (type === "textarea") return `<div class="field"><label>${label[curLang]}</label>
+      <textarea id="f-${key}"></textarea></div>`;
+    return `<div class="field"><label>${label[curLang]}</label>
+      <input id="f-${key}" type="${type}"></div>`;
+  }).join("");
+  document.querySelector("main").style.display = "none";
+  document.getElementById("formview").style.display = "";
+  window.scrollTo(0,0);
+}
+function submitForm(){
+  const ui = UI[curLang];
+  const f = {};
+  document.querySelectorAll("#fields [id^='f-']").forEach(el => {
+    const v = el.value.trim();
+    if (v) f[el.id.slice(2)] = v.slice(0, 800);
+  });
+  const digits = (f.phone || "").replace(/\D/g, "").length;
+  const required = ["full_name","phone","province","education","experience","skills",
+                    "languages","computer","target_job"];
+  if (curTier === "paid_cv" || curTier === "paid_cv_apply") required.push("letter_org","letter_why");
+  if (curTier === "paid_cv_apply" || curTier === "free_cv_apply")
+    required.push("apply_job","apply_deadline","apply_docs");
+  if (digits < 9 || required.some(k => !f[k])) {
+    document.getElementById("err").textContent = ui.err;
+    return;
+  }
+  const data = JSON.stringify({a:"form", tier:curTier, lang:curLang, f});
+  if (tg && tg.initData) {
+    tg.sendData(data);
+    document.getElementById("err").style.color = "#9fe8bb";
+    document.getElementById("err").textContent = ui.sent;
+  } else {
+    location.href = "https://t.me/easyjoob2026bot";
+  }
+}
+
 function render(lang){
+  curLang = lang;
   const t = T[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
@@ -132,7 +248,7 @@ function render(lang){
   document.querySelectorAll(".langs button").forEach(b =>
     b.classList.toggle("on", b.dataset.lang === lang));
   document.getElementById("packs").innerHTML = t.cards.map(c =>
-    `<button class="card ${c[5]==='hot'?'hot':''}" onclick="act({a:'tier',tier:'${c[1]}',lang:'${lang}'})">
+    `<button class="card ${c[5]==='hot'?'hot':''}" onclick="openForm('${c[1]}')">
        <span class="icon">${c[0]}</span>
        <span><b>${c[2]}</b><small>${c[3]}</small></span>
        <span class="price ${c[5]==='free'?'free':''}">${c[4]}</span>
