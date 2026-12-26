@@ -571,7 +571,7 @@ function render(lang){
   document.querySelectorAll(".langs button").forEach(b =>
     b.classList.toggle("on", b.dataset.lang === lang));
   document.getElementById("packs").innerHTML = t.cards.map(c =>
-    `<button class="card ${c[5]==='hot'?'hot':''}" onclick="openForm('${c[1]}')">
+    `<button class="card ${c[5]==='hot'?'hot':''}" onclick="${c[1].startsWith('free') ? `act({a:'tier',tier:'${c[1]}',lang:curLang})` : `openForm('${c[1]}')`}">
        <span class="icon">${c[0]}</span>
        <span><b>${c[2]}</b><small>${c[3]}</small></span>
        <span class="price ${c[5]==='free'?'free':''}">${c[4]}</span>
