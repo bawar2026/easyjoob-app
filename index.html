@@ -281,7 +281,8 @@ function showTab(tab){
   });
   document.querySelectorAll("#bottom-nav [data-tab]").forEach(b =>
     b.style.color = b.dataset.tab === tab ? "#ffb03d" : "#fff");
-  document.getElementById("helpview").style.display = "none";
+  ["helpview","formview","payview","statusview"].forEach(v =>
+    document.getElementById(v).style.display = "none");
   document.querySelector("main").style.display = "";
   window.scrollTo(0,0);
 }
