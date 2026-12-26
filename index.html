@@ -137,6 +137,12 @@
   <button class="submit" id="submitbtn" onclick="submitForm()"></button>
   <p class="err" id="err"></p>
 </main>
+<nav id="bottom-nav" style="position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
+  <button data-tab="packs" onclick="showTab('packs')" style="flex:1;background:none;border:0;color:#ffb03d;font-size:13px;font-weight:700">📦<br><span id="nav-packs">پکیجونه</span></button>
+  <button data-tab="samples" onclick="showTab('samples')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">👀<br><span id="nav-samples">نمونې</span></button>
+  <button data-tab="how" onclick="showTab('how')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">✅<br><span id="nav-how">څنګه کار کوي</span></button>
+  <button onclick="toggleHelp()" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700"><img src="help.jpg" style="width:26px;height:26px;border-radius:50%;background:#fff;vertical-align:middle"><br><span id="nav-help">مرسته</span></button>
+</nav>
 <script>
 let lastScrollY = 0;
 window.addEventListener("scroll", () => {
@@ -566,11 +572,5 @@ document.querySelectorAll(".langs button").forEach(b =>
 const startLang = new URLSearchParams(location.search).get("lang");
 render(T[startLang] ? startLang : "ps");
 </script>
-<nav id="bottom-nav" style="position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
-  <button data-tab="packs" onclick="showTab('packs')" style="flex:1;background:none;border:0;color:#ffb03d;font-size:13px;font-weight:700">📦<br><span id="nav-packs">پکیجونه</span></button>
-  <button data-tab="samples" onclick="showTab('samples')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">👀<br><span id="nav-samples">نمونې</span></button>
-  <button data-tab="how" onclick="showTab('how')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">✅<br><span id="nav-how">څنګه کار کوي</span></button>
-  <button onclick="toggleHelp()" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700"><img src="help.jpg" style="width:26px;height:26px;border-radius:50%;background:#fff;vertical-align:middle"><br><span id="nav-help">مرسته</span></button>
-</nav>
 </body>
 </html>
