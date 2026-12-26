@@ -116,6 +116,15 @@
   <button class="submit" id="pay-submit" onclick="submitOrder()"></button>
   <p class="err" id="pay-err"></p>
 </main>
+<main id="freeview" style="display:none;padding-top:64px">
+  <button class="back" onclick="showHome()">⬅</button>
+  <h2 id="free-title"></h2>
+  <div class="note" id="free-note"></div>
+  <div class="note" id="free-link" style="word-break:break-all;text-align:center"></div>
+  <button class="submit" id="free-share" onclick="shareLink()"></button>
+  <button class="submit" id="free-check" style="margin-top:10px;background:#185ab4" onclick="checkFree()"></button>
+  <p class="err" id="free-err"></p>
+</main>
 <main id="statusview" style="display:none;padding-top:64px">
   <h2 id="st-title"></h2>
   <div class="note" id="st-note"></div>
@@ -305,7 +314,7 @@ function showTab(tab){
   });
   document.querySelectorAll("#bottom-nav [data-tab]").forEach(b =>
     b.style.color = b.dataset.tab === tab ? "#ffb03d" : "#fff");
-  ["helpview","formview","payview","statusview"].forEach(v =>
+  ["helpview","formview","payview","statusview","freeview"].forEach(v =>
     document.getElementById(v).style.display = "none");
   document.getElementById("homeview").style.display = "";
   document.querySelector(".hero").style.display = "";
@@ -320,7 +329,7 @@ function showHelp(){
   const ui = UI[curLang];
   document.getElementById("help-title").textContent = ui.helpTitle;
   document.getElementById("help-body").textContent = ui.helpBody;
-  ["formview","payview","statusview"].forEach(v => document.getElementById(v).style.display = "none");
+  ["formview","payview","statusview","freeview"].forEach(v => document.getElementById(v).style.display = "none");
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.getElementById("helpview").style.display = "";
@@ -328,7 +337,7 @@ function showHelp(){
 }
 function showHome(){
   clearInterval(stPoll); clearInterval(stTick);
-  ["formview","payview","statusview","helpview"].forEach(v => document.getElementById(v).style.display = "none");
+  ["formview","payview","statusview","helpview","freeview"].forEach(v => document.getElementById(v).style.display = "none");
   document.getElementById("homeview").style.display = "";
   document.querySelector(".hero").style.display = "";
   window.scrollTo(0,0);
@@ -571,7 +580,7 @@ function render(lang){
   document.querySelectorAll(".langs button").forEach(b =>
     b.classList.toggle("on", b.dataset.lang === lang));
   document.getElementById("packs").innerHTML = t.cards.map(c =>
-    `<button class="card ${c[5]==='hot'?'hot':''}" onclick="${c[1].startsWith('free') ? `act({a:'tier',tier:'${c[1]}',lang:curLang})` : `openForm('${c[1]}')`}">
+    `<button class="card ${c[5]==='hot'?'hot':''}" onclick="${c[1].startsWith('free') ? `openFree('${c[1]}')` : `openForm('${c[1]}')`}">
        <span class="icon">${c[0]}</span>
        <span><b>${c[2]}</b><small>${c[3]}</small></span>
        <span class="price ${c[5]==='free'?'free':''}">${c[4]}</span>
@@ -589,6 +598,45 @@ function render(lang){
 document.querySelectorAll(".langs button").forEach(b =>
   b.onclick = () => render(b.dataset.lang));
 const startLang = new URLSearchParams(location.search).get("lang");
+let freeTier = "", freeLink = "";
+const FREE_T = {
+ ps:{t:"🎁 وړیا CV",n:"لومړی په خپل لینک کسان راولئ چې چینل سبسکرایب کړي. شمېر چې پوره شي، فورمه به خلاصه شي.",s:"📤 لینک شریک کړئ",c:"🔢 شمېر وګورئ",cnt:"ستاسو شمېر",need:"پکار دي",left:"نور پاتې دي",wait:"لینک جوړېږي، لږ انتظار وکړئ او بیا شمېر وګورئ."},
+ fa:{t:"🎁 CV رایگان",n:"اول با لینک خودتان نفر بیاورید تا چینل را سبسکرایب کنند. شمار که پوره شد، فورمه باز می‌شود.",s:"📤 لینک را شریک کنید",c:"🔢 شمار را ببینید",cnt:"شمار شما",need:"لازم است",left:"دیگر مانده",wait:"لینک ساخته می‌شود، کمی صبر کنید و دوباره شمار را ببینید."},
+ en:{t:"🎁 Free CV",n:"First bring people with your link to subscribe to the channel. When the count is complete, the form will open.",s:"📤 Share link",c:"🔢 Check count",cnt:"Your count",need:"needed",left:"more to go",wait:"Link is being created, wait a moment and check again."}};
+function openFree(tier){
+  freeTier = tier;
+  const ft = FREE_T[curLang], need = tier === "free_cv" ? 30 : 50;
+  document.getElementById("free-title").textContent = ft.t + " — " + need;
+  document.getElementById("free-note").textContent = ft.n;
+  document.getElementById("free-share").textContent = ft.s;
+  document.getElementById("free-check").textContent = ft.c;
+  document.getElementById("free-link").textContent = "…";
+  document.getElementById("free-err").textContent = "";
+  document.getElementById("homeview").style.display = "none";
+  document.querySelector(".hero").style.display = "none";
+  document.getElementById("freeview").style.display = "";
+  window.scrollTo(0,0);
+  checkFree();
+}
+async function checkFree(){
+  const ft = FREE_T[curLang], need = freeTier === "free_cv" ? 30 : 50;
+  const uid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : "";
+  try {
+    const r = await fetch(API + "/count?uid=" + uid);
+    const d = await r.json();
+    freeLink = d.link || "";
+    document.getElementById("free-link").textContent = freeLink || ft.wait;
+    document.getElementById("free-err").textContent =
+      "🔢 " + ft.cnt + ": " + d.count + " / " + need + (d.count >= need ? " ✅" : " — " + (need - d.count) + " " + ft.left);
+    if (d.count >= need) openForm(freeTier);
+  } catch(e) { document.getElementById("free-err").textContent = ft.wait; }
+}
+function shareLink(){
+  if (!freeLink) return;
+  const url = "https://t.me/share/url?url=" + encodeURIComponent(freeLink) +
+    "&text=" + encodeURIComponent("Easyjoob.com — هره ورځ نوې دندې");
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else location.href = url;
+}
 render(T[startLang] ? startLang : "ps");
 </script>
 </body>
