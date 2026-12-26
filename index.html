@@ -81,7 +81,7 @@
     <button data-lang="en">English</button>
   </div>
 </header>
-<main style="padding-top:64px">
+<main id="homeview" style="padding-top:64px">
   <section id="tab-packs">
   <h2 id="t-packs">📦 پیکجونه</h2>
   <div id="packs"></div>
@@ -283,7 +283,8 @@ function showTab(tab){
     b.style.color = b.dataset.tab === tab ? "#ffb03d" : "#fff");
   ["helpview","formview","payview","statusview"].forEach(v =>
     document.getElementById(v).style.display = "none");
-  document.querySelector("main").style.display = "";
+  document.getElementById("homeview").style.display = "";
+  document.querySelector(".hero").style.display = "";
   window.scrollTo(0,0);
 }
 function toggleHelp(){
@@ -296,14 +297,16 @@ function showHelp(){
   document.getElementById("help-title").textContent = ui.helpTitle;
   document.getElementById("help-body").textContent = ui.helpBody;
   ["formview","payview","statusview"].forEach(v => document.getElementById(v).style.display = "none");
-  document.querySelector("main").style.display = "none";
+  document.getElementById("homeview").style.display = "none";
+  document.querySelector(".hero").style.display = "none";
   document.getElementById("helpview").style.display = "";
   window.scrollTo(0,0);
 }
 function showHome(){
   clearInterval(stPoll); clearInterval(stTick);
   ["formview","payview","statusview","helpview"].forEach(v => document.getElementById(v).style.display = "none");
-  document.querySelector("main").style.display = "";
+  document.getElementById("homeview").style.display = "";
+  document.querySelector(".hero").style.display = "";
   window.scrollTo(0,0);
 }
 function openForm(tier){
@@ -341,7 +344,8 @@ function openForm(tier){
     return `<div class="field"><label>${label[curLang]}</label>
       <input id="f-${key}" type="${type}"></div>`;
   }).join("");
-  document.querySelector("main").style.display = "none";
+  document.getElementById("homeview").style.display = "none";
+  document.querySelector(".hero").style.display = "none";
   document.getElementById("formview").style.display = "";
   window.scrollTo(0,0);
 }
@@ -458,7 +462,7 @@ function showStatus(id){
   document.getElementById("edit-box").style.display = "none";
   document.getElementById("edit-err").textContent = "";
   ["formview","payview"].forEach(v => document.getElementById(v).style.display = "none");
-  document.querySelector("main").style.display = "none";
+  document.getElementById("homeview").style.display = "none";
   document.getElementById("statusview").style.display = "";
   window.scrollTo(0,0);
   checkStatus();
