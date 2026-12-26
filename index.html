@@ -154,7 +154,7 @@
   <button class="submit" id="submitbtn" onclick="submitForm()"></button>
   <p class="err" id="err"></p>
 </main>
-<nav id="bottom-nav" style="position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
+<nav id="bottom-nav" style="transition:transform .35s,opacity .35s;position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
   <button data-tab="packs" onclick="showTab('packs')" style="flex:1;background:none;border:0;color:#ffb03d;font-size:13px;font-weight:700">📦<br><span id="nav-packs">پکیجونه</span></button>
   <button data-tab="samples" onclick="showTab('samples')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">👀<br><span id="nav-samples">نمونې</span></button>
   <button data-tab="how" onclick="showTab('how')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">✅<br><span id="nav-how">څنګه کار کوي</span></button>
@@ -165,13 +165,20 @@ let lastScrollY = 0;
 window.addEventListener("scroll", () => {
   const y = window.scrollY;
   const hide = y > 90 && y > lastScrollY;
-  ["logo-bar","help-btn"].forEach(id => {
+  ["logo-bar","help-btn","bottom-nav"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) { el.style.transform = hide ? "translateY(-80px)" : ""; el.style.opacity = hide ? "0" : "1"; }
+    if (el) { el.style.transform = hide ? (id==="bottom-nav" ? "translateY(90px)" : "translateY(-80px)") : ""; el.style.opacity = hide ? "0" : "1"; }
   });
   lastScrollY = y;
   const hv = document.getElementById("helpview");
   if (hv && hv.style.display !== "none" && y > 120) showHome();
+  clearTimeout(window._navT);
+  window._navT = setTimeout(() => {
+    ["logo-bar","help-btn","bottom-nav"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.style.transform = ""; el.style.opacity = "1"; }
+    });
+  }, 900);
 }, {passive:true});
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
