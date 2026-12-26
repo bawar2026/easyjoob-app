@@ -193,16 +193,19 @@ function act(data){
 
 const FIELDS = [
  ["design","select",{ps:"کوم ډیزاین مو خوښ دی؟",fa:"کدام دیزاین را خوش دارید؟",en:"Which design do you like?"}],
- ["full_name","text",{ps:"پوره نوم *",fa:"نام کامل *",en:"Full name *"}],
+ ["full_name","text",{ps:"👤 پوره نوم *",fa:"نام کامل *",en:"Full name *"}],
  ["phone","tel",{ps:"د تلیفون / واټساپ شمېره *",fa:"شماره تلفن / واتساپ *",en:"Phone / WhatsApp number *"}],
  ["email","email",{ps:"ایمیل (که لرئ)",fa:"ایمیل (اگر دارید)",en:"Email (if you have one)"}],
  ["province","text",{ps:"ولایت / ښار *",fa:"ولایت / شهر *",en:"Province / city *"}],
- ["education","textarea",{ps:"زده کړې (درجه، څانګه، پوهنتون/ښوونځی، کال) *",fa:"تحصیلات (درجه، رشته، پوهنتون/مکتب، سال) *",en:"Education (degree, field, university/school, year) *"}],
- ["experience","textarea",{ps:"کاري تجربه (دنده، اداره، څو کاله) — که نشته ولیکه: نشته *",fa:"تجربه کاری (وظیفه، اداره، چند سال) — اگر نیست بنویس: ندارم *",en:"Work experience (job, organization, years) — if none write: none *"}],
- ["skills","textarea",{ps:"مهارتونه *",fa:"مهارت‌ها *",en:"Skills *"}],
- ["languages","text",{ps:"ژبې او کچه (پښتو مورنۍ، دري ښه...) *",fa:"زبان‌ها و سطح (دری مادری، پشتو خوب...) *",en:"Languages and level *"}],
+ ["education","textarea",{ps:"🎓 زده کړې (درجه، څانګه، پوهنتون/ښوونځی، کال) *",fa:"تحصیلات (درجه، رشته، پوهنتون/مکتب، سال) *",en:"Education (degree, field, university/school, year) *"}],
+ ["experience","textarea",{ps:"💼 کاري تجربه (دنده، اداره، څو کاله) — که نشته ولیکه: نشته *",fa:"تجربه کاری (وظیفه، اداره، چند سال) — اگر نیست بنویس: ندارم *",en:"Work experience (job, organization, years) — if none write: none *"}],
+ ["skills","textarea",{ps:"⭐ مهارتونه *",fa:"مهارت‌ها *",en:"Skills *"}],
+ ["languages","text",{ps:"🌐 ژبې او کچه (پښتو مورنۍ، دري ښه...) *",fa:"زبان‌ها و سطح (دری مادری، پشتو خوب...) *",en:"Languages and level *"}],
  ["computer","text",{ps:"کمپیوټر مهارتونه (Word, Excel...) — که نشته ولیکه: نشته *",fa:"مهارت کمپیوتر (Word, Excel...) — اگر نیست بنویس: ندارم *",en:"Computer skills — if none write: none *"}],
- ["target_job","text",{ps:"کومې دندې ته CV غواړې؟ *",fa:"برای کدام وظیفه CV می‌خواهی؟ *",en:"Which job is the CV for? *"}]];
+ ["target_job","text",{ps:"کومې دندې ته CV غواړې؟ *",fa:"برای کدام وظیفه CV می‌خواهی؟ *",en:"Which job is the CV for? *"}],
+ ["summary","textarea",{ps:"📝 لنډه پېژندنه (Professional Summary)",fa:"📝 خلاصه حرفه‌ای",en:"📝 Professional Summary"}],
+ ["awards","textarea",{ps:"🏆 جایزې (که لرئ)",fa:"🏆 جوایز (اگر دارید)",en:"🏆 Awards (if any)"}],
+ ["certifications","textarea",{ps:"📜 سندونه / سرټیفکیټونه (که لرئ)",fa:"📜 گواهینامه‌ها (اگر دارید)",en:"📜 Certifications (if any)"}]];
 const LETTER = [
  ["letter_org","text",{ps:"Letter کومې ادارې او کومې دندې ته دی؟ *",fa:"لتر برای کدام اداره و وظیفه است؟ *",en:"Letter: which organization and job? *"}],
  ["letter_why","textarea",{ps:"ولې د دې دندې لپاره مناسب یې؟ *",fa:"چرا برای این وظیفه مناسب هستی؟ *",en:"Why are you suitable for this job? *"}]];
