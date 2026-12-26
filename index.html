@@ -62,6 +62,16 @@
 </style>
 </head>
 <body>
+<div id="logo-bar" style="position:fixed;top:10px;inset-inline-start:12px;z-index:50;display:flex;align-items:center;gap:8px;background:rgba(10,20,40,.75);padding:5px 12px 5px 5px;border-radius:99px">
+  <img src="logo.jpg" style="width:34px;height:34px;border-radius:50%">
+  <b style="color:#fff;font-size:14px">Easyjoob.com</b>
+</div>
+<button id="help-btn" onclick="showHelp()" style="position:fixed;top:10px;inset-inline-end:12px;z-index:50;border:0;border-radius:99px;padding:10px 14px;background:#ff8a3d;color:#fff;font-weight:700;font-size:14px">❓ مرسته</button>
+<main id="helpview" style="display:none;padding-top:64px">
+  <button class="back" onclick="showHome()">⬅</button>
+  <h2 id="help-title"></h2>
+  <div class="note" id="help-body" style="line-height:2.1"></div>
+</main>
 <header class="hero">
   <span class="badge">EASYJOOB.COM</span>
   <h1 id="t-title">مسلکي CV</h1>
@@ -72,7 +82,7 @@
     <button data-lang="en">English</button>
   </div>
 </header>
-<main>
+<main style="padding-top:64px">
   <h2 id="t-packs">📦 پیکجونه</h2>
   <div id="packs"></div>
 
@@ -85,7 +95,7 @@
   <div class="pay" id="pay"></div>
   <footer>Easyjoob.com<br><span id="t-foot">هره ورځ نوې دندې په ټیلیګرام چینل کې</span><br>@Easyjoob2026</footer>
 </main>
-<main id="payview" style="display:none">
+<main id="payview" style="display:none;padding-top:64px">
   <h2 id="pay-title"></h2>
   <div class="note" id="pay-note"></div>
   <div style="text-align:center"><img src="qr.jpg" alt="HesabPay QR"
@@ -97,7 +107,7 @@
   <button class="submit" id="pay-submit" onclick="submitOrder()"></button>
   <p class="err" id="pay-err"></p>
 </main>
-<main id="statusview" style="display:none">
+<main id="statusview" style="display:none;padding-top:64px">
   <h2 id="st-title"></h2>
   <div class="note" id="st-note"></div>
   <div style="background:rgba(255,255,255,.12);border-radius:99px;height:14px;overflow:hidden;margin:14px 0 8px">
@@ -116,7 +126,7 @@
   <button class="submit" id="st-refresh" onclick="checkStatus()"></button>
   <button class="back" style="margin-top:14px" id="st-home" onclick="showHome()"></button>
 </main>
-<main id="formview" style="display:none">
+<main id="formview" style="display:none;padding-top:64px">
   <button class="back" id="backbtn" onclick="showHome()">⬅</button>
   <h2 id="form-title"></h2>
   <div class="note" id="form-note"></div>
@@ -203,7 +213,7 @@ const UI = {
      stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
      steps:["📝 فورمه ترلاسه شوه","💳 تادیه تایید شوه","🛠️ CV جوړېږي","🎉 چمتو دی"],
      eta:{payment_review:"⏱️ تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⏱️ CV معمولاً په ۱ تر ۲ ساعتونو کې چمتو کېږي",delivered:"",rejected:"",need_more:""},
-     editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
+     help:"❓ مرسته او لارښوونې", helpTitle:"❓ مرسته او لارښوونې", helpBody:"۱️⃣ پکیج وټاکه\n۲️⃣ فورمه ډکه کړه — تیار انتخابونه وکاروه\n۳️⃣ پیسې په حساب پې 0779611341 ولېږه\n۴️⃣ سکرین شاټ دلته اپلوډ کړه او امر ولېږه\n۵️⃣ انتظار وکړه: تادیه په ۳۰ دقیقو، CV په ۱-۲ ساعتونو کې\n۶️⃣ CV له همدې اپ څخه ډاونلوډ کړه\n✏️ بدلون غواړې؟ د اېډېټ تڼۍ ووهه\n📞 ستونزه؟ واټساپ: 0782969523", editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
      st:{payment_review:"⏳ سکرین شاټ مو ترلاسه شو. تادیه تاییدېږي، لږ انتظار وکړه.",
          form_received:"⏳ فورمه مو ترلاسه شوه. لږ انتظار وکړه.",
          approved:"✅ تادیه تایید شوه! CV مو جوړېږي، لږ انتظار وکړه.",
@@ -221,7 +231,7 @@ const UI = {
      stTitle:"🧾 سفارش شما", refresh:"🔄 حالت را ببین", home:"⬅ صفحه اول",
      steps:["📝 فورم رسید","💳 پرداخت تایید شد","🛠️ CV ساخته می‌شود","🎉 آماده است"],
      eta:{payment_review:"⏱️ پرداخت معمولاً در ۳۰ دقیقه تایید می‌شود",form_received:"⏱️ کمی صبر کنید",approved:"⏱️ CV معمولاً در ۱ تا ۲ ساعت آماده می‌شود",delivered:"",rejected:"",need_more:""},
-     editBtn:"✏️ ویرایش می‌خواهم", editLabel:"چه تغییری می‌خواهی؟ بنویس", editSend:"✅ بفرست", editDone:"✅ درخواست فرستاده شد، CV اصلاح می‌شود.", waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
+     help:"❓ کمک و راهنمایی", helpTitle:"❓ کمک و راهنمایی", helpBody:"۱️⃣ پکیج را انتخاب کن\n۲️⃣ فورم را پر کن — از انتخاب‌های آماده استفاده کن\n۳️⃣ پول را با حساب‌پی 0779611341 بفرست\n۴️⃣ اسکرین‌شات را اینجا بگذار و سفارش را بفرست\n۵️⃣ صبر کن: پرداخت در ۳۰ دقیقه، CV در ۱-۲ ساعت\n۶️⃣ CV را از همین اپ دانلود کن\n✏️ تغییر می‌خواهی؟ دکمه ویرایش را بزن\n📞 مشکل؟ واتساپ: 0782969523", editBtn:"✏️ ویرایش می‌خواهم", editLabel:"چه تغییری می‌خواهی؟ بنویس", editSend:"✅ بفرست", editDone:"✅ درخواست فرستاده شد، CV اصلاح می‌شود.", waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
      st:{payment_review:"⏳ اسکرین‌شات رسید. پرداخت بررسی می‌شود، کمی صبر کن.",
          form_received:"⏳ فورم رسید. کمی صبر کن.",
          approved:"✅ پرداخت تایید شد! CV ساخته می‌شود، کمی صبر کن.",
@@ -239,7 +249,7 @@ const UI = {
      stTitle:"🧾 Your order", refresh:"🔄 Check status", home:"⬅ Home",
      steps:["📝 Form received","💳 Payment approved","🛠️ CV being made","🎉 Ready"],
      eta:{payment_review:"⏱️ Payment is usually approved within 30 minutes",form_received:"⏱️ Please wait a little",approved:"⏱️ Your CV is usually ready within 1-2 hours",delivered:"",rejected:"",need_more:""},
-     editBtn:"✏️ Request an edit", editLabel:"What change do you want? Write it", editSend:"✅ Send", editDone:"✅ Request sent, your CV will be fixed.", waited:"Time passed", min:"min", sec:"sec", hour:"hr",
+     help:"❓ Help & guide", helpTitle:"❓ Help & guide", helpBody:"1️⃣ Choose a package\n2️⃣ Fill the form — use the ready choices\n3️⃣ Pay by HesabPay 0779611341\n4️⃣ Upload the screenshot here and send the order\n5️⃣ Wait: payment within 30 min, CV within 1-2 hours\n6️⃣ Download your CV from this app\n✏️ Want a change? Tap the edit button\n📞 Problem? WhatsApp: 0782969523", editBtn:"✏️ Request an edit", editLabel:"What change do you want? Write it", editSend:"✅ Send", editDone:"✅ Request sent, your CV will be fixed.", waited:"Time passed", min:"min", sec:"sec", hour:"hr",
      st:{payment_review:"⏳ Screenshot received. Payment is being checked, please wait.",
          form_received:"⏳ Form received. Please wait.",
          approved:"✅ Payment approved! Your CV is being made, please wait.",
@@ -247,9 +257,18 @@ const UI = {
          rejected:"❌ Payment was not approved. Contact on WhatsApp: 0782969523",
          need_more:"⏳ Your form is saved."}}};
 let curLang = "ps", curTier = null;
+function showHelp(){
+  const ui = UI[curLang];
+  document.getElementById("help-title").textContent = ui.helpTitle;
+  document.getElementById("help-body").textContent = ui.helpBody;
+  ["formview","payview","statusview"].forEach(v => document.getElementById(v).style.display = "none");
+  document.querySelector("main").style.display = "none";
+  document.getElementById("helpview").style.display = "";
+  window.scrollTo(0,0);
+}
 function showHome(){
   clearInterval(stPoll); clearInterval(stTick);
-  ["formview","payview","statusview"].forEach(v => document.getElementById(v).style.display = "none");
+  ["formview","payview","statusview","helpview"].forEach(v => document.getElementById(v).style.display = "none");
   document.querySelector("main").style.display = "";
   window.scrollTo(0,0);
 }
@@ -265,7 +284,21 @@ function openForm(tier){
   let fields = FIELDS.slice();
   if (tier === "paid_cv" || tier === "paid_cv_apply") fields = fields.concat(LETTER);
   if (tier === "paid_cv_apply" || tier === "free_cv_apply") fields = fields.concat(APPLY);
+  const CHOICES = {
+    province:["Kabul","Herat","Kandahar","Balkh","Nangarhar","Kunduz","Khost","Paktia","Ghazni","Helmand","Badakhshan","Bamyan","Faryab","Jawzjan","Baghlan","Takhar","Logar","Wardak","Parwan","Kapisa","Laghman","Kunar","Nuristan","Panjshir","Samangan","Sar-e Pol","Ghor","Daykundi","Uruzgan","Zabul","Paktika","Farah","Nimruz"],
+    education:["Bachelor","Master","Diploma","High School (12th)","14th Grade","Doctorate",""],
+    experience:["No experience","Less than 1 year","1-2 years","3-5 years","5-10 years","More than 10 years",""],
+    target_job:["Field Officer","Watchman / Guard","Driver","Teacher","Nurse","Midwife","Admin Officer","Finance Officer","Logistics Officer","Data Entry","Surveyor / Enumerator","Cleaner","Cook","IT Officer","Project Manager",""]};
+  const CHIPS = {
+    skills:["Data collection","KoBo / ODK","Reporting","Communication","Teamwork","Driving","Teaching","First aid"],
+    languages:["Pashto","Dari","English","Urdu"],
+    computer:["Word","Excel","PowerPoint","Internet / Email","No computer skills"]};
   document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
+    if (CHOICES[key]) return `<div class="field"><label>${label[curLang]}</label>
+      <select id="f-${key}">${CHOICES[key].map(v=>`<option value="${v}">${v || "✍️"}</option>`).join("")}</select></div>`;
+    if (CHIPS[key]) return `<div class="field"><label>${label[curLang]}</label>
+      <div>${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div>
+      <input id="f-${key}" type="text"></div>`;
     if (type === "select") return `<div class="field"><label>${label[curLang]}</label>
       <select id="f-${key}"><option value="">${ui.design0}</option>
       ${[1,2,3,4].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
@@ -277,6 +310,12 @@ function openForm(tier){
   document.querySelector("main").style.display = "none";
   document.getElementById("formview").style.display = "";
   window.scrollTo(0,0);
+}
+function addChip(id, val){
+  const el = document.getElementById(id);
+  const parts = el.value.split(",").map(x => x.trim()).filter(Boolean);
+  if (!parts.includes(val)) parts.push(val);
+  el.value = parts.join(", ");
 }
 let pendingForm = null;
 function submitForm(){
@@ -460,6 +499,7 @@ function render(lang){
   document.getElementById("t-samples").textContent = t.samples;
   document.getElementById("t-how").textContent = t.how;
   document.getElementById("t-foot").textContent = t.foot;
+  document.getElementById("help-btn").textContent = UI[lang].help;
   document.querySelectorAll(".langs button").forEach(b =>
     b.classList.toggle("on", b.dataset.lang === lang));
   document.getElementById("packs").innerHTML = t.cards.map(c =>
