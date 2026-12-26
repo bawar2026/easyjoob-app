@@ -381,6 +381,11 @@ function showStatus(id){
   stPoll = setInterval(checkStatus, 15000);
   stTick = setInterval(tickTimer, 1000);
 }
+function downloadFile(type){
+  const url = API + "/file?id=" + encodeURIComponent(orderId) + "&type=" + type;
+  if (tg && tg.openLink) tg.openLink(url);
+  else window.open(url, "_blank");
+}
 async function checkStatus(){
   const ui = UI[curLang];
   try {
@@ -402,9 +407,9 @@ async function checkStatus(){
       document.getElementById("st-timer").textContent = "";
     }
     document.getElementById("st-files").innerHTML = (data.files || []).map(type =>
-      `<a class="card hot" style="text-decoration:none" href="${API}/file?id=${orderId}&type=${type}">
+      `<button class="card hot" onclick="downloadFile('${type}')">
          <span class="icon">📄</span><span><b>CV — ${type.toUpperCase()}</b></span>
-         <span class="price">⬇</span></a>`).join("");
+         <span class="price">⬇</span></button>`).join("");
   } catch(e) {}
 }
 
