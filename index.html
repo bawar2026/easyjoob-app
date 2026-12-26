@@ -92,6 +92,8 @@
     <div oncontextmenu="return false" style="aspect-ratio:0.71;border-radius:14px;background:url(design5.jpg?v=33) center/cover;-webkit-touch-callout:none;user-select:none"></div>
     <div oncontextmenu="return false" style="aspect-ratio:0.71;border-radius:14px;background:url(design6.jpg?v=33) center/cover;-webkit-touch-callout:none;user-select:none"></div>
   </div>
+  <h2 id="t-jobs">💼 تازه دندې</h2>
+  <div id="jobs-list"></div>
   </section>
   <section id="tab-samples" style="display:none">
   <h2 id="t-samples">👀 نمونې وګوره</h2>
@@ -561,6 +563,15 @@ async function checkStatus(){
   } catch(e) {}
 }
 
+async function loadJobs(){
+  try{
+    const r=await fetch(API+"/jobs"); const d=await r.json();
+    document.getElementById("jobs-list").innerHTML=(d.jobs||[]).map(j=>
+      `<button class="card" onclick="openJob('${j.link}')"><span class="icon">💼</span><span><b>${j.title}</b></span><span class="price">›</span></button>`).join("");
+  }catch(e){}
+}
+function openJob(link){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(link); else window.open(link,"_blank"); }
+
 function render(lang){
   curLang = lang;
   const t = T[lang];
@@ -572,7 +583,7 @@ function render(lang){
   document.getElementById("t-samples").textContent = t.samples;
   document.getElementById("t-how").textContent = t.how;
   document.getElementById("t-foot").textContent = t.foot;
-  document.getElementById("t-designs").textContent = {ps:"🎨 د CV ډیزاینونه — کلیک وکړئ",fa:"🎨 دیزاین‌های CV — کلیک کنید",en:"🎨 CV Designs — tap to view"}[lang];
+  document.getElementById("t-jobs").textContent={ps:"💼 تازه دندې",fa:"💼 وظیفه‌های تازه",en:"💼 Latest Jobs"}[lang]; loadJobs(); document.getElementById("t-designs").textContent = {ps:"🎨 د CV ډیزاینونه — کلیک وکړئ",fa:"🎨 دیزاین‌های CV — کلیک کنید",en:"🎨 CV Designs — tap to view"}[lang];
   const NAV = {ps:["پکیجونه","نمونې","څنګه کار کوي","مرسته"],fa:["پکیج‌ها","نمونه‌ها","چطور کار می‌کند","کمک"],en:["Packages","Samples","How it works","Help"]}[lang];
   document.getElementById("nav-packs").textContent = NAV[0];
   document.getElementById("nav-samples").textContent = NAV[1];
