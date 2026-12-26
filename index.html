@@ -100,6 +100,11 @@
 <main id="statusview" style="display:none">
   <h2 id="st-title"></h2>
   <div class="note" id="st-note"></div>
+  <div style="background:rgba(255,255,255,.12);border-radius:99px;height:14px;overflow:hidden;margin:14px 0 8px">
+    <div id="st-bar" style="height:100%;width:10%;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,#ffb03d);transition:width 1s"></div>
+  </div>
+  <div id="st-steps" style="font-size:14px;line-height:2"></div>
+  <div class="note" id="st-timer" style="text-align:center;font-size:17px"></div>
   <div id="st-files"></div>
   <button class="submit" id="st-refresh" onclick="checkStatus()"></button>
   <button class="back" style="margin-top:14px" id="st-home" onclick="showHome()"></button>
@@ -189,6 +194,9 @@ const UI = {
      payNote:"پیسې په حساب پې دې شمېرې ته ولېږه، بیا سکرین شاټ دلته واچوه او امر ولېږه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه.",
      needShot:"لومړی د تادیې سکرین شاټ وټاکه.", sending:"لېږل کېږي...",
      stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
+     steps:["📝 فورمه ترلاسه شوه","💳 تادیه تایید شوه","🛠️ CV جوړېږي","🎉 چمتو دی"],
+     eta:{payment_review:"⏱️ تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⏱️ CV معمولاً په ۱ تر ۲ ساعتونو کې چمتو کېږي",delivered:"",rejected:"",need_more:""},
+     waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
      st:{payment_review:"⏳ سکرین شاټ مو ترلاسه شو. تادیه تاییدېږي، لږ انتظار وکړه.",
          form_received:"⏳ فورمه مو ترلاسه شوه. لږ انتظار وکړه.",
          approved:"✅ تادیه تایید شوه! CV مو جوړېږي، لږ انتظار وکړه.",
@@ -204,6 +212,9 @@ const UI = {
      payNote:"پول را با حساب‌پی به این شماره بفرست، بعد اسکرین‌شات را اینجا بگذار و سفارش را بفرست. اگر بلد نیستی، پیش نماینده حساب‌پی یا صرافی برو.",
      needShot:"اول اسکرین‌شات پرداخت را انتخاب کن.", sending:"فرستاده می‌شود...",
      stTitle:"🧾 سفارش شما", refresh:"🔄 حالت را ببین", home:"⬅ صفحه اول",
+     steps:["📝 فورم رسید","💳 پرداخت تایید شد","🛠️ CV ساخته می‌شود","🎉 آماده است"],
+     eta:{payment_review:"⏱️ پرداخت معمولاً در ۳۰ دقیقه تایید می‌شود",form_received:"⏱️ کمی صبر کنید",approved:"⏱️ CV معمولاً در ۱ تا ۲ ساعت آماده می‌شود",delivered:"",rejected:"",need_more:""},
+     waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
      st:{payment_review:"⏳ اسکرین‌شات رسید. پرداخت بررسی می‌شود، کمی صبر کن.",
          form_received:"⏳ فورم رسید. کمی صبر کن.",
          approved:"✅ پرداخت تایید شد! CV ساخته می‌شود، کمی صبر کن.",
@@ -219,6 +230,9 @@ const UI = {
      payNote:"Send the money by HesabPay to this number, then add the screenshot here and send the order. If you don't know how, go to a HesabPay agent or money changer.",
      needShot:"First choose the payment screenshot.", sending:"Sending...",
      stTitle:"🧾 Your order", refresh:"🔄 Check status", home:"⬅ Home",
+     steps:["📝 Form received","💳 Payment approved","🛠️ CV being made","🎉 Ready"],
+     eta:{payment_review:"⏱️ Payment is usually approved within 30 minutes",form_received:"⏱️ Please wait a little",approved:"⏱️ Your CV is usually ready within 1-2 hours",delivered:"",rejected:"",need_more:""},
+     waited:"Time passed", min:"min", sec:"sec", hour:"hr",
      st:{payment_review:"⏳ Screenshot received. Payment is being checked, please wait.",
          form_received:"⏳ Form received. Please wait.",
          approved:"✅ Payment approved! Your CV is being made, please wait.",
@@ -227,6 +241,7 @@ const UI = {
          need_more:"⏳ Your form is saved."}}};
 let curLang = "ps", curTier = null;
 function showHome(){
+  clearInterval(stPoll); clearInterval(stTick);
   ["formview","payview","statusview"].forEach(v => document.getElementById(v).style.display = "none");
   document.querySelector("main").style.display = "";
   window.scrollTo(0,0);
@@ -337,7 +352,20 @@ async function submitOrder(){
     errEl.textContent = "⚠️ " + ui.err;
   }
 }
-let orderId = "";
+let orderId = "", orderCreated = null, stPoll = null, stTick = null;
+const STAGE = {form_received:1, payment_review:1, need_more:1, approved:3, delivered:4, rejected:0};
+function fmtWait(ms, ui){
+  const sec = Math.max(0, Math.floor(ms/1000));
+  const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), ss = sec%60;
+  const pad = n => String(n).padStart(2,"0");
+  return (h ? h + " " + ui.hour + " " : "") + pad(m) + ":" + pad(ss) + " " + ui.min;
+}
+function tickTimer(){
+  const ui = UI[curLang];
+  const el = document.getElementById("st-timer");
+  if (!orderCreated) { el.textContent = ""; return; }
+  el.textContent = "⏳ " + ui.waited + ": " + fmtWait(Date.now() - orderCreated, ui);
+}
 function showStatus(id){
   orderId = id;
   const ui = UI[curLang];
@@ -349,15 +377,30 @@ function showStatus(id){
   document.getElementById("statusview").style.display = "";
   window.scrollTo(0,0);
   checkStatus();
+  clearInterval(stPoll); clearInterval(stTick);
+  stPoll = setInterval(checkStatus, 15000);
+  stTick = setInterval(tickTimer, 1000);
 }
 async function checkStatus(){
   const ui = UI[curLang];
   try {
     const r = await fetch(API + "/status?id=" + encodeURIComponent(orderId));
     const data = await r.json();
+    if (data.created) orderCreated = data.created;
     let text = ui.st[data.status] || ui.st.form_received;
+    const eta = ui.eta && ui.eta[data.status];
+    if (eta) text += "\n" + eta;
     if (data.msg) text += "\n" + data.msg;
     document.getElementById("st-note").textContent = text;
+    const stage = STAGE[data.status] ?? 1;
+    document.getElementById("st-bar").style.width = (stage/4*100) + "%";
+    document.getElementById("st-steps").innerHTML = ui.steps.map((label,i) =>
+      `<div style="opacity:${i < stage ? 1 : .45}">${i < stage ? "✅" : "⬜"} ${label}</div>`).join("");
+    tickTimer();
+    if (data.status === "delivered" || data.status === "rejected") {
+      clearInterval(stPoll);
+      document.getElementById("st-timer").textContent = "";
+    }
     document.getElementById("st-files").innerHTML = (data.files || []).map(type =>
       `<a class="card hot" style="text-decoration:none" href="${API}/file?id=${orderId}&type=${type}">
          <span class="icon">📄</span><span><b>CV — ${type.toUpperCase()}</b></span>
