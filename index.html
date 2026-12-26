@@ -62,15 +62,14 @@
 </style>
 </head>
 <body>
-<div id="logo-bar" style="position:fixed;top:10px;inset-inline-start:12px;z-index:50;display:flex;align-items:center;gap:8px;background:rgba(10,20,40,.75);padding:5px 12px 5px 5px;border-radius:99px">
-  <img src="logo.jpg" style="width:34px;height:34px;border-radius:50%">
-  <b style="color:#fff;font-size:14px">Easyjoob.com</b>
+<div id="logo-bar" style="position:fixed;top:10px;inset-inline-start:12px;z-index:50;transition:transform .35s,opacity .35s">
+  <img src="logo.jpg" style="width:44px;height:44px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.35)">
 </div>
-<button id="help-btn" onclick="showHelp()" style="position:fixed;top:10px;inset-inline-end:12px;z-index:50;border:0;border-radius:99px;padding:10px 14px;background:#ff8a3d;color:#fff;font-weight:700;font-size:14px">❓ مرسته</button>
+<button id="help-btn" onclick="showHelp()" style="position:fixed;top:12px;inset-inline-end:12px;z-index:50;border:0;border-radius:99px;padding:10px 14px;background:#ff8a3d;color:#fff;font-weight:700;font-size:14px;transition:transform .35s,opacity .35s">❓ مرسته</button>
 <main id="helpview" style="display:none;padding-top:64px">
   <button class="back" onclick="showHome()">⬅</button>
   <h2 id="help-title"></h2>
-  <div class="note" id="help-body" style="line-height:2.1"></div>
+  <div class="note" id="help-body" style="line-height:2.2;font-size:16px;font-family:'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif;white-space:pre-line"></div>
 </main>
 <header class="hero">
   <span class="badge">EASYJOOB.COM</span>
@@ -135,6 +134,16 @@
   <p class="err" id="err"></p>
 </main>
 <script>
+let lastScrollY = 0;
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+  const hide = y > 90 && y > lastScrollY;
+  ["logo-bar","help-btn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.transform = hide ? "translateY(-80px)" : ""; el.style.opacity = hide ? "0" : "1"; }
+  });
+  lastScrollY = y;
+}, {passive:true});
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
@@ -213,7 +222,7 @@ const UI = {
      stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
      steps:["📝 فورمه ترلاسه شوه","💳 تادیه تایید شوه","🛠️ CV جوړېږي","🎉 چمتو دی"],
      eta:{payment_review:"⏱️ تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⏱️ CV معمولاً په ۱ تر ۲ ساعتونو کې چمتو کېږي",delivered:"",rejected:"",need_more:""},
-     help:"❓ مرسته او لارښوونې", helpTitle:"❓ مرسته او لارښوونې", helpBody:"۱️⃣ پکیج وټاکه\n۲️⃣ فورمه ډکه کړه — تیار انتخابونه وکاروه\n۳️⃣ پیسې په حساب پې 0779611341 ولېږه\n۴️⃣ سکرین شاټ دلته اپلوډ کړه او امر ولېږه\n۵️⃣ انتظار وکړه: تادیه په ۳۰ دقیقو، CV په ۱-۲ ساعتونو کې\n۶️⃣ CV له همدې اپ څخه ډاونلوډ کړه\n✏️ بدلون غواړې؟ د اېډېټ تڼۍ ووهه\n📞 ستونزه؟ واټساپ: 0782969523", editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
+     help:"❓ مرسته او لارښوونې", helpTitle:"❓ مرسته او لارښوونې", helpBody:"📦 ۱. پکیج وټاکئ\n📝 ۲. فورمه ډکه کړئ، تیار انتخابونه وکاروئ\n💳 ۳. پیسې په حساب پې ولېږئ: 0779611341\n📸 ۴. سکرین شاټ اپلوډ کړئ او امر ولېږئ\n⏳ ۵. انتظار وکړئ: تادیه په ۳۰ دقیقو کې، CV په ۱ تر ۲ ساعتونو کې\n⬇️ ۶. CV له همدې اپ څخه ډاونلوډ کړئ\n✏️ بدلون غواړئ؟ د اېډېټ تڼۍ ووهئ\n📞 ستونزه لرئ؟ واټساپ: 0782969523", editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
      st:{payment_review:"⏳ سکرین شاټ مو ترلاسه شو. تادیه تاییدېږي، لږ انتظار وکړه.",
          form_received:"⏳ فورمه مو ترلاسه شوه. لږ انتظار وکړه.",
          approved:"✅ تادیه تایید شوه! CV مو جوړېږي، لږ انتظار وکړه.",
