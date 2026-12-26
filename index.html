@@ -339,7 +339,8 @@ function openForm(tier){
     computer:["Word","Excel","PowerPoint","Internet / Email","No computer skills"]};
   document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
     if (CHOICES[key]) return `<div class="field"><label>${label[curLang]}</label>
-      <select id="f-${key}">${CHOICES[key].map(v=>`<option value="${v}">${v || "✍️"}</option>`).join("")}</select></div>`;
+      <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
+      <datalist id="dl-${key}">${CHOICES[key].filter(Boolean).map(v=>`<option value="${v}">`).join("")}</datalist></div>`;
     if (CHIPS[key]) return `<div class="field"><label>${label[curLang]}</label>
       <div>${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div>
       <input id="f-${key}" type="text"></div>`;
