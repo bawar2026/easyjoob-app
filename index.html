@@ -169,7 +169,7 @@
   <button class="submit" id="submitbtn" onclick="submitForm()"></button>
   <p class="err" id="err"></p>
 </main>
-<button id="burger" onclick="toggleBurger()" style="position:fixed;top:66px;inset-inline-start:12px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:#f58c20;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.35)">☰</button><div id="burger-menu" style="display:none;position:fixed;top:118px;inset-inline-start:12px;z-index:61;background:linear-gradient(160deg,#123a7d,#0d2148);border:1px solid rgba(245,140,32,.5);border-radius:20px;padding:12px;min-width:220px;box-shadow:0 12px 40px rgba(0,0,0,.55)"></div><nav id="bottom-nav" style="display:none;transition:transform .35s,opacity .35s;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
+<button id="burger" onclick="toggleBurger()" style="transition:transform .35s,opacity .35s;position:fixed;top:66px;inset-inline-start:12px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:#f58c20;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.35)">☰</button><div id="burger-menu" style="display:none;position:fixed;top:118px;inset-inline-start:12px;z-index:61;background:linear-gradient(160deg,#123a7d,#0d2148);border:1px solid rgba(245,140,32,.5);border-radius:20px;padding:12px;min-width:220px;box-shadow:0 12px 40px rgba(0,0,0,.55)"></div><nav id="bottom-nav" style="display:none;transition:transform .35s,opacity .35s;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
   <button data-tab="packs" onclick="showTab('packs')" style="flex:1;background:none;border:0;color:#ffb03d;font-size:13px;font-weight:700">📦<br><span id="nav-packs">پکیجونه</span></button>
   <button data-tab="samples" onclick="showTab('samples')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">👀<br><span id="nav-samples">نمونې</span></button>
   <button data-tab="how" onclick="showTab('how')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">✅<br><span id="nav-how">څنګه کار کوي</span></button>
@@ -180,7 +180,7 @@ let lastScrollY = 0;
 window.addEventListener("scroll", () => {
   const y = window.scrollY;
   const hide = Math.abs(y - lastScrollY) > 2;
-  ["logo-bar","help-btn","bottom-nav"].forEach(id => {
+  ["logo-bar","help-btn","burger","burger-menu"].forEach(id => {
     const el = document.getElementById(id);
     if (el) { el.style.transform = hide ? (id==="bottom-nav" ? "translateY(90px)" : "translateY(-80px)") : ""; el.style.opacity = hide ? "0" : "1"; }
   });
@@ -189,7 +189,7 @@ window.addEventListener("scroll", () => {
   if (hv && hv.style.display !== "none" && y > 120) showHome();
   clearTimeout(window._navT);
   window._navT = setTimeout(() => {
-    ["logo-bar","help-btn","bottom-nav"].forEach(id => {
+    ["logo-bar","help-btn","burger","burger-menu"].forEach(id => {
       const el = document.getElementById(id);
       if (el) { el.style.transform = ""; el.style.opacity = "1"; }
     });
