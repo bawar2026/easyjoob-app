@@ -696,5 +696,40 @@ function shareLink(){
 }
 render(T[startLang] ? startLang : "ps");
 </script>
+<button id="askai-btn" onclick="toggleAsk()" style="position:fixed;bottom:86px;inset-inline-end:14px;z-index:70;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:12px 18px;font-weight:800;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:bob 2s ease-in-out infinite">🤖 Ask AI</button>
+<style>@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}</style>
+<div id="askai-panel" style="display:none;position:fixed;inset:auto 10px 150px 10px;z-index:71;background:#0d2148;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;max-height:62vh;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.55)">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b>🤖 Ask AI — پوښتنه لرئ؟</b><button onclick="toggleAsk()" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
+  <div id="askai-msgs" style="overflow-y:auto;margin:10px 0;font-size:14px;line-height:1.7;min-height:120px"></div>
+  <div style="display:flex;gap:8px">
+    <input id="askai-in" placeholder="پوښتنه ولیکئ..." style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff" onkeydown="if(event.key==='Enter')askAI()">
+    <button onclick="askAI()" style="background:#f58c20;color:#fff;border:0;border-radius:12px;padding:0 18px;font-weight:800">➤</button>
+  </div>
+</div>
+<script>
+const FAQ=[
+ [["قیمت","بیه","څومره","price","cost","قیمتش"],"CV + کاور لېټر ۱۵۰ افغانۍ، له ثبت نام سره ۲۵۰ افغانۍ. وړیا هم شته: ۳۰ نفره راوله CV وړیا، ۵۰ نفره CV + ثبت نام وړیا."],
+ [["وړیا","free","رایگان"],"وړیا CV لپاره په خپل لینک ۳۰ نفره چینل سبسکرایب کړه، ۵۰ نفره CV + ثبت نام وړیا کېږي. په عمومي صفحه کې وړیا افشن ووهه، لینک دې هلته دی."],
+ [["پیسې","تادیه","حساب","pay","hesabpay","پرداخت"],"پیسې په حساب پې دې شمېرې ته لېږل کېږي: 0779611341. بیا سکرین شاټ په اپ کې واچوه او «امر ولېږه» ووهه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه."],
+ [["وخت","څومره وخت","کله","time","when","چقدر"],"تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي او CV په ۳۰ دقیقو کې چمتو کېږي. له صفحې وتلی شې، وروسته بېرته راشه."],
+ [["ډاونلوډ","download","دانلود"],"CV چې تیار شي، په اپ کې «زما امر» کې ډاونلوډ بټن راځي. Word او PDF دواړه درکول کېږي."],
+ [["ثبت","apply","اپلای","ثبت نام"],"ثبت نام پکیج کې موږ ستا CV او لېټر د ایمیل یا فورم له لارې لېږو او ثبوت درته رالېږو. د دندې لینک یا ایمیل په فورمه کې ولیکه."],
+ [["فورمه","form","فورم"],"پکیج وټاکه، فورمه ډکه کړه. تیار انتخابونه مرسته کوي، هر ځای خپله هم لیکلی شې. نوم، شمېره، ولایت، زده کړې او تجربه ضرور دي."],
+ [["بدلون","اېډېټ","edit","تغییر"],"CV کې بدلون غواړې؟ «زما امر» کې د اېډېټ بټن ووهه او ولیکه چې څه سم شي."],
+ [["ډیزاین","design","نمونه","sample"],"په عمومي صفحه کې د CV ډیزاینونه ښکاري. په فورمه کې وټاکه چې کوم ډیزاین غواړې (۱ تر ۴)."],
+ [["دنده","job","بست","وظیفه"],"تازه دندې په عمومي صفحه لاندې ښکاري. په بست کلیک چینل پوسټ خلاصوي، Apply Now دې پکیجونو ته بیايي."],
+ [["واټساپ","whatsapp","اړیکه","contact"],"ستونزه لرې؟ په واټساپ اړیکه ونیسه: 0782969523"],
+ [["سلام","hello","hi"],"سلام! زه د Easyjoob مرستیال یم. د CV، قیمت، تادیې یا ثبت نام په اړه پوښتنه وکړه."],
+];
+function toggleAsk(){const p=document.getElementById("askai-panel");const open=p.style.display==="none";p.style.display=open?"flex":"none";
+ if(open&&!document.getElementById("askai-msgs").innerHTML)askSay("سلام! 🤖 پوښتنه لرئ؟ د CV، قیمت یا تادیې په اړه وپوښتئ.",false);}
+function askSay(t,me){const m=document.getElementById("askai-msgs");const d=document.createElement("div");
+ d.style.cssText="margin:6px 0;padding:9px 12px;border-radius:14px;max-width:88%;"+(me?"background:#f58c20;color:#fff;margin-inline-start:auto":"background:rgba(255,255,255,.13)");
+ d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}
+function askAI(){const inp=document.getElementById("askai-in");const q=inp.value.trim();if(!q)return;inp.value="";askSay(q,true);
+ const low=q.toLowerCase();let ans=null;
+ for(const [keys,a] of FAQ){if(keys.some(k=>low.includes(k))){ans=a;break;}}
+ setTimeout(()=>askSay(ans||"بخښنه، په دې نه پوهېږم. په واټساپ وپوښته: 0782969523",false),500);}
+</script>
 </body>
 </html>
