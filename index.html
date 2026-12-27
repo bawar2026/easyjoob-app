@@ -696,7 +696,7 @@ function shareLink(){
 }
 render(T[startLang] ? startLang : "ps");
 </script>
-<button id="askai-btn" onclick="toggleAsk()" style="position:fixed;bottom:86px;inset-inline-end:14px;z-index:70;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:12px 18px;font-weight:800;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:bob 2s ease-in-out infinite">🤖 Ask AI</button>
+<button id="askai-btn" onclick="toggleAsk()" style="position:fixed;bottom:84px;inset-inline-end:10px;z-index:70;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:800;font-size:12px;opacity:.92;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:bob 2s ease-in-out infinite">🤖 Ask AI</button>
 <style>@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}</style>
 <div id="askai-panel" style="display:none;position:fixed;inset:auto 10px 150px 10px;z-index:71;background:#0d2148;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;max-height:62vh;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.55)">
   <div style="display:flex;justify-content:space-between;align-items:center"><b>🤖 Ask AI — پوښتنه لرئ؟</b><button onclick="toggleAsk()" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
@@ -719,6 +719,14 @@ const FAQ=[
  [["ډیزاین","design","نمونه","sample"],"په عمومي صفحه کې د CV ډیزاینونه ښکاري. په فورمه کې وټاکه چې کوم ډیزاین غواړې (۱ تر ۴)."],
  [["دنده","job","بست","وظیفه"],"تازه دندې په عمومي صفحه لاندې ښکاري. په بست کلیک چینل پوسټ خلاصوي، Apply Now دې پکیجونو ته بیايي."],
  [["واټساپ","whatsapp","اړیکه","contact"],"ستونزه لرې؟ په واټساپ اړیکه ونیسه: 0782969523"],
+ [["څنګه سي وي","ښه سي وي","cv جوړ","cv څنګه"],"ښه CV: لنډ او روښانه وي، تجربه او مهارتونه د دندې سره سم ولیکه، شمېره او ایمیل سم وي. موږ یې په معیاري ډیزاین کې درته جوړوو، ته فقط فورمه ډکه کړه."],
+ [["تجربه نه لرم","تجربه نشته","no experience"],"تجربه نه لرې؟ زده کړې، کورسونه، رضاکار کار او مهارتونه ولیکه. په فورمه کې هر څه چې لرې ولیکه، موږ یې ښه ترتیب کوو."],
+ [["انټرویو","interview","مصاحبه"],"انټرویو کې: په وخت ورشه، د ادارې په اړه معلومات واخله، خپله تجربه په لنډ ډول ووایه، او په پای کې یوه پوښتنه وکړه."],
+ [["کوم بست","کومه دنده","بست وټاک","which job"],"هغه بست وټاکه چې زده کړې او تجربه دې ورسره سمون خوري. تازه دندې لاندې ښکاري، په بست کلیک پوره معلومات ګورې."],
+ [["ایمیل","email"],"ثبت نام کې ایمیل مهم دی، سم یې ولیکه. که ایمیل نه لرې، په فورمه کې ولیکه چې ایمیل نشته، په واټساپ به درسره مرسته وکړو: 0782969523"],
+ [["عکس","photo","تصویر"],"په CV کې عکس اختیاري دی. که غواړې، په واټساپ یې راولېږه: 0782969523"],
+ [["کورس","سرټیفیکټ","certificate"],"کورسونه او سرټیفیکټونه په فورمه کې ولیکه، CV دې قوي کوي."],
+ [["ژبه","انګلیسي","english"],"ژبې له کچې سره ولیکه: پښتو، دري، انګلیسي — لږ، منځنۍ یا ښه."],
  [["سلام","hello","hi"],"سلام! زه د Easyjoob مرستیال یم. د CV، قیمت، تادیې یا ثبت نام په اړه پوښتنه وکړه."],
 ];
 function toggleAsk(){const p=document.getElementById("askai-panel");const open=p.style.display==="none";p.style.display=open?"flex":"none";
