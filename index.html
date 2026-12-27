@@ -169,7 +169,7 @@
   <button class="submit" id="submitbtn" onclick="submitForm()"></button>
   <p class="err" id="err"></p>
 </main>
-<nav id="bottom-nav" style="transition:transform .35s,opacity .35s;position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
+<button id="burger" onclick="toggleBurger()" style="position:fixed;top:62px;inset-inline-start:12px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:#f58c20;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.35)">☰</button><div id="burger-menu" style="display:none;position:fixed;top:112px;inset-inline-start:12px;z-index:61;background:#0d2148;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px;min-width:190px;box-shadow:0 12px 40px rgba(0,0,0,.55)"></div><nav id="bottom-nav" style="transition:transform .35s,opacity .35s;position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
   <button data-tab="packs" onclick="showTab('packs')" style="flex:1;background:none;border:0;color:#ffb03d;font-size:13px;font-weight:700">📦<br><span id="nav-packs">پکیجونه</span></button>
   <button data-tab="samples" onclick="showTab('samples')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">👀<br><span id="nav-samples">نمونې</span></button>
   <button data-tab="how" onclick="showTab('how')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">✅<br><span id="nav-how">څنګه کار کوي</span></button>
@@ -332,7 +332,13 @@ const UI = {
          rejected:"❌ Payment was not approved. Contact on WhatsApp: 0782969523",
          need_more:"⏳ Your form is saved."}}};
 let curLang = "ps", curTier = null;
-function setNav(show){document.getElementById("bottom-nav").style.display=show?"flex":"none";}
+function setNav(show){document.getElementById("bottom-nav").style.display="none";}
+function toggleBurger(){var m=document.getElementById("burger-menu");var open=m.style.display!=="block";
+ if(open){var items=[["packs","📦"],["samples","👀"],["how","✅"],["help","❓"]];
+  var labels={ps:["پکیجونه","نمونې","څنګه کار کوي","مرسته"],fa:["پکیج‌ها","نمونه‌ها","چگونه کار می‌کند","کمک"],en:["Packages","Samples","How it works","Help"]}[curLang];
+  m.innerHTML=items.map(function(it,i){return '<button onclick="burgerGo(\''+it[0]+'\')" style="display:block;width:100%;text-align:start;background:none;border:0;color:#fff;padding:12px 10px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.12)">'+it[1]+' '+labels[i]+'</button>'}).join("");}
+ m.style.display=open?"block":"none";}
+function burgerGo(t){document.getElementById("burger-menu").style.display="none";if(t==="help")toggleHelp();else showTab(t);}
 function showTab(tab){ setNav(true);
   ["packs","samples","how"].forEach(t => {
     document.getElementById("tab-" + t).style.display = t === tab ? "" : "none";
@@ -628,7 +634,7 @@ function openJob(link){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(link); e
 
 function render(lang){
   curLang = lang;
-  document.getElementById("askai-btn").textContent="🤖 "+({ps:"څه پوښتنه لرې؟",fa:"چه سؤالی داری؟",en:"Have a question?"}[lang]||"څه پوښتنه لرې؟");
+  var _ab=document.getElementById("askai-btn"); if(_ab)_ab.textContent="🤖 "+({ps:"څه پوښتنه لرې؟",fa:"چه سؤالی داری؟",en:"Have a question?"}[lang]||"څه پوښتنه لرې؟");
   const t = T[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
