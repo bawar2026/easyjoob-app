@@ -477,6 +477,8 @@ function showPay(){ setNav(false);
   document.getElementById("pay-submit").textContent = ui.sendOrder;
   document.getElementById("pay-err").textContent = "";
   document.getElementById("formview").style.display = "none";
+  document.getElementById("homeview").style.display = "none";
+  document.querySelector(".hero").style.display = "none";
   document.getElementById("payview").style.display = "";
   window.scrollTo(0,0);
 }
