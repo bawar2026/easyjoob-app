@@ -211,8 +211,10 @@ ps:{dir:"rtl",title:"مسلکي CV",sub:"Cover Letter • دندې ته ثبت �
   cards:[
     ["🎁","free_cv","وړیا CV","په خپل لینک ۳۰ نفره راوله چې چینل سبسکرایب کړي","وړیا","free"],
     ["🎁","free_cv_apply","وړیا CV + ثبت نام","په خپل لینک ۵۰ نفره راوله چې چینل سبسکرایب کړي","وړیا","free"],
-    ["⭐","paid_cv","CV + Cover/Motivation Letter","په Word او PDF کې","۱۵۰ افغانۍ","hot"],
-    ["🏆","paid_cv_apply","CV + Letter + ثبت نام","CV، لیک او دندې ته ثبت نام","۲۵۰ افغانۍ","hot"]],
+    ["🤖","paid_cv","بوټ CV + Cover Letter","په Word او PDF کې","۱۰۰ افغانۍ","hot"],
+    ["🤖","paid_cv_apply","بوټ CV + Letter + ثبت نام","CV، لیک او دندې ته ثبت نام","۱۵۰ افغانۍ","hot"],
+    ["👨‍💼","human_cv","انساني همکار CV + Cover Letter","همکار درسره مرسته کوي، Word او PDF","۱۵۰ افغانۍ","hot"],
+    ["👨‍💼","human_cv_apply","انساني همکار CV + ثبت نام","همکار CV جوړوي او ثبت نام کوي","۲۵۰ افغانۍ","hot"]],
   steps:["۱️⃣ پیکج وټاکه","۲️⃣ پیسې په حساب پې ولېږه او سکرین شاټ بوټ ته ورکړه",
          "۳️⃣ خپل معلومات په فورم کې ولیکه","۴️⃣ CV دې په Word او PDF کې په بوټ کې درلېږل کېږي"],
   pay:"💳 تادیه په <b>حساب پې (HesabPay)</b><br><b>0779611341</b><br>که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه، هغوی یې درلېږي."},
@@ -452,19 +454,19 @@ function submitForm(){
   const digits = (f.phone || "").replace(/\D/g, "").length;
   const required = ["full_name","phone","province","education","experience","skills",
                     "languages","computer","target_job"];
-  if (curTier === "paid_cv" || curTier === "paid_cv_apply") required.push("letter_org","letter_why");
-  if (curTier === "paid_cv_apply" || curTier === "free_cv_apply")
+  if (curTier !== "free_cv" && curTier !== "free_cv_apply") required.push("letter_org","letter_why");
+  if (curTier.endsWith("apply"))
     required.push("apply_job","apply_deadline","apply_docs");
   if (digits < 9 || required.some(k => !f[k])) {
     document.getElementById("err").textContent = ui.err;
     return;
   }
   pendingForm = f;
-  if (curTier.startsWith("paid")) showPay();
+  if (AMOUNT[curTier]) showPay();
   else submitOrder();
 }
 const API = "https://easyjoob-app-api.easyjoob2026.workers.dev";
-const AMOUNT = {paid_cv:150, paid_cv_apply:250};
+const AMOUNT = {paid_cv:100, paid_cv_apply:150, human_cv:150, human_cv_apply:250};
 function showPay(){ setNav(false);
   const ui = UI[curLang];
   document.getElementById("pay-title").textContent = ui.payTitle;
@@ -504,11 +506,11 @@ let sendingOrder=false;
 async function submitOrder(){
   if (sendingOrder) return;
   const ui = UI[curLang];
-  const btn=document.getElementById(curTier.startsWith("paid")?"pay-submit":"submitbtn");
+  const btn=document.getElementById(AMOUNT[curTier]?"pay-submit":"submitbtn");
   const btnText=btn.textContent;
-  const errEl = document.getElementById(curTier.startsWith("paid") ? "pay-err" : "err");
+  const errEl = document.getElementById(AMOUNT[curTier] ? "pay-err" : "err");
   let shot = "";
-  if (curTier.startsWith("paid")) {
+  if (AMOUNT[curTier]) {
     if (!document.getElementById("shot").files[0]) { errEl.textContent = ui.needShot; return; }
     shot = await readShot();
   }
@@ -738,7 +740,7 @@ render(T[startLang] ? startLang : "ps");
 </div>
 <script>
 const FAQ=[
- [["قیمت","بیه","څومره","price","cost","قیمتش"],"CV + کاور لېټر ۱۵۰ افغانۍ، له ثبت نام سره ۲۵۰ افغانۍ. وړیا هم شته: ۳۰ نفره راوله CV وړیا، ۵۰ نفره CV + ثبت نام وړیا."],
+ [["قیمت","بیه","څومره","price","cost","قیمتش"],"بوټ CV ۱۰۰ افغانۍ، له ثبت نام سره ۱۵۰. انساني همکار CV ۱۵۰ افغانۍ، له ثبت نام سره ۲۵۰. وړیا هم شته: ۳۰ نفره راوله CV وړیا، ۵۰ نفره CV + ثبت نام وړیا."],
  [["وړیا","free","رایگان"],"وړیا CV لپاره په خپل لینک ۳۰ نفره چینل سبسکرایب کړه، ۵۰ نفره CV + ثبت نام وړیا کېږي. په عمومي صفحه کې وړیا افشن ووهه، لینک دې هلته دی."],
  [["پیسې","تادیه","حساب","pay","hesabpay","پرداخت"],"پیسې په حساب پې دې شمېرې ته لېږل کېږي: 0779611341. بیا سکرین شاټ په اپ کې واچوه او «امر ولېږه» ووهه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه."],
  [["وخت","څومره وخت","کله","time","when","چقدر"],"تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي او CV په ۳۰ دقیقو کې چمتو کېږي. له صفحې وتلی شې، وروسته بېرته راشه."],
