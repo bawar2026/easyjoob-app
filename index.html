@@ -601,9 +601,17 @@ async function loadJobs(){
     const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kabul"});
     document.getElementById("jobs-list").innerHTML=latestJobs.map((j,i)=>{
       const isNew=(j.date&&j.date===today)||(!j.date&&i<3);
-      const badge=isNew?`<span style="background:#e53935;color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;margin-inline-start:6px;vertical-align:middle">New</span>`:"";
-      return `<div class="card" style="cursor:default"><span class="icon">💼</span><span style="flex:1;cursor:pointer" onclick="openJob(latestJobs[${i}].link)"><b>${j.title}</b>${badge}</span><button onclick="applyNow(${i})" style="background:#f58c20;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700">Apply Now</button></div>`;}).join("");
-  }catch(e){}
+      const parts=(j.title||"").split(" — ");
+      const title=parts[0], org=parts.slice(1).join(" — ");
+      const badge=isNew?`<span style="background:#e53935;color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.5px">NEW</span>`:"";
+      const chip=t=>t?`<span style="background:rgba(255,255,255,.14);border-radius:99px;padding:3px 9px;font-size:11px">${t}</span>`:"";
+      return `<div style="background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:13px 14px;margin:10px 0;text-align:left" dir="ltr">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <b style="font-size:15px;line-height:1.35;cursor:pointer;flex:1" onclick="openJob(latestJobs[${i}].link)">${title}</b>${badge}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:9px 0">${chip("🏢 "+org)}${chip(j.date?"📅 "+j.date:"")}</div>
+        <button onclick="applyNow(${i})" style="background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13px">Apply Now →</button>
+      </div>`;}).join("");
 }
 function applyNow(i){ window.selectedJob=latestJobs[i]||null; showTab("packs"); window.scrollTo(0,0); }
 function openJob(link){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(link); else window.open(link,"_blank"); }
