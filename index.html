@@ -35,6 +35,16 @@
     padding:8px 13px;border-radius:999px;font-size:15px;white-space:nowrap}
   .card.hot .price{background:#f58c20}
   .free{background:#1d9e62!important}
+  #packs{perspective:900px}
+  #packs .card{background:linear-gradient(145deg,#ffffff,#dbe9ff);border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 18px 30px rgba(0,0,0,.45),inset 0 1px 0 #fff;transform:rotateX(7deg);transform-style:preserve-3d;
+    transition:transform .25s;margin-bottom:16px}
+  #packs .card:nth-child(even){transform:rotateX(7deg) rotateY(-4deg)}
+  #packs .card:nth-child(odd){transform:rotateX(7deg) rotateY(4deg)}
+  #packs .card:active{transform:rotateX(0) scale(.98)}
+  #packs .card.hot{background:linear-gradient(145deg,#fff7ec,#ffd9a8)}
+  #packs .icon{box-shadow:0 8px 16px rgba(0,0,0,.25);transform:translateZ(24px)}
+  #packs .price{box-shadow:0 8px 16px rgba(0,0,0,.3);transform:translateZ(24px)}
   .samples{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .sample{background:linear-gradient(150deg,#123a7d,#185ab4);border:1px solid rgba(255,255,255,.25);
     color:#fff;border-radius:18px;padding:20px 10px;font-size:17px;font-weight:700;cursor:pointer;text-align:center}
