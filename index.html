@@ -695,7 +695,7 @@ function openFree(tier){ setNav(false);
   document.getElementById("free-note").textContent = ft.n;
   document.getElementById("free-share").textContent = ft.s;
   document.getElementById("free-check").textContent = ft.c;
-  document.getElementById("free-link").textContent = "…";
+  try{freeLink=localStorage.getItem("easyjoob_link")||"";}catch(e){} document.getElementById("free-link").textContent = freeLink || "…";
   document.getElementById("free-err").textContent = "";
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
@@ -709,7 +709,7 @@ async function checkFree(){
   try {
     const r = await fetch(API + "/count?uid=" + uid);
     const d = await r.json();
-    freeLink = d.link || "";
+    freeLink = d.link || freeLink || ""; try{if(freeLink)localStorage.setItem("easyjoob_link",freeLink);}catch(e){} if(!freeLink)setTimeout(checkFree,3000);
     document.getElementById("free-link").textContent = freeLink || ft.wait;
     document.getElementById("free-err").textContent =
       "🔢 " + ft.cnt + ": " + d.count + " / " + need + (d.count >= need ? " ✅" : " — " + (need - d.count) + " " + ft.left);
