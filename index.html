@@ -387,6 +387,14 @@ function openForm(tier){
     return `<div class="field"><label>${label[curLang]}</label>
       <input id="f-${key}" type="${type}"></div>`;
   }).join("");
+  if (window.selectedJob) {
+    const tj = document.getElementById("f-target_job");
+    if (tj && !tj.value) tj.value = window.selectedJob.title;
+    const aj = document.getElementById("f-apply_job");
+    if (aj && !aj.value) aj.value = window.selectedJob.title + "\n" + window.selectedJob.link;
+    const lo = document.getElementById("f-letter_org");
+    if (lo && !lo.value) lo.value = window.selectedJob.title;
+  }
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.getElementById("formview").style.display = "";
@@ -570,14 +578,16 @@ async function checkStatus(){
   } catch(e) {}
 }
 
+let latestJobs=[];
 async function loadJobs(){
   try{
     const r=await fetch(API+"/jobs"); const d=await r.json();
-    document.getElementById("jobs-list").innerHTML=(d.jobs||[]).map(j=>
-      `<div class="card" style="cursor:default"><span class="icon">💼</span><span style="flex:1"><b>${j.title}</b></span><button onclick="applyNow()" style="background:#f58c20;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700">Apply Now</button></div>`).join("");
+    latestJobs=d.jobs||[];
+    document.getElementById("jobs-list").innerHTML=latestJobs.map((j,i)=>
+      `<div class="card" style="cursor:default"><span class="icon">💼</span><span style="flex:1;cursor:pointer" onclick="openJob(latestJobs[${i}].link)"><b>${j.title}</b></span><button onclick="applyNow(${i})" style="background:#f58c20;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700">Apply Now</button></div>`).join("");
   }catch(e){}
 }
-function applyNow(){ showTab("packs"); window.scrollTo(0,0); }
+function applyNow(i){ window.selectedJob=latestJobs[i]||null; showTab("packs"); window.scrollTo(0,0); }
 function openJob(link){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(link); else window.open(link,"_blank"); }
 
 function render(lang){
