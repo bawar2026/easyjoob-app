@@ -672,8 +672,9 @@ function render(lang){
        <span class="price ${c[5]==='free'?'free':''}">${c[4]}</span>
      </button>`).join("");
   document.getElementById("samples").innerHTML = [1,2,3,4].map(n =>
-    `<button class="sample" onclick="act({a:'sample',n:${n},lang:'${lang}'})">
-       <span>📄</span>${t.sample} ${n}</button>`).join("");
+    `<button class="sample" onclick="viewSample(${n})" style="padding:0;overflow:hidden">
+       <div oncontextmenu="return false" style="aspect-ratio:0.71;background:url(design${[1,2,5,6][n-1]}.jpg) center/cover;-webkit-touch-callout:none;user-select:none"></div>
+       <div style="padding:10px">${t.sample} ${n}</div></button>`).join("");
   document.getElementById("steps").innerHTML = t.steps.join("<br>");
   let saved = ""; try { saved = localStorage.getItem("easyjoob_order") || ""; } catch(e) {}
   if (saved) document.getElementById("packs").innerHTML +=
@@ -758,6 +759,9 @@ const FAQ=[
  [["ژبه","انګلیسي","english"],"ژبې له کچې سره ولیکه: پښتو، دري، انګلیسي — لږ، منځنۍ یا ښه."],
  [["سلام","hello","hi"],"سلام! زه د Easyjoob مرستیال یم. د CV، قیمت، تادیې یا ثبت نام په اړه پوښتنه وکړه."],
 ];
+function viewSample(n){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:90;background:rgba(4,10,24,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px";
+ d.innerHTML='<div oncontextmenu="return false" style="width:min(92vw,420px);aspect-ratio:0.71;border-radius:16px;background:url(design'+[1,2,5,6][n-1]+'.jpg) center/cover;box-shadow:0 24px 60px rgba(0,0,0,.7);-webkit-touch-callout:none;user-select:none"></div><button style="margin-top:16px;background:#f58c20;color:#fff;border:0;border-radius:99px;padding:12px 34px;font-size:16px;font-weight:800">✕ بند کړه</button>';
+ d.onclick=function(){d.remove()};document.body.appendChild(d);}
 function toggleAsk(){const p=document.getElementById("askai-panel");const open=p.style.display==="none";p.style.display=open?"flex":"none";document.getElementById("askai-btn").style.display=open?"none":"";
  if(open&&!document.getElementById("askai-msgs").innerHTML)askSay("سلام! 🤖 پوښتنه لرئ؟ د CV، قیمت یا تادیې په اړه وپوښتئ.",false);}
 function askSay(t,me){const m=document.getElementById("askai-msgs");const d=document.createElement("div");
