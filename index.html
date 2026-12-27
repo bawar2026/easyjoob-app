@@ -532,12 +532,10 @@ async function submitOrder(){
     const data = await r.json();
     if (!data.ok) throw new Error("bad");
     try { localStorage.setItem("easyjoob_order", data.id); } catch(e) {}
-    if(curTier.startsWith("human")){window.open("https://docs.google.com/forms/d/e/1FAIpQLSfPX7L-u4cAhR4IGVjI0HpNq3Jx2bVaroP5J9siOVoY5KZkpA/viewform","_blank");}
     showStatus(data.id);
   } catch(e) {
     sendingOrder=false; btn.disabled=false; btn.textContent=btnText;
     errEl.style.color = "#ffb3b3";
-    if(curTier.startsWith("human")){window.open("https://docs.google.com/forms/d/e/1FAIpQLSfPX7L-u4cAhR4IGVjI0HpNq3Jx2bVaroP5J9siOVoY5KZkpA/viewform","_blank"); errEl.textContent="✅ فورم خلاص شو، سکرین شاټ واټساپ ته ولېږه: 0782969523"; return;}
     errEl.textContent = "⚠️ بیا هڅه وکړه / واټساپ: 0782969523";
   }
 }
@@ -616,6 +614,10 @@ async function checkStatus(){
     if (data.msg) text += "\n" + data.msg;
     if (data.tier && data.tier.includes("apply")) text += "\n" + ({ps:"📌 ثبت نام: صبر وکړئ، موږ به ستاسو CV او لېټر د ایمیل یا فورم له لارې ولېږو او ثبوت به درته راولېږو. که څه پاتې وي، په واټساپ اړیکه ونیسئ: 0782969523",fa:"📌 ثبت‌نام: صبر کنید، CV و نامه شما را با ایمیل یا فورم می‌فرستیم و ثبوت را برای تان می‌فرستیم. اگر چیزی ماند، در واتساپ تماس بگیرید: 0782969523",en:"📌 Application: please wait, we will send your CV and letter by email or form and send you the proof. If anything remains, contact on WhatsApp: 0782969523"}[curLang]);
     document.getElementById("st-note").textContent = text;
+    if(data.tier && data.tier.startsWith("human") && data.status==="approved" && !document.getElementById("gform-btn")){
+      const a=document.createElement("a"); a.id="gform-btn"; a.href="https://docs.google.com/forms/d/e/1FAIpQLSfPX7L-u4cAhR4IGVjI0HpNq3Jx2bVaroP5J9siOVoY5KZkpA/viewform"; a.target="_blank"; a.textContent="📝 ګوګل فورم ډک کړه"; a.style.cssText="display:block;text-align:center;background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;font-weight:800;border-radius:16px;padding:14px;margin:12px 0;text-decoration:none";
+      document.getElementById("st-note").after(a);
+    }
     document.getElementById("st-wait").style.display = ["payment_review","form_received","approved","need_more"].includes(data.status) ? "" : "none";
     const stage = STAGE[data.status] ?? 1;
     document.getElementById("st-bar").style.width = (stage/4*100) + "%";
