@@ -735,10 +735,13 @@ function toggleAsk(){const p=document.getElementById("askai-panel");const open=p
 function askSay(t,me){const m=document.getElementById("askai-msgs");const d=document.createElement("div");
  d.style.cssText="margin:6px 0;padding:9px 12px;border-radius:14px;max-width:88%;"+(me?"background:#f58c20;color:#fff;margin-inline-start:auto":"background:rgba(255,255,255,.13)");
  d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}
-function askAI(){const inp=document.getElementById("askai-in");const q=inp.value.trim();if(!q)return;inp.value="";askSay(q,true);
- const low=q.toLowerCase();let ans=null;
- for(const [keys,a] of FAQ){if(keys.some(k=>low.includes(k))){ans=a;break;}}
- setTimeout(()=>askSay(ans||"بخښنه، په دې نه پوهېږم. په واټساپ وپوښته: 0782969523",false),500);}
+async function askAI(){const inp=document.getElementById("askai-in");const q=inp.value.trim();if(!q)return;inp.value="";askSay(q,true);askSay("⏳...",false);
+ const msgs=document.getElementById("askai-msgs");const wait=msgs.lastChild;
+ try{const r=await fetch(API+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q})});
+  const d=await r.json(); if(d.ok&&d.a){wait.textContent=d.a;return;} throw 0;}
+ catch(e){const low=q.toLowerCase();let ans=null;
+  for(const [keys,a] of FAQ){if(keys.some(k=>low.includes(k))){ans=a;break;}}
+  wait.textContent=ans||"بخښنه، اوس ځواب نه شم درکولی. په واټساپ وپوښته: 0782969523";}}
 </script>
 </body>
 </html>
