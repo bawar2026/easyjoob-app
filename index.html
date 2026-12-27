@@ -537,7 +537,8 @@ async function submitOrder(){
   } catch(e) {
     sendingOrder=false; btn.disabled=false; btn.textContent=btnText;
     errEl.style.color = "#ffb3b3";
-    errEl.textContent = "⚠️ " + ui.err;
+    if(curTier.startsWith("human")){window.open("https://docs.google.com/forms/d/e/1FAIpQLSfPX7L-u4cAhR4IGVjI0HpNq3Jx2bVaroP5J9siOVoY5KZkpA/viewform","_blank"); errEl.textContent="✅ فورم خلاص شو، سکرین شاټ واټساپ ته ولېږه: 0782969523"; return;}
+    errEl.textContent = "⚠️ بیا هڅه وکړه / واټساپ: 0782969523";
   }
 }
 let orderId = "", orderCreated = null, stPoll = null, stTick = null;
