@@ -332,7 +332,9 @@ const UI = {
          rejected:"❌ Payment was not approved. Contact on WhatsApp: 0782969523",
          need_more:"⏳ Your form is saved."}}};
 let curLang = "ps", curTier = null;
-function setNav(show){document.getElementById("bottom-nav").style.display="none";}
+function setNav(show){document.getElementById("bottom-nav").style.display="none";
+ ["logo-bar","help-btn","burger","askai-btn"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=show?"":"none";});
+ if(!show){var m=document.getElementById("burger-menu");if(m)m.style.display="none";var a=document.getElementById("askai-panel");if(a)a.style.display="none";}}
 function toggleBurger(){var m=document.getElementById("burger-menu");var open=m.style.display!=="block";
  if(open){var items=[["packs","📦"],["samples","👀"],["how","✅"],["help","❓"],["about","ℹ️"]];
   var labels={ps:["پکیجونه","نمونې","څنګه کار کوي","مرسته","زموږ په اړه"],fa:["پکیج‌ها","نمونه‌ها","چگونه کار می‌کند","کمک","درباره ما"],en:["Packages","Samples","How it works","Help","About"]}[curLang];
