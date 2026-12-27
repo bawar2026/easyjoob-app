@@ -757,7 +757,7 @@ const FAQ=[
  [["ژبه","انګلیسي","english"],"ژبې له کچې سره ولیکه: پښتو، دري، انګلیسي — لږ، منځنۍ یا ښه."],
  [["سلام","hello","hi"],"سلام! زه د Easyjoob مرستیال یم. د CV، قیمت، تادیې یا ثبت نام په اړه پوښتنه وکړه."],
 ];
-function toggleAsk(){const p=document.getElementById("askai-panel");const open=p.style.display==="none";p.style.display=open?"flex":"none";
+function toggleAsk(){const p=document.getElementById("askai-panel");const open=p.style.display==="none";p.style.display=open?"flex":"none";document.getElementById("askai-btn").style.display=open?"none":"";
  if(open&&!document.getElementById("askai-msgs").innerHTML)askSay("سلام! 🤖 پوښتنه لرئ؟ د CV، قیمت یا تادیې په اړه وپوښتئ.",false);}
 function askSay(t,me){const m=document.getElementById("askai-msgs");const d=document.createElement("div");
  d.style.cssText="margin:8px 0;padding:11px 14px;border-radius:18px;max-width:86%;font-size:14.5px;line-height:1.8;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:pre-wrap;"+(me?"background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;margin-inline-start:auto;border-end-end-radius:4px":"background:rgba(255,255,255,.96);color:#12264d;border-end-start-radius:4px");
