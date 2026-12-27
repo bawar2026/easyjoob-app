@@ -57,6 +57,8 @@
   .submit:disabled{opacity:.75}
   .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-inline-end:8px}
   @keyframes sp{to{transform:rotate(360deg)}}
+  .dots::after{content:'';animation:dots 1.4s steps(4) infinite}
+  @keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
   .back{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);
     padding:9px 20px;border-radius:999px;font-size:15px;cursor:pointer;margin-bottom:14px}
   .note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;
@@ -133,6 +135,7 @@
 <main id="statusview" style="display:none;padding-top:64px">
   <h2 id="st-title"></h2>
   <div class="note" id="st-note"></div>
+  <div id="st-wait" style="text-align:center;font-size:30px;margin:10px 0;display:none">⏳<span class="dots"></span></div>
   <div style="background:rgba(255,255,255,.12);border-radius:99px;height:14px;overflow:hidden;margin:14px 0 8px">
     <div id="st-bar" style="height:100%;width:10%;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,#ffb03d);transition:width 1s"></div>
   </div>
@@ -275,8 +278,8 @@ const UI = {
      needShot:"لومړی د تادیې سکرین شاټ وټاکه.", sending:"لېږل کېږي...",
      stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
      steps:["📝 فورمه ترلاسه شوه","💳 تادیه تایید شوه","🛠️ CV جوړېږي","🎉 چمتو دی"],
-     eta:{payment_review:"⏱️ تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⏱️ CV معمولاً په ۱ تر ۲ ساعتونو کې چمتو کېږي",delivered:"",rejected:"",need_more:""},
-     help:"❓ مرسته او لارښوونې", helpTitle:"❓ مرسته او لارښوونې", helpBody:"📦 ۱. پکیج وټاکئ\n📝 ۲. فورمه ډکه کړئ، تیار انتخابونه وکاروئ\n💳 ۳. پیسې په حساب پې ولېږئ: 0779611341\n📸 ۴. سکرین شاټ اپلوډ کړئ او امر ولېږئ\n⏳ ۵. انتظار وکړئ: تادیه په ۳۰ دقیقو کې، CV په ۱ تر ۲ ساعتونو کې\n⬇️ ۶. CV له همدې اپ څخه ډاونلوډ کړئ\n✏️ بدلون غواړئ؟ د اېډېټ تڼۍ ووهئ\n📞 ستونزه لرئ؟ واټساپ: 0782969523", editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
+     eta:{payment_review:"⏱️ تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⏱️ ستاسو CV به په ۳۰ دقیقو کې په معیاري او ښکلي ډول چمتو وي. تاسو له دې صفحې وتلی شئ، ۳۰ دقیقې وروسته بېرته راشئ او ډاونلوډ یې کړئ.",delivered:"",rejected:"",need_more:""},
+     help:"❓ مرسته او لارښوونې", helpTitle:"❓ مرسته او لارښوونې", helpBody:"📦 ۱. پکیج وټاکئ\n📝 ۲. فورمه ډکه کړئ، تیار انتخابونه وکاروئ\n💳 ۳. پیسې په حساب پې ولېږئ: 0779611341\n📸 ۴. سکرین شاټ اپلوډ کړئ او امر ولېږئ\n⏳ ۵. انتظار وکړئ: تادیه په ۳۰ دقیقو کې، CV په ۳۰ دقیقو کې\n⬇️ ۶. CV له همدې اپ څخه ډاونلوډ کړئ\n✏️ بدلون غواړئ؟ د اېډېټ تڼۍ ووهئ\n📞 ستونزه لرئ؟ واټساپ: 0782969523", editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
      st:{payment_review:"⏳ سکرین شاټ مو ترلاسه شو. تادیه تاییدېږي، لږ انتظار وکړه.",
          form_received:"⏳ فورمه مو ترلاسه شوه. لږ انتظار وکړه.",
          approved:"✅ تادیه تایید شوه! CV مو جوړېږي، لږ انتظار وکړه.",
@@ -293,8 +296,8 @@ const UI = {
      needShot:"اول اسکرین‌شات پرداخت را انتخاب کن.", sending:"فرستاده می‌شود...",
      stTitle:"🧾 سفارش شما", refresh:"🔄 حالت را ببین", home:"⬅ صفحه اول",
      steps:["📝 فورم رسید","💳 پرداخت تایید شد","🛠️ CV ساخته می‌شود","🎉 آماده است"],
-     eta:{payment_review:"⏱️ پرداخت معمولاً در ۳۰ دقیقه تایید می‌شود",form_received:"⏱️ کمی صبر کنید",approved:"⏱️ CV معمولاً در ۱ تا ۲ ساعت آماده می‌شود",delivered:"",rejected:"",need_more:""},
-     help:"❓ کمک و راهنمایی", helpTitle:"❓ کمک و راهنمایی", helpBody:"۱️⃣ پکیج را انتخاب کن\n۲️⃣ فورم را پر کن — از انتخاب‌های آماده استفاده کن\n۳️⃣ پول را با حساب‌پی 0779611341 بفرست\n۴️⃣ اسکرین‌شات را اینجا بگذار و سفارش را بفرست\n۵️⃣ صبر کن: پرداخت در ۳۰ دقیقه، CV در ۱-۲ ساعت\n۶️⃣ CV را از همین اپ دانلود کن\n✏️ تغییر می‌خواهی؟ دکمه ویرایش را بزن\n📞 مشکل؟ واتساپ: 0782969523", editBtn:"✏️ ویرایش می‌خواهم", editLabel:"چه تغییری می‌خواهی؟ بنویس", editSend:"✅ بفرست", editDone:"✅ درخواست فرستاده شد، CV اصلاح می‌شود.", waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
+     eta:{payment_review:"⏱️ پرداخت معمولاً در ۳۰ دقیقه تایید می‌شود",form_received:"⏱️ کمی صبر کنید",approved:"⏱️ CV شما در ۳۰ دقیقه به شکل معیاری و زیبا آماده می‌شود. می‌توانید از این صفحه بیرون شوید، بعد از ۳۰ دقیقه برگردید و دانلود کنید.",delivered:"",rejected:"",need_more:""},
+     help:"❓ کمک و راهنمایی", helpTitle:"❓ کمک و راهنمایی", helpBody:"۱️⃣ پکیج را انتخاب کن\n۲️⃣ فورم را پر کن — از انتخاب‌های آماده استفاده کن\n۳️⃣ پول را با حساب‌پی 0779611341 بفرست\n۴️⃣ اسکرین‌شات را اینجا بگذار و سفارش را بفرست\n۵️⃣ صبر کن: پرداخت در ۳۰ دقیقه، CV در ۳۰ دقیقه\n۶️⃣ CV را از همین اپ دانلود کن\n✏️ تغییر می‌خواهی؟ دکمه ویرایش را بزن\n📞 مشکل؟ واتساپ: 0782969523", editBtn:"✏️ ویرایش می‌خواهم", editLabel:"چه تغییری می‌خواهی؟ بنویس", editSend:"✅ بفرست", editDone:"✅ درخواست فرستاده شد، CV اصلاح می‌شود.", waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
      st:{payment_review:"⏳ اسکرین‌شات رسید. پرداخت بررسی می‌شود، کمی صبر کن.",
          form_received:"⏳ فورم رسید. کمی صبر کن.",
          approved:"✅ پرداخت تایید شد! CV ساخته می‌شود، کمی صبر کن.",
@@ -311,8 +314,8 @@ const UI = {
      needShot:"First choose the payment screenshot.", sending:"Sending...",
      stTitle:"🧾 Your order", refresh:"🔄 Check status", home:"⬅ Home",
      steps:["📝 Form received","💳 Payment approved","🛠️ CV being made","🎉 Ready"],
-     eta:{payment_review:"⏱️ Payment is usually approved within 30 minutes",form_received:"⏱️ Please wait a little",approved:"⏱️ Your CV is usually ready within 1-2 hours",delivered:"",rejected:"",need_more:""},
-     help:"❓ Help & guide", helpTitle:"❓ Help & guide", helpBody:"1️⃣ Choose a package\n2️⃣ Fill the form — use the ready choices\n3️⃣ Pay by HesabPay 0779611341\n4️⃣ Upload the screenshot here and send the order\n5️⃣ Wait: payment within 30 min, CV within 1-2 hours\n6️⃣ Download your CV from this app\n✏️ Want a change? Tap the edit button\n📞 Problem? WhatsApp: 0782969523", editBtn:"✏️ Request an edit", editLabel:"What change do you want? Write it", editSend:"✅ Send", editDone:"✅ Request sent, your CV will be fixed.", waited:"Time passed", min:"min", sec:"sec", hour:"hr",
+     eta:{payment_review:"⏱️ Payment is usually approved within 30 minutes",form_received:"⏱️ Please wait a little",approved:"⏱️ Your CV will be ready in 30 minutes, standard and beautiful. You can leave this page and come back after 30 minutes to download it.",delivered:"",rejected:"",need_more:""},
+     help:"❓ Help & guide", helpTitle:"❓ Help & guide", helpBody:"1️⃣ Choose a package\n2️⃣ Fill the form — use the ready choices\n3️⃣ Pay by HesabPay 0779611341\n4️⃣ Upload the screenshot here and send the order\n5️⃣ Wait: payment within 30 min, CV within 30 minutes\n6️⃣ Download your CV from this app\n✏️ Want a change? Tap the edit button\n📞 Problem? WhatsApp: 0782969523", editBtn:"✏️ Request an edit", editLabel:"What change do you want? Write it", editSend:"✅ Send", editDone:"✅ Request sent, your CV will be fixed.", waited:"Time passed", min:"min", sec:"sec", hour:"hr",
      st:{payment_review:"⏳ Screenshot received. Payment is being checked, please wait.",
          form_received:"⏳ Form received. Please wait.",
          approved:"✅ Payment approved! Your CV is being made, please wait.",
@@ -573,6 +576,7 @@ async function checkStatus(){
     if (data.msg) text += "\n" + data.msg;
     if (data.tier && data.tier.includes("apply")) text += "\n" + ({ps:"📌 ثبت نام: صبر وکړئ، موږ به ستاسو CV او لېټر د ایمیل یا فورم له لارې ولېږو او ثبوت به درته راولېږو. که څه پاتې وي، په واټساپ اړیکه ونیسئ: 0782969523",fa:"📌 ثبت‌نام: صبر کنید، CV و نامه شما را با ایمیل یا فورم می‌فرستیم و ثبوت را برای تان می‌فرستیم. اگر چیزی ماند، در واتساپ تماس بگیرید: 0782969523",en:"📌 Application: please wait, we will send your CV and letter by email or form and send you the proof. If anything remains, contact on WhatsApp: 0782969523"}[curLang]);
     document.getElementById("st-note").textContent = text;
+    document.getElementById("st-wait").style.display = ["payment_review","form_received","approved","need_more"].includes(data.status) ? "" : "none";
     const stage = STAGE[data.status] ?? 1;
     document.getElementById("st-bar").style.width = (stage/4*100) + "%";
     document.getElementById("st-steps").innerHTML = ui.steps.map((label,i) =>
