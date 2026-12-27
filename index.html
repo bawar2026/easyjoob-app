@@ -583,8 +583,11 @@ async function loadJobs(){
   try{
     const r=await fetch(API+"/jobs"); const d=await r.json();
     latestJobs=d.jobs||[];
-    document.getElementById("jobs-list").innerHTML=latestJobs.map((j,i)=>
-      `<div class="card" style="cursor:default"><span class="icon">💼</span><span style="flex:1;cursor:pointer" onclick="openJob(latestJobs[${i}].link)"><b>${j.title}</b></span><button onclick="applyNow(${i})" style="background:#f58c20;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700">Apply Now</button></div>`).join("");
+    const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kabul"});
+    document.getElementById("jobs-list").innerHTML=latestJobs.map((j,i)=>{
+      const isNew=(j.date&&j.date===today)||(!j.date&&i<3);
+      const badge=isNew?`<span style="background:#e53935;color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;margin-inline-start:6px;vertical-align:middle">New</span>`:"";
+      return `<div class="card" style="cursor:default"><span class="icon">💼</span><span style="flex:1;cursor:pointer" onclick="openJob(latestJobs[${i}].link)"><b>${j.title}</b>${badge}</span><button onclick="applyNow(${i})" style="background:#f58c20;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700">Apply Now</button></div>`;}).join("");
   }catch(e){}
 }
 function applyNow(i){ window.selectedJob=latestJobs[i]||null; showTab("packs"); window.scrollTo(0,0); }
