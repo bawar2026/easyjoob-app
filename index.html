@@ -450,6 +450,7 @@ function addChip(id, val){
 }
 let pendingForm = null;
 function submitForm(){
+  if(curTier.startsWith("human")){pendingForm={};showPay();return;}
   const ui = UI[curLang];
   const f = {};
   document.querySelectorAll("#fields [id^='f-']").forEach(el => {
