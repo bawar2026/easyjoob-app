@@ -388,7 +388,7 @@ function showHome(){ setNav(true);
   document.querySelector(".hero").style.display = "";
   window.scrollTo(0,0);
 }
-function openForm(tier){ setNav(false);
+function openForm(tier){ if(tier.startsWith("human")){window.open("https://docs.google.com/forms/d/e/1FAIpQLSfPX7L-u4cAhR4IGVjI0HpNq3Jx2bVaroP5J9siOVoY5KZkpA/viewform","_blank");} setNav(false);
   curTier = tier;
   const t = T[curLang], ui = UI[curLang];
   const card = t.cards.find(c => c[1] === tier);
