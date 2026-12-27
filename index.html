@@ -628,6 +628,7 @@ function openJob(link){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(link); e
 
 function render(lang){
   curLang = lang;
+  document.getElementById("askai-btn").textContent="🤖 "+({ps:"څه پوښتنه لرې؟",fa:"چه سؤالی داری؟",en:"Have a question?"}[lang]||"څه پوښتنه لرې؟");
   const t = T[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
@@ -705,7 +706,7 @@ function shareLink(){
 }
 render(T[startLang] ? startLang : "ps");
 </script>
-<button id="askai-btn" onclick="toggleAsk()" style="position:fixed;bottom:84px;inset-inline-end:10px;z-index:70;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:800;font-size:12px;opacity:.92;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:bob 2s ease-in-out infinite">🤖 Ask AI</button>
+<button id="askai-btn" onclick="toggleAsk()" style="position:fixed;bottom:84px;inset-inline-end:10px;z-index:70;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:800;font-size:12px;opacity:.92;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:bob 2s ease-in-out infinite">🤖 څه پوښتنه لرې؟</button>
 <style>@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}</style>
 <div id="askai-panel" style="display:none;position:fixed;inset:auto 10px 150px 10px;z-index:71;background:#0d2148;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;max-height:62vh;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.55)">
   <div style="display:flex;justify-content:space-between;align-items:center"><b>🤖 Ask AI — پوښتنه لرئ؟</b><button onclick="toggleAsk()" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
