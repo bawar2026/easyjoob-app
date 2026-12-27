@@ -54,6 +54,9 @@
   .submit{width:100%;background:#f58c20;color:#fff;border:none;padding:17px;border-radius:16px;
     font-size:19px;font-weight:800;cursor:pointer;margin-top:6px}
   .submit:active{transform:scale(.98)}
+  .submit:disabled{opacity:.75}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-inline-end:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
   .back{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);
     padding:9px 20px;border-radius:999px;font-size:15px;cursor:pointer;margin-bottom:14px}
   .note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;
@@ -466,14 +469,20 @@ function readShot(){
     img.src = URL.createObjectURL(file);
   });
 }
+let sendingOrder=false;
 async function submitOrder(){
+  if (sendingOrder) return;
   const ui = UI[curLang];
+  const btn=document.getElementById(curTier.startsWith("paid")?"pay-submit":"submitbtn");
+  const btnText=btn.textContent;
   const errEl = document.getElementById(curTier.startsWith("paid") ? "pay-err" : "err");
   let shot = "";
   if (curTier.startsWith("paid")) {
     if (!document.getElementById("shot").files[0]) { errEl.textContent = ui.needShot; return; }
     shot = await readShot();
   }
+  sendingOrder=true; btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span>'+ui.sending;
   errEl.style.color = "#9fe8bb"; errEl.textContent = ui.sending;
   try {
     const r = await fetch(API + "/order", {method:"POST",
@@ -484,6 +493,7 @@ async function submitOrder(){
     try { localStorage.setItem("easyjoob_order", data.id); } catch(e) {}
     showStatus(data.id);
   } catch(e) {
+    sendingOrder=false; btn.disabled=false; btn.textContent=btnText;
     errEl.style.color = "#ffb3b3";
     errEl.textContent = "⚠️ " + ui.err;
   }
