@@ -172,7 +172,7 @@
   <button class="back" id="backbtn" onclick="showHome()">⬅</button>
   <h2 id="form-title"></h2>
   <div class="note" id="form-note"></div>
-  <div id="fields"></div>
+  <div id="fields"></div><div id="cv-preview" style="background:#fff;color:#111;border-radius:16px;padding:18px;margin:14px 0;direction:ltr;text-align:left"></div>
   <button class="submit" id="submitbtn" onclick="submitForm()"></button>
   <p class="err" id="err"></p>
 </main>
@@ -423,7 +423,7 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
       <input id="f-${key}" type="text"></div>`;
     if (type === "select") return `<div class="field"><label>${label[curLang]}</label>
       <select id="f-${key}"><option value="">${ui.design0}</option>
-      ${[1,2,3,4].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
+      ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
     if (type === "textarea") return `<div class="field"><label>${label[curLang]}</label>
       <textarea id="f-${key}"></textarea></div>`;
     return `<div class="field"><label>${label[curLang]}</label>
@@ -440,8 +440,11 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.getElementById("formview").style.display = "";
+  document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("input",updatePreview)); updatePreview();
   window.scrollTo(0,0);
 }
+function updatePreview(){const g=k=>{const e=document.getElementById("f-"+k);return e?e.value:""};const d=parseInt(g("design"))||1;const cols=["#1a7a4a","#555","#0b2c5c","#7a4a1a","#0e7a7a","#7a1a4a","#333","#1a4a7a","#4a7a1a","#7a1a1a","#222","#5c0b2c"];const c=cols[(d-1)%12];
+document.getElementById("cv-preview").innerHTML=`<div style="border-top:8px solid ${c};padding-top:10px"><h3 style="margin:0;color:${c}">${g("full_name")||"Your Name"}</h3><div>${g("target_job")||""}</div><hr><b>Contact</b><br>${g("phone")} ${g("email")}<br>${g("province")} ${g("address")}<br><br><b>Education</b><br>${g("education")} ${g("university")} ${g("faculty")}<br><br><b>Experience</b><br>${g("experience")}<br>${g("work_detail")}<br><br><b>Skills</b><br>${g("skills")} ${g("computer")}<br><br><b>Languages</b><br>${g("languages")}</div><div style="text-align:center;opacity:.6;margin-top:10px">🔒 Download after payment</div>`;}
 function addChip(id, val){
   const el = document.getElementById(id);
   const parts = el.value.split(",").map(x => x.trim()).filter(Boolean);
