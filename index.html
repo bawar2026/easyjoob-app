@@ -733,7 +733,7 @@ async function checkFree(){
     if (d.count >= need) openForm(freeTier);
   } catch(e) { document.getElementById("free-err").textContent = ft.wait; }
 }
-function shareLink(){
+function shareLink(){ if(tg&&tg.openTelegramLink){tg.openTelegramLink("https://t.me/easyjoob2026bot?start=link"); return;}
   if (!freeLink) { checkFree(); return; }
   const url = "https://t.me/share/url?url=" + encodeURIComponent(freeLink) +
     "&text=" + encodeURIComponent("Easyjoob.com — هره ورځ نوې دندې");
