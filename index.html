@@ -733,7 +733,7 @@ async function checkFree(){
   } catch(e) { document.getElementById("free-err").textContent = ft.wait; }
 }
 function shareLink(){
-  if (!freeLink) return;
+  if (!freeLink) { checkFree(); return; }
   const url = "https://t.me/share/url?url=" + encodeURIComponent(freeLink) +
     "&text=" + encodeURIComponent("Easyjoob.com — هره ورځ نوې دندې");
   if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else location.href = url;
