@@ -451,12 +451,12 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
       <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
       <datalist id="dl-${key}">${CHOICES[key].filter(Boolean).map(v=>`<option value="${v}">`).join("")}</datalist></div>`;
     if (CHIPS[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
-      <div id="chips-${key}">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div>
+      <div id="chips-${key}" class="helper-chips" style="display:none">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div>
       <input id="f-${key}" type="text"></div>`;
     if (type === "select") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <select id="f-${key}"><option value="">${ui.design0}</option>
       ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
-    const chips = HELPER[key] ? `<div>${HELPER[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addHelper('f-${key}','${v}')">${v}</button>`).join("")}</div>` : "";
+    const chips = HELPER[key] ? `<div class="helper-chips" style="display:none">${HELPER[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addHelper('f-${key}','${v}')">${v}</button>`).join("")}</div>` : "";
     const ph = PLACEHOLDER[key] ? ` placeholder="${PLACEHOLDER[key][curLang]}"` : "";
     if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>${chips}
       <textarea id="f-${key}"${ph}></textarea></div>`;
@@ -501,6 +501,7 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.getElementById("formview").style.display = "";
+  wireHelperChips();
   document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("input",updatePreview));
   const tjEl=document.getElementById("f-target_job"); if(tjEl){["input","change","keyup","blur"].forEach(ev=>tjEl.addEventListener(ev,updateJobChips));} updateJobChips();
   document.querySelectorAll("#fields input,#fields textarea").forEach(e=>e.addEventListener("change",updatePreview));
@@ -526,6 +527,7 @@ const STEP_T={
   tpl:"🎨 Choose a template",col:"🎨 Choose a color",lock:"🔒 Download after payment — Word + PDF"}};
 let curStep=1;
 function showStep(){
+  document.querySelectorAll("#fields .helper-chips").forEach(b=>b.style.display="none");
   if(document.getElementById("chips-skills"))updateJobChips();
   const st=STEP_T[curLang];
   document.querySelectorAll("#fields .field").forEach(el=>{
@@ -669,12 +671,29 @@ function updateJobChips(){
     autoSet(document.getElementById("f-"+k),sug[k].join(", "));
   });
 }
+// Helper chips: only the focused/clicked field's chips show; all others stay hidden
+function wireHelperChips(){
+  const boxes=[...document.querySelectorAll("#fields .helper-chips")];
+  boxes.forEach(box=>{
+    box.style.display="none";
+    const field=box.closest(".field"); if(!field)return;
+    const show=()=>{boxes.forEach(b=>b.style.display=(b===box)?"":"none");};
+    field.querySelectorAll("input:not([type=hidden]):not([type=file]),textarea,select").forEach(el=>{
+      el.addEventListener("focus",show);
+      el.addEventListener("click",show);
+    });
+    // hide when focus leaves this field entirely (chip taps keep focus inside, so chips stay)
+    field.addEventListener("focusout",e=>{
+      if(!field.contains(e.relatedTarget))box.style.display="none";
+    });
+  });
+}
 function addChip(id, val){
   const el = document.getElementById(id);
   const parts = el.value.split(",").map(x => x.trim()).filter(Boolean);
   if (!parts.includes(val)) parts.push(val);
   el.value = parts.join(", ");
-  updatePreview();
+  updatePreview(); el.focus();
 }
 function addHelper(id, val){
   const el=document.getElementById(id); if(!el)return;
