@@ -421,11 +421,31 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
     province:["Kabul","Herat","Kandahar","Balkh","Nangarhar","Kunduz","Khost","Paktia","Ghazni","Helmand","Badakhshan","Bamyan","Faryab","Jawzjan","Baghlan","Takhar","Logar","Wardak","Parwan","Kapisa","Laghman","Kunar","Nuristan","Panjshir","Samangan","Sar-e Pol","Ghor","Daykundi","Uruzgan","Zabul","Paktika","Farah","Nimruz"],
     education:["Bachelor","Master","Diploma","High School (12th)","14th Grade","Doctorate",""],
     experience:["No experience","Less than 1 year","1-2 years","3-5 years","5-10 years","More than 10 years",""],
-    target_job:["Field Officer","Watchman / Guard","Driver","Teacher","Nurse","Midwife","Admin Officer","Finance Officer","Logistics Officer","Data Entry","Surveyor / Enumerator","Cleaner","Cook","IT Officer","Project Manager",""]};
+    target_job:["Field Officer","Watchman / Guard","Driver","Teacher","Nurse","Midwife","Admin Officer","Finance Officer","Logistics Officer","Data Entry","Surveyor / Enumerator","Cleaner","Cook","IT Officer","Project Manager","Accountant","Pharmacist","Laboratory Technician","Social Worker","Program Officer","M&E Officer","HR Officer","Procurement Officer","Store Keeper","Electrician","Plumber","Carpenter","Tailor","Sales Officer",""],
+    university:["Kabul University","Nangarhar University","Herat University","Balkh University","Kandahar University","Sheikh Zayed University, Khost","Paktia University","Bamyan University",""],
+    grad_year:["2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015",""]};
   const CHIPS = {
-    skills:["Data collection","KoBo / ODK","Reporting","Communication","Teamwork","Driving","Teaching","First aid"],
-    languages:["Pashto","Dari","English","Urdu"],
-    computer:["Word","Excel","PowerPoint","Internet / Email","No computer skills"]};
+    skills:["Data collection","KoBo / ODK","Reporting","Communication","Teamwork","Driving","Teaching","First aid","Survey / Interviewing","Monitoring","Logistics","Accounting","Health care","Security","Cooking","Construction","Sales","Fast learner","Honest and punctual"],
+    languages:["Pashto (Native)","Dari (Fluent)","English (Good)","English (Basic)","Urdu (Basic)"],
+    computer:["Word","Excel","PowerPoint","Internet / Email","Typing (Pashto / Dari / English)","KoBo / ODK","SPSS","Photoshop","No computer skills"]};
+  // Easy helper chips: tap to add a ready phrase, or type your own (CV phrases in English)
+  const HELPER = {
+    faculty:["Education","Economics","Computer Science","Medicine","Nursing","Engineering","Law","Agriculture","Business Administration","Literature"],
+    work_detail:["Daily reporting","Data collection","Field visits","Team supervision","Customer service","Record keeping","Office administration","Community mobilization"],
+    achievements:["Recognized for good performance.","Completed all tasks on time.","Helped train new team members."],
+    volunteer:["Community volunteer.","School volunteer.","Health campaign volunteer.","Community service volunteer."],
+    trainings:["Computer course (Word, Excel)","English language course","First aid training","Data collection / KoBo training","Driving license"],
+    certifications:["Computer certificate","English certificate","First aid certificate","Driving license"],
+    awards:["Best employee award","Certificate of appreciation"],
+    references:["Available upon request."],
+    summary:["Motivated and hardworking professional.","Good communication and teamwork skills.","Seeking an opportunity to grow and serve."],
+    letter_why:["I have relevant experience in this field.","I am a hardworking and responsible person.","I can work well in a team.","I have good communication skills.","I am ready to start work immediately."],
+    letter_strengths:["Fast learner","Honest and punctual","Good reporting skills","Able to work under pressure","Willing to travel to the field"],
+    letter_closing:["Thank you for your time and consideration. I would welcome the opportunity for an interview.","I look forward to hearing from you. Thank you for considering my application."],
+    apply_docs:["Tazkira","Diploma","Transcript","CV","Photo","Certificates"]};
+  const PLACEHOLDER = {
+    summary:{ps:"🤖 لاندې AI تڼۍ ووهئ، یا خپله په ۲-۴ جملو کې ولیکئ...",fa:"🤖 دکمه AI پایین را بزنید، یا خودتان در ۲-۴ جمله بنویسید...",en:"🤖 Tap the AI button below, or write 2-4 sentences..."},
+    letter_why:{ps:"🤖 پورته AI تڼۍ ووهئ، کاور لېټر به اتومات جوړ شي — یا خپله ولیکئ...",fa:"🤖 دکمه AI بالا را بزنید، کاور لتر اتومات ساخته می‌شود — یا خودتان بنویسید...",en:"🤖 Tap the AI button above to auto-write the letter, or write your own..."}};
   document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
     if (CHOICES[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
@@ -436,11 +456,23 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
     if (type === "select") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <select id="f-${key}"><option value="">${ui.design0}</option>
       ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
-    if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
-      <textarea id="f-${key}"></textarea></div>`;
-    return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
-      <input id="f-${key}" type="${type}"></div>`;
+    const chips = HELPER[key] ? `<div>${HELPER[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addHelper('f-${key}','${v}')">${v}</button>`).join("")}</div>` : "";
+    const ph = PLACEHOLDER[key] ? ` placeholder="${PLACEHOLDER[key][curLang]}"` : "";
+    if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>${chips}
+      <textarea id="f-${key}"${ph}></textarea></div>`;
+    return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>${chips}
+      <input id="f-${key}" type="${type}"${ph}></div>`;
   }).join("");
+  // AI auto-write buttons (bot/free builder only; human never reaches openForm form)
+  const AI_T={ps:{sum:"🤖 په AI لنډیز جوړ کړه",let:"🤖 په AI کاور لېټر جوړ کړه",note:"AI به ستاسو له ډکو معلوماتو جوړ کړي. وروسته یې خپله بدلولی شئ."},
+              fa:{sum:"🤖 خلاصه را با AI بساز",let:"🤖 کاور لتر را با AI بساز",note:"AI از معلومات پرشده شما می‌سازد. بعداً خودتان تغییر داده می‌توانید."},
+              en:{sum:"🤖 Generate summary with AI",let:"🤖 Generate cover letter with AI",note:"AI writes from your filled information. You can edit it after."}}[curLang];
+  const aiBtn=(id,fn,label)=>`<button type="button" id="${id}" onclick="${fn}" style="width:100%;margin-top:8px;background:linear-gradient(90deg,#6d28d9,#9333ea);color:#fff;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(109,40,217,.45)">${label}</button><div style="font-size:12px;opacity:.85;margin-top:5px">💡 ${AI_T.note}</div>`;
+  const sumEl=document.getElementById("f-summary");
+  if(sumEl)sumEl.insertAdjacentHTML("afterend",aiBtn("ai-summary-btn","aiSummary(this)",AI_T.sum));
+  const orgEl=document.getElementById("f-letter_org");
+  if(orgEl)orgEl.closest(".field").insertAdjacentHTML("beforebegin",
+    `<div class="field" data-step="6">${aiBtn("ai-letter-btn","aiLetter(this)",AI_T.let)}</div>`);
   const PHOTO_T={ps:["📷 ستاسو عکس (اختیاري) — په CV کې به ښکاري","🗑 عکس لرې کړه"],
                  fa:["📷 عکس شما (اختیاری) — در CV دیده می‌شود","🗑 عکس را حذف کن"],
                  en:["📷 Your photo (optional) — shown on the CV","🗑 Remove photo"]}[curLang];
@@ -514,7 +546,10 @@ function goStep(n){
       document.getElementById("err").textContent=UI[curLang].err; return;}
   }
   document.getElementById("err").textContent="";
-  curStep=Math.max(1,Math.min(STEP_T[curLang].names.length,n)); showStep(); updatePreview();
+  curStep=Math.max(1,Math.min(STEP_T[curLang].names.length,n));
+  if(curStep===5)autoFillSummary();
+  if(curStep===6)autoFillLetter();
+  showStep(); updatePreview();
   document.getElementById("step-bar").scrollIntoView({behavior:"smooth",block:"start"});
 }
 const TPL_COLS=["#1a7a4a","#374151","#0b2c5c","#92400e","#0f766e","#9d174d","#111827","#1d4ed8","#4d7c0f","#b91c1c","#000000","#6d28d9"];
@@ -614,9 +649,120 @@ function addChip(id, val){
   el.value = parts.join(", ");
   updatePreview();
 }
+function addHelper(id, val){
+  const el=document.getElementById(id); if(!el)return;
+  const cur=el.value.trim();
+  if(cur && cur.toLowerCase().includes(val.toLowerCase())){el.focus();return;}
+  if(!cur)el.value=val;
+  else if(/[.!?]$/.test(cur))el.value=cur+" "+val;
+  else if(el.tagName==="TEXTAREA")el.value=cur+"\n"+val;
+  else el.value=cur+", "+val;
+  updatePreview(); el.focus();
+}
+// ---- AI auto-write: Professional Summary + Cover/Motivation Letter (bot/free only) ----
+function fv(k){const e=document.getElementById("f-"+k);return e?String(e.value).trim():"";}
+function setF(k,v){const e=document.getElementById("f-"+k);if(e&&v){e.value=v;}}
+function endDot(v){v=(v||"").trim();return v&&!/[.!?]$/.test(v)?v+".":v;}
+function noExp(v){return /^(none|no|no experience|نشته|ندارم|نه لرم)$/i.test((v||"").trim());}
+function summaryTemplate(){
+  const job=fv("target_job"),exp=fv("experience"),edu=fv("education"),
+        sk=fv("skills"),lang=fv("languages"),comp=fv("computer");
+  const parts=[];
+  parts.push(job?`Motivated and hardworking candidate for the position of ${job}.`
+                 :"Motivated and hardworking professional seeking a suitable opportunity.");
+  if(exp&&!noExp(exp))parts.push(endDot(`Experience: ${exp.replace(/\s+/g," ").slice(0,140)}`));
+  else if(edu)parts.push(endDot(`Education: ${edu.replace(/\s+/g," ").slice(0,120)}`));
+  const strengths=[sk,comp&&!noExp(comp)?"Computer: "+comp:"",lang?"Languages: "+lang:""].filter(Boolean).map(endDot).join(" ");
+  if(strengths)parts.push(endDot(strengths.slice(0,180)));
+  parts.push("Good communication and teamwork skills, honest and punctual, ready to learn and serve.");
+  return parts.join(" ").replace(/\.\./g,".");
+}
+function autoSet(el,v){
+  if(!el||!v)return;
+  if(!el.value.trim()&&!el.dataset.autofilled){el.value=v;el.dataset.autofilled="1";el.dataset.autovalue=v;}
+  else if(el.dataset.autovalue&&el.value===el.dataset.autovalue){el.value=v;el.dataset.autovalue=v;}
+}
+function autoFillSummary(){autoSet(document.getElementById("f-summary"),summaryTemplate());}
+function letterTemplates(){
+  const job=fv("letter_position")||fv("target_job"),org=fv("letter_org"),
+        exp=fv("experience"),edu=fv("education"),sk=fv("skills"),
+        comp=fv("computer"),lang=fv("languages");
+  const why=`I am very interested in ${job?"the position of "+job:"this position"}${org?" at "+org:""} and I believe I am a suitable candidate for it.`
+    +(exp&&!noExp(exp)?" "+endDot(`My experience includes: ${exp.replace(/\s+/g," ").slice(0,160)}`):"")
+    +(edu?" "+endDot(`My education is: ${edu.replace(/\s+/g," ").slice(0,120)}`):"")
+    +" I am hardworking, responsible and able to work well in a team.";
+  const strengths=[sk?"My skills include: "+sk:"",comp&&!noExp(comp)?"Computer skills: "+comp:"",
+                   lang?"Languages: "+lang:""].filter(Boolean).map(endDot).join(" ")
+    ||"I am a fast learner, honest and punctual, and able to work under pressure.";
+  const closing="Thank you for your time and consideration. I would welcome the opportunity for an interview and I am ready to start work immediately.";
+  return {why, strengths, closing};
+}
+function autoFillLetter(){
+  if(!fv("letter_position")&&fv("target_job"))setF("letter_position",fv("target_job"));
+  if(curTier&&curTier.startsWith("free"))return; // free: letter optional, AI button on request
+  const t=letterTemplates();
+  [["letter_why",t.why],["letter_strengths",t.strengths],["letter_closing",t.closing]]
+    .forEach(([k,v])=>autoSet(document.getElementById("f-"+k),v));
+}
+async function askWrite(q){
+  const r=await fetch(API+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({q:q.slice(0,500)})});
+  const d=await r.json();
+  if(!d.ok||!d.a||!String(d.a).trim())throw new Error("ai");
+  return String(d.a).trim().replace(/^["']|["']$/g,"");
+}
+function aiBusy(btn,on,label){
+  if(!btn)return;
+  if(on){btn.dataset.label=btn.textContent;btn.disabled=true;btn.style.opacity=".65";
+    btn.textContent="⏳ "+({ps:"AI لیکي، لږ انتظار...",fa:"AI می‌نویسد، کمی صبر...",en:"AI is writing, please wait..."}[curLang]);}
+  else{btn.disabled=false;btn.style.opacity="";btn.textContent=label||btn.dataset.label||btn.textContent;}
+}
+function aiNote(){
+  document.getElementById("err").textContent={ps:"⚠️ AI اوس کار نه کوي، تیار متن مو درته جوړ کړ — خپله یې بدل کړئ.",
+    fa:"⚠️ AI فعلاً کار نمی‌کند، متن آماده برایتان ساخته شد — خودتان تغییر دهید.",
+    en:"⚠️ AI is not available now, a ready text was made for you — please edit it."}[curLang];
+}
+async function aiSummary(btn){
+  aiBusy(btn,true);
+  const q="Write ONLY a professional CV summary in English, 3 sentences, no title, no placeholders. Use ONLY these facts, invent nothing. Job: "
+    +fv("target_job").slice(0,60)+". Experience: "+fv("experience").slice(0,110)
+    +". Education: "+fv("education").slice(0,90)+". Skills: "+fv("skills").slice(0,90)
+    +". Languages: "+fv("languages").slice(0,50)+".";
+  try{setF("summary",await askWrite(q));document.getElementById("err").textContent="";}
+  catch(e){setF("summary",summaryTemplate());aiNote();}
+  const el=document.getElementById("f-summary");if(el){el.dataset.autofilled="1";delete el.dataset.autovalue;}
+  aiBusy(btn,false);updatePreview();
+}
+async function aiLetter(btn){
+  if(!fv("letter_position")&&fv("target_job"))setF("letter_position",fv("target_job"));
+  aiBusy(btn,true);
+  const q="Write a cover letter body in English. Reply ONLY in this exact format:\nWHY: <2-3 sentences why suitable>\nSTRENGTHS: <2 sentences experience and skills>\nCLOSING: <1-2 polite closing sentences>\nUse ONLY these facts, invent nothing, no placeholders. Job: "
+    +(fv("letter_position")||fv("target_job")).slice(0,50)+". Organization: "+fv("letter_org").slice(0,50)
+    +". Experience: "+fv("experience").slice(0,100)+". Education: "+fv("education").slice(0,70)
+    +". Skills: "+fv("skills").slice(0,80)+".";
+  try{
+    const a=await askWrite(q);
+    const m=a.match(/WHY:\s*([\s\S]*?)(?=\n\s*STRENGTHS:|$)/i),
+          ms=a.match(/STRENGTHS:\s*([\s\S]*?)(?=\n\s*CLOSING:|$)/i),
+          mc=a.match(/CLOSING:\s*([\s\S]*)$/i);
+    const t=letterTemplates();
+    setF("letter_why",(m&&m[1].trim())||a);
+    setF("letter_strengths",(ms&&ms[1].trim())||t.strengths);
+    setF("letter_closing",(mc&&mc[1].trim())||t.closing);
+    document.getElementById("err").textContent="";
+  }catch(e){
+    const t=letterTemplates();
+    setF("letter_why",t.why);setF("letter_strengths",t.strengths);setF("letter_closing",t.closing);
+    aiNote();
+  }
+  ["letter_why","letter_strengths","letter_closing"].forEach(k=>{
+    const el=document.getElementById("f-"+k);if(el){el.dataset.autofilled="1";delete el.dataset.autovalue;}});
+  aiBusy(btn,false);updatePreview();
+}
 let pendingForm = null;
 function submitForm(){
   if(curTier.startsWith("human")){pendingForm={};showPay();return;}
+  autoFillSummary(); autoFillLetter(); updatePreview();
   const ui = UI[curLang];
   const f = {};
   document.querySelectorAll("#fields [id^='f-']").forEach(el => {
