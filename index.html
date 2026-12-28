@@ -172,7 +172,16 @@
   <button class="back" id="backbtn" onclick="showHome()">⬅</button>
   <h2 id="form-title"></h2>
   <div class="note" id="form-note"></div>
-  <div id="step-bar" style="display:flex;gap:4px;margin:10px 0"></div><div id="fields"></div><div id="design-btns" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"></div><div id="cv-preview" style="background:#fff;color:#111;border-radius:16px;padding:18px;margin:14px 0;direction:ltr;text-align:left"></div>
+  <div id="step-bar" style="display:flex;gap:4px;margin:10px 0"></div>
+  <h3 id="step-title" style="margin:6px 2px"></h3>
+  <div class="note" id="step-tip"></div>
+  <div id="fields"></div>
+  <div id="step-nav" style="display:flex;gap:10px;align-items:center;margin:6px 0">
+    <button type="button" class="back" id="step-prev" style="margin:0" onclick="goStep(curStep-1)"></button>
+    <button type="button" class="submit" id="step-next" style="flex:1;margin:0" onclick="goStep(curStep+1)"></button>
+  </div>
+  <div id="design-btns" style="display:none;margin:10px 0"></div>
+  <div id="cv-preview" style="background:#fff;color:#111;border-radius:8px;padding:0;margin:14px 0;direction:ltr;text-align:left;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45)"></div>
   <button class="submit" id="submitbtn" onclick="submitForm()"></button>
   <p class="err" id="err"></p>
 </main>
@@ -415,18 +424,18 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
     languages:["Pashto","Dari","English","Urdu"],
     computer:["Word","Excel","PowerPoint","Internet / Email","No computer skills"]};
   document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
-    if (CHOICES[key]) return `<div class="field"><label>${label[curLang]}</label>
+    if (CHOICES[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
       <datalist id="dl-${key}">${CHOICES[key].filter(Boolean).map(v=>`<option value="${v}">`).join("")}</datalist></div>`;
-    if (CHIPS[key]) return `<div class="field"><label>${label[curLang]}</label>
+    if (CHIPS[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <div>${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div>
       <input id="f-${key}" type="text"></div>`;
-    if (type === "select") return `<div class="field"><label>${label[curLang]}</label>
+    if (type === "select") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <select id="f-${key}"><option value="">${ui.design0}</option>
       ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
-    if (type === "textarea") return `<div class="field"><label>${label[curLang]}</label>
+    if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <textarea id="f-${key}"></textarea></div>`;
-    return `<div class="field"><label>${label[curLang]}</label>
+    return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="${type}"></div>`;
   }).join("");
   if (window.selectedJob) {
@@ -440,16 +449,105 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.getElementById("formview").style.display = "";
-  document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("input",updatePreview)); document.getElementById("design-btns").innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button type="button" class="sample" onclick="document.getElementById('f-design').value=${n};updatePreview()">🎨 ${n}</button>`).join(""); updatePreview();
+  document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("input",updatePreview));
+  document.querySelectorAll("#fields input,#fields textarea").forEach(e=>e.addEventListener("change",updatePreview));
+  const hid=document.createElement("input"); hid.type="hidden"; hid.id="f-design_color"; document.getElementById("fields").appendChild(hid);
+  buildDesignBtns(); curStep=1; showStep(); updatePreview();
   window.scrollTo(0,0);
 }
-function updatePreview(){const g=k=>{const e=document.getElementById("f-"+k);return e?e.value:""};const d=parseInt(g("design"))||1;const cols=["#1a7a4a","#555","#0b2c5c","#7a4a1a","#0e7a7a","#7a1a4a","#333","#1a4a7a","#4a7a1a","#7a1a1a","#222","#5c0b2c"];const c=cols[(d-1)%12];
-document.getElementById("cv-preview").innerHTML=`<div style="border-left:12px solid ${c};box-shadow:0 10px 30px rgba(0,0,0,.2);padding-top:10px"><h3 style="margin:0;color:${c}">${g("full_name")||"Your Name"}</h3><div>${g("target_job")||""}</div><hr><b>Contact</b><br>${g("phone")} ${g("email")}<br>${g("province")} ${g("address")}<br><br><b>Education</b><br>${g("education")} ${g("university")} ${g("faculty")}<br><br><b>Experience</b><br>${g("experience")}<br>${g("work_detail")}<br><br><b>Skills</b><br>${g("skills")} ${g("computer")}<br><br><b>Languages</b><br>${g("languages")}</div><div style="text-align:center;opacity:.6;margin-top:10px">🔒 Download after payment</div>`;}
+// ---- CV builder (makemycv-style): 6 steps, live preview, 12 templates ----
+const STEP_OF={full_name:1,phone:1,email:1,province:1,address:1,father_name:1,dob:1,target_job:1,
+ experience:2,work_detail:2,achievements:2,volunteer:2,
+ education:3,school:3,university:3,faculty:3,grad_year:3,trainings:3,certifications:3,awards:3,
+ skills:4,computer:4,languages:4,references:4,
+ summary:5,letter_org:5,letter_why:5,apply_job:5,apply_deadline:5,apply_docs:5,design:6};
+const STEP_T={
+ ps:{names:["اړیکه","تجربه","زده کړې","مهارتونه","لنډیز","وروستی"],prev:"⬅ شاته",next:"بل ګام ➡",
+  tips:["نوم او شمېره سم ولیکئ — اداره به همدلته اړیکه نیسي.","خپله تجربه ولیکئ؛ که تجربه نه لرئ، ولیکئ: نشته.","درجه، پوهنتون/ښوونځی او کال ولیکئ.","مهارتونه او ژبې وټاکئ یا خپله ولیکئ.","په ۲-۴ جملو کې ځان معرفي کړئ.","ډیزاین او رنګ وټاکئ، CV وګورئ، بیا امر ولېږئ. ډاونلوډ له تادیې وروسته کېږي."],
+  tpl:"🎨 ډیزاین وټاکئ",col:"🎨 رنګ وټاکئ",lock:"🔒 ډاونلوډ له تادیې وروسته — Word + PDF"},
+ fa:{names:["تماس","تجربه","تحصیلات","مهارت‌ها","خلاصه","نهایی"],prev:"⬅ قبلی",next:"مرحله بعد ➡",
+  tips:["نام و شماره را درست بنویسید — اداره همینجا تماس می‌گیرد.","تجربه‌تان را بنویسید؛ اگر ندارید بنویسید: ندارم.","درجه، پوهنتون/مکتب و سال را بنویسید.","مهارت‌ها و زبان‌ها را انتخاب کنید یا خودتان بنویسید.","در ۲-۴ جمله خود را معرفی کنید.","دیزاین و رنگ را انتخاب کنید، CV را ببینید، بعد سفارش بفرستید. دانلود بعد از پرداخت است."],
+  tpl:"🎨 دیزاین را انتخاب کنید",col:"🎨 رنگ را انتخاب کنید",lock:"🔒 دانلود بعد از پرداخت — Word + PDF"},
+ en:{names:["Contact","Experience","Education","Skills","Summary","Finalize"],prev:"⬅ Back",next:"Next ➡",
+  tips:["Write your name and number correctly — employers contact you here.","Write your experience; if none, write: none.","Write degree, university/school and year.","Pick skills and languages, or type your own.","Introduce yourself in 2-4 sentences.","Pick a template and color, check your CV, then send the order. Download unlocks after payment."],
+  tpl:"🎨 Choose a template",col:"🎨 Choose a color",lock:"🔒 Download after payment — Word + PDF"}};
+let curStep=1;
+function showStep(){
+  const st=STEP_T[curLang];
+  document.querySelectorAll("#fields .field").forEach(el=>{
+    el.style.display = (+el.dataset.step===curStep) ? "" : "none";});
+  document.getElementById("step-bar").innerHTML=st.names.map((n,i)=>
+    `<button type="button" onclick="goStep(${i+1})" style="flex:1;border:0;border-radius:99px;padding:7px 2px;font-size:11px;font-weight:800;cursor:pointer;background:${i+1===curStep?"#f58c20":(i+1<curStep?"#1d9e62":"rgba(255,255,255,.16)")};color:#fff">${i+1}. ${n}</button>`).join("");
+  document.getElementById("step-title").textContent=(curStep)+"/6 — "+st.names[curStep-1];
+  document.getElementById("step-tip").textContent="💡 "+st.tips[curStep-1];
+  const prev=document.getElementById("step-prev"),next=document.getElementById("step-next");
+  prev.textContent=st.prev; next.textContent=st.next;
+  prev.style.display=curStep===1?"none":"";
+  next.style.display=curStep===6?"none":"";
+  document.getElementById("design-btns").style.display=curStep===6?"":"none";
+  document.getElementById("submitbtn").style.display=curStep===6?"":"none";
+}
+function goStep(n){
+  if(n>curStep && curStep===1){
+    const nm=document.getElementById("f-full_name"),ph=document.getElementById("f-phone");
+    if(!nm.value.trim() || ph.value.replace(/\D/g,"").length<9){
+      document.getElementById("err").textContent=UI[curLang].err; return;}
+  }
+  document.getElementById("err").textContent="";
+  curStep=Math.max(1,Math.min(6,n)); showStep(); updatePreview();
+  document.getElementById("step-bar").scrollIntoView({behavior:"smooth",block:"start"});
+}
+const TPL_COLS=["#1a7a4a","#374151","#0b2c5c","#92400e","#0f766e","#9d174d","#111827","#1d4ed8","#4d7c0f","#b91c1c","#000000","#6d28d9"];
+const SWATCHES=["#1a7a4a","#0b2c5c","#b91c1c","#f58c20","#0f766e","#6d28d9","#111827","#92400e"];
+function buildDesignBtns(){
+  const st=STEP_T[curLang];
+  document.getElementById("design-btns").innerHTML=
+   `<div style="font-weight:800;margin:6px 0">${st.tpl}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">`+
+   TPL_COLS.map((c,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="border:2px solid rgba(255,255,255,.35);border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left"><span style="display:block;height:14px;background:${c}"></span><span style="display:block;padding:6px 8px;font-size:12px;font-weight:800">${i+1}</span><span style="display:block;height:26px;margin:0 8px 8px;background:repeating-linear-gradient(#d7dee9 0 3px,transparent 3px 8px)"></span></button>`).join("")+
+   `</div><div style="font-weight:800;margin:12px 0 6px">${st.col}</div><div style="display:flex;gap:8px;flex-wrap:wrap">`+
+   SWATCHES.map(c=>`<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:${c};cursor:pointer"></button>`).join("")+
+   `</div>`;
+}
+function pickTemplate(n){document.getElementById("f-design").value=String(n);
+  const h=document.getElementById("f-design_color"); if(h)h.value=""; updatePreview();}
+function pickColor(c){const h=document.getElementById("f-design_color"); if(h)h.value=c; updatePreview();}
+function esc(v){return (v||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function updatePreview(){
+  const g=k=>{const e=document.getElementById("f-"+k);return e?String(e.value).trim():""};
+  const d=parseInt(g("design"))||1;
+  const c=g("design_color")||TPL_COLS[(d-1)%12];
+  const layout=(d-1)%4; // 0 sidebar, 1 top bar, 2 centered, 3 minimal
+  const sec=(t,body)=>body?`<div style="margin-top:14px"><div style="font-weight:800;letter-spacing:1px;font-size:12px;color:${c};border-bottom:2px solid ${c};padding-bottom:3px">${t}</div><div style="font-size:13px;line-height:1.65;margin-top:5px;white-space:pre-line">${esc(body)}</div></div>`:"";
+  const contact=[g("phone"),g("email"),g("province"),g("address")].filter(Boolean).join("  •  ");
+  const personal=[g("father_name")?"Father: "+g("father_name"):"",g("dob")?"DOB: "+g("dob"):""].filter(Boolean).join("  •  ");
+  const edu=[g("education"),[g("university"),g("faculty"),g("grad_year")].filter(Boolean).join(", "),g("school")].filter(Boolean).join("\n");
+  const exp=[g("experience"),g("work_detail")].filter(Boolean).join("\n");
+  const extra=[g("trainings")?"Trainings: "+g("trainings"):"",g("certifications")?"Certificates: "+g("certifications"):"",g("awards")?"Awards: "+g("awards"):"",g("achievements")?"Achievements: "+g("achievements"):"",g("volunteer")?"Volunteer: "+g("volunteer"):""].filter(Boolean).join("\n");
+  const main=sec("SUMMARY",g("summary"))+sec("EXPERIENCE",exp)+sec("EDUCATION",edu)+sec("SKILLS",[g("skills"),g("computer")].filter(Boolean).join("\n"))+sec("LANGUAGES",g("languages"))+sec("MORE",extra)+sec("REFERENCES",g("references"));
+  const name=esc(g("full_name")||"Your Name"), job=esc(g("target_job"));
+  let page="";
+  if(layout===0){
+    page=`<div style="display:flex;min-height:520px"><div style="flex:0 0 34%;background:${c};color:#fff;padding:20px 14px"><div style="font-size:20px;font-weight:800;line-height:1.25">${name}</div><div style="font-size:13px;opacity:.9;margin-top:4px">${job}</div><div style="font-size:11.5px;line-height:1.8;margin-top:16px;word-break:break-word">${esc(contact)}<br>${esc(personal)}</div></div><div style="flex:1;padding:18px 16px">${main}</div></div>`;
+  }else if(layout===1){
+    page=`<div style="min-height:520px"><div style="background:${c};color:#fff;padding:20px"><div style="font-size:24px;font-weight:800">${name}</div><div style="font-size:14px;opacity:.92">${job}</div><div style="font-size:12px;margin-top:8px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div></div><div style="padding:6px 20px 20px">${main}</div></div>`;
+  }else if(layout===2){
+    page=`<div style="min-height:520px;padding:22px 20px"><div style="text-align:center"><div style="font-size:25px;font-weight:800;color:${c}">${name}</div><div style="font-size:14px">${job}</div><div style="font-size:12px;color:#444;margin-top:6px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div><div style="height:3px;background:${c};margin:14px auto 0;width:60%"></div></div>${main}</div>`;
+  }else{
+    page=`<div style="min-height:520px;padding:22px 20px;border-top:10px solid ${c}"><div style="font-size:24px;font-weight:800">${name}</div><div style="font-size:14px;color:${c};font-weight:700">${job}</div><div style="font-size:12px;color:#444;margin-top:6px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div>${main}</div>`;
+  }
+  let letter="";
+  if(g("letter_org")||g("letter_why")){
+    letter=`<div style="border-top:6px dashed #cbd5e1;padding:20px;font-size:13.5px;line-height:1.8"><div style="font-weight:800;color:${c};letter-spacing:1px;font-size:12px">COVER / MOTIVATION LETTER</div><p style="margin-top:10px">Dear Hiring Manager,</p><p style="margin-top:8px">I am applying for <b>${esc(g("letter_org"))}</b>.</p><p style="margin-top:8px;white-space:pre-line">${esc(g("letter_why"))}</p><p style="margin-top:12px">Sincerely,<br><b>${name}</b><br>${esc(g("phone"))}</p></div>`;
+  }
+  document.getElementById("cv-preview").innerHTML=page+letter+
+   `<div style="text-align:center;background:#0b1e42;color:#ffb03d;font-weight:800;font-size:13px;padding:10px">${STEP_T[curLang].lock}</div>`;
+}
 function addChip(id, val){
   const el = document.getElementById(id);
   const parts = el.value.split(",").map(x => x.trim()).filter(Boolean);
   if (!parts.includes(val)) parts.push(val);
   el.value = parts.join(", ");
+  updatePreview();
 }
 let pendingForm = null;
 function submitForm(){
@@ -468,6 +566,9 @@ function submitForm(){
     required.push("apply_job","apply_deadline","apply_docs");
   if (digits < 9 || required.some(k => !f[k])) {
     document.getElementById("err").textContent = ui.err;
+    const miss = digits < 9 ? "phone" : required.find(k => !f[k]);
+    curStep = STEP_OF[miss] || 1; showStep();
+    const el = document.getElementById("f-" + miss); if (el) el.focus();
     return;
   }
   pendingForm = f;
