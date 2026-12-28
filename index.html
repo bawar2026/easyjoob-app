@@ -451,17 +451,17 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
       <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
       <datalist id="dl-${key}">${CHOICES[key].filter(Boolean).map(v=>`<option value="${v}">`).join("")}</datalist></div>`;
     if (CHIPS[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
-      <div id="chips-${key}" class="helper-chips" style="display:none">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div>
-      <input id="f-${key}" type="text"></div>`;
+      <input id="f-${key}" type="text">
+      <div id="chips-${key}" class="helper-chips" style="display:none">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div></div>`;
     if (type === "select") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <select id="f-${key}"><option value="">${ui.design0}</option>
       ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
     const chips = HELPER[key] ? `<div class="helper-chips" style="display:none">${HELPER[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addHelper('f-${key}','${v}')">${v}</button>`).join("")}</div>` : "";
     const ph = PLACEHOLDER[key] ? ` placeholder="${PLACEHOLDER[key][curLang]}"` : "";
-    if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>${chips}
-      <textarea id="f-${key}"${ph}></textarea></div>`;
-    return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>${chips}
-      <input id="f-${key}" type="${type}"${ph}></div>`;
+    if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
+      <textarea id="f-${key}"${ph}></textarea>${chips}</div>`;
+    return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
+      <input id="f-${key}" type="${type}"${ph}>${chips}</div>`;
   }).join("");
   // AI auto-write buttons (bot/free builder only; human never reaches openForm form)
   const AI_T={ps:{sum:"✨ اتومات شکل لنډیز جوړول",let:"✨ اتومات شکل کاور لېټر جوړول",note:"ستاسو له ډکو معلوماتو به اتومات جوړ شي. وروسته یې خپله بدلولی شئ."},
