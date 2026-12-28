@@ -721,7 +721,7 @@ function openFree(tier){ setNav(false);
 }
 async function checkFree(){
   const ft = FREE_T[curLang], need = freeTier === "free_cv" ? 30 : 50;
-  let uid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : "";
+  let uid = new URLSearchParams(location.search).get("uid") || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : "");
   if(!uid && tg && tg.initData){try{const u=new URLSearchParams(tg.initData).get("user"); if(u) uid=JSON.parse(u).id;}catch(e){}}
   try {
     const r = await fetch(API + "/count?uid=" + uid);
