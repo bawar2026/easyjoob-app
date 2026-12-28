@@ -97,7 +97,7 @@
 <main id="homeview" style="padding-top:64px">
   <section id="tab-packs">
   <div style="display:flex;gap:8px;margin:4px 0 14px">
-    <div style="flex:1;background:linear-gradient(145deg,rgba(245,140,32,.28),rgba(255,255,255,.06));border:1px solid rgba(245,140,32,.5);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">⚡</div><b style="font-size:13px">۳۰ دقیقې</b><div style="font-size:11px;color:#cfe0f7">CV تیار</div></div>
+    <div style="flex:1;background:linear-gradient(145deg,rgba(245,140,32,.28),rgba(255,255,255,.06));border:1px solid rgba(245,140,32,.5);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">⚡</div><b style="font-size:13px">سمدستي</b><div style="font-size:11px;color:#cfe0f7">CV ډاونلوډ</div></div>
     <div style="flex:1;background:linear-gradient(145deg,rgba(29,158,98,.3),rgba(255,255,255,.06));border:1px solid rgba(29,158,98,.55);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">✅</div><b style="font-size:13px">معیاري</b><div style="font-size:11px;color:#cfe0f7">Word + PDF</div></div>
     <div style="flex:1;background:linear-gradient(145deg,rgba(47,125,225,.35),rgba(255,255,255,.06));border:1px solid rgba(47,125,225,.6);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">💼</div><b style="font-size:13px">هره ورځ</b><div style="font-size:11px;color:#cfe0f7">نوې دندې</div></div>
   </div>
@@ -311,12 +311,12 @@ const UI = {
      payNote:"پیسې په حساب پې دې شمېرې ته ولېږه، بیا سکرین شاټ دلته واچوه او امر ولېږه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه. که په بلې وسیلې پیسې لېږې، په واټساپ اړیکه ونیسه: 0782969523",
      needShot:"لومړی د تادیې سکرین شاټ وټاکه.", sending:"لېږل کېږي...",
      stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
-     steps:["📝 فورمه ترلاسه شوه","💳 تادیه تایید شوه","🛠️ CV جوړېږي","🎉 چمتو دی"],
-     eta:{payment_review:"⏱️ تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⏱️ ستاسو CV به په ۳۰ دقیقو کې په معیاري او ښکلي ډول چمتو وي. تاسو له دې صفحې وتلی شئ، ۳۰ دقیقې وروسته بېرته راشئ او ډاونلوډ یې کړئ.",delivered:"",rejected:"",need_more:""},
-     help:"❓ مرسته او لارښوونې", helpTitle:"❓ مرسته او لارښوونې", helpBody:"📦 ۱. پکیج وټاکئ\n📝 ۲. فورمه ډکه کړئ، تیار انتخابونه وکاروئ\n💳 ۳. پیسې په حساب پې ولېږئ: 0779611341\n📸 ۴. سکرین شاټ اپلوډ کړئ او امر ولېږئ\n⏳ ۵. انتظار وکړئ: تادیه په ۳۰ دقیقو کې، CV په ۳۰ دقیقو کې\n⬇️ ۶. CV له همدې اپ څخه ډاونلوډ کړئ\n✏️ بدلون غواړئ؟ د اېډېټ تڼۍ ووهئ\n📞 ستونزه لرئ؟ واټساپ: 0782969523", editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
+     steps:["📝 فورمه ترلاسه شوه","💳 تادیه تایید شوه","⬇️ CV ډاونلوډ","🎉 چمتو دی"],
+     eta:{payment_review:"⏱️ تادیه تاییدېږي — چې تایید شي، CV به بې له ځنډه همدلته ډاونلوډ شي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⬇️ ستاسو CV چمتو دی — بې له ځنډه یې لاندې په Word او PDF کې ډاونلوډ کړئ.",delivered:"",rejected:"",need_more:""},
+     help:"❓ مرسته او لارښوونې", helpTitle:"❓ مرسته او لارښوونې", helpBody:"📦 ۱. پکیج وټاکئ\n📝 ۲. فورمه ډکه کړئ، تیار انتخابونه وکاروئ\n💳 ۳. پیسې په حساب پې ولېږئ: 0779611341\n📸 ۴. سکرین شاټ اپلوډ کړئ او امر ولېږئ\n✅ ۵. تادیه چې تایید شي، CV بې له ځنډه چمتو دی\n⬇️ ۶. CV له همدې اپ څخه په Word او PDF کې ډاونلوډ کړئ\n✏️ بدلون غواړئ؟ د اېډېټ تڼۍ ووهئ\n📞 ستونزه لرئ؟ واټساپ: 0782969523", editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
      st:{payment_review:"⏳ سکرین شاټ مو ترلاسه شو. تادیه تاییدېږي، لږ انتظار وکړه.",
          form_received:"⏳ فورمه مو ترلاسه شوه. لږ انتظار وکړه.",
-         approved:"✅ تادیه تایید شوه! CV مو جوړېږي، لږ انتظار وکړه.",
+         approved:"✅ تادیه تایید شوه! CV مو چمتو دی، بې له ځنډه یې لاندې ډاونلوډ کړه:",
          delivered:"🎉 CV مو چمتو دی! لاندې یې ډاونلوډ کړه:",
          rejected:"❌ تادیه تایید نه شوه. په واټساپ اړیکه ونیسه: 0782969523",
          need_more:"⏳ فورمه مو ساتل شوې ده."}},
@@ -329,12 +329,12 @@ const UI = {
      payNote:"پول را با حساب‌پی به این شماره بفرست، بعد اسکرین‌شات را اینجا بگذار و سفارش را بفرست. اگر بلد نیستی، پیش نماینده حساب‌پی یا صرافی برو. اگر با وسیله دیگری پول می‌فرستی، در واتساپ تماس بگیر: 0782969523",
      needShot:"اول اسکرین‌شات پرداخت را انتخاب کن.", sending:"فرستاده می‌شود...",
      stTitle:"🧾 سفارش شما", refresh:"🔄 حالت را ببین", home:"⬅ صفحه اول",
-     steps:["📝 فورم رسید","💳 پرداخت تایید شد","🛠️ CV ساخته می‌شود","🎉 آماده است"],
-     eta:{payment_review:"⏱️ پرداخت معمولاً در ۳۰ دقیقه تایید می‌شود",form_received:"⏱️ کمی صبر کنید",approved:"⏱️ CV شما در ۳۰ دقیقه به شکل معیاری و زیبا آماده می‌شود. می‌توانید از این صفحه بیرون شوید، بعد از ۳۰ دقیقه برگردید و دانلود کنید.",delivered:"",rejected:"",need_more:""},
-     help:"❓ کمک و راهنمایی", helpTitle:"❓ کمک و راهنمایی", helpBody:"۱️⃣ پکیج را انتخاب کن\n۲️⃣ فورم را پر کن — از انتخاب‌های آماده استفاده کن\n۳️⃣ پول را با حساب‌پی 0779611341 بفرست\n۴️⃣ اسکرین‌شات را اینجا بگذار و سفارش را بفرست\n۵️⃣ صبر کن: پرداخت در ۳۰ دقیقه، CV در ۳۰ دقیقه\n۶️⃣ CV را از همین اپ دانلود کن\n✏️ تغییر می‌خواهی؟ دکمه ویرایش را بزن\n📞 مشکل؟ واتساپ: 0782969523", editBtn:"✏️ ویرایش می‌خواهم", editLabel:"چه تغییری می‌خواهی؟ بنویس", editSend:"✅ بفرست", editDone:"✅ درخواست فرستاده شد، CV اصلاح می‌شود.", waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
+     steps:["📝 فورم رسید","💳 پرداخت تایید شد","⬇️ دانلود CV","🎉 آماده است"],
+     eta:{payment_review:"⏱️ پرداخت بررسی می‌شود — وقتی تایید شد، CV بدون تأخیر همین‌جا دانلود می‌شود",form_received:"⏱️ کمی صبر کنید",approved:"⬇️ CV شما آماده است — بدون تأخیر پایین در Word و PDF دانلودش کنید.",delivered:"",rejected:"",need_more:""},
+     help:"❓ کمک و راهنمایی", helpTitle:"❓ کمک و راهنمایی", helpBody:"۱️⃣ پکیج را انتخاب کن\n۲️⃣ فورم را پر کن — از انتخاب‌های آماده استفاده کن\n۳️⃣ پول را با حساب‌پی 0779611341 بفرست\n۴️⃣ اسکرین‌شات را اینجا بگذار و سفارش را بفرست\n۵️⃣ وقتی پرداخت تایید شد، CV بدون تأخیر آماده است\n۶️⃣ CV را از همین اپ در Word و PDF دانلود کن\n✏️ تغییر می‌خواهی؟ دکمه ویرایش را بزن\n📞 مشکل؟ واتساپ: 0782969523", editBtn:"✏️ ویرایش می‌خواهم", editLabel:"چه تغییری می‌خواهی؟ بنویس", editSend:"✅ بفرست", editDone:"✅ درخواست فرستاده شد، CV اصلاح می‌شود.", waited:"وقت گذشته", min:"دقیقه", sec:"ثانیه", hour:"ساعت",
      st:{payment_review:"⏳ اسکرین‌شات رسید. پرداخت بررسی می‌شود، کمی صبر کن.",
          form_received:"⏳ فورم رسید. کمی صبر کن.",
-         approved:"✅ پرداخت تایید شد! CV ساخته می‌شود، کمی صبر کن.",
+         approved:"✅ پرداخت تایید شد! CV آماده است، بدون تأخیر پایین دانلودش کن:",
          delivered:"🎉 CV آماده است! پایین دانلودش کن:",
          rejected:"❌ پرداخت تایید نشد. در واتساپ تماس بگیر: 0782969523",
          need_more:"⏳ فورم ذخیره شد."}},
@@ -347,12 +347,12 @@ const UI = {
      payNote:"Send the money by HesabPay to this number, then add the screenshot here and send the order. If you don't know how, go to a HesabPay agent or money changer. If you pay by another method, contact on WhatsApp: 0782969523",
      needShot:"First choose the payment screenshot.", sending:"Sending...",
      stTitle:"🧾 Your order", refresh:"🔄 Check status", home:"⬅ Home",
-     steps:["📝 Form received","💳 Payment approved","🛠️ CV being made","🎉 Ready"],
-     eta:{payment_review:"⏱️ Payment is usually approved within 30 minutes",form_received:"⏱️ Please wait a little",approved:"⏱️ Your CV will be ready in 30 minutes, standard and beautiful. You can leave this page and come back after 30 minutes to download it.",delivered:"",rejected:"",need_more:""},
-     help:"❓ Help & guide", helpTitle:"❓ Help & guide", helpBody:"1️⃣ Choose a package\n2️⃣ Fill the form — use the ready choices\n3️⃣ Pay by HesabPay 0779611341\n4️⃣ Upload the screenshot here and send the order\n5️⃣ Wait: payment within 30 min, CV within 30 minutes\n6️⃣ Download your CV from this app\n✏️ Want a change? Tap the edit button\n📞 Problem? WhatsApp: 0782969523", editBtn:"✏️ Request an edit", editLabel:"What change do you want? Write it", editSend:"✅ Send", editDone:"✅ Request sent, your CV will be fixed.", waited:"Time passed", min:"min", sec:"sec", hour:"hr",
+     steps:["📝 Form received","💳 Payment approved","⬇️ Download CV","🎉 Ready"],
+     eta:{payment_review:"⏱️ Payment is being checked — once approved, your CV downloads here with no delay",form_received:"⏱️ Please wait a little",approved:"⬇️ Your CV is ready — download it below in Word and PDF with no delay.",delivered:"",rejected:"",need_more:""},
+     help:"❓ Help & guide", helpTitle:"❓ Help & guide", helpBody:"1️⃣ Choose a package\n2️⃣ Fill the form — use the ready choices\n3️⃣ Pay by HesabPay 0779611341\n4️⃣ Upload the screenshot here and send the order\n5️⃣ Once payment is approved, your CV is ready with no delay\n6️⃣ Download your CV from this app in Word and PDF\n✏️ Want a change? Tap the edit button\n📞 Problem? WhatsApp: 0782969523", editBtn:"✏️ Request an edit", editLabel:"What change do you want? Write it", editSend:"✅ Send", editDone:"✅ Request sent, your CV will be fixed.", waited:"Time passed", min:"min", sec:"sec", hour:"hr",
      st:{payment_review:"⏳ Screenshot received. Payment is being checked, please wait.",
          form_received:"⏳ Form received. Please wait.",
-         approved:"✅ Payment approved! Your CV is being made, please wait.",
+         approved:"✅ Payment approved! Your CV is ready, download it below with no delay:",
          delivered:"🎉 Your CV is ready! Download it below:",
          rejected:"❌ Payment was not approved. Contact on WhatsApp: 0782969523",
          need_more:"⏳ Your form is saved."}}};
@@ -610,7 +610,8 @@ function updatePreview(){
     <p style="margin-top:8px;white-space:pre-line">${esc(g("letter_closing")||"Thank you for your time and consideration. I would welcome the opportunity for an interview.")}</p>
     <p style="margin-top:18px">Sincerely,<br><b>${name}</b><br>${esc(g("phone"))}${g("email")?"<br>"+esc(g("email")):""}</p>
   </div></div>`;
-  document.getElementById("cv-preview").innerHTML=page+letter+
+  const cvPage=`<div style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 2</div><div style="background:#fff;margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden">${page}</div></div>`;
+  document.getElementById("cv-preview").innerHTML=letter+cvPage+
    `<div style="text-align:center;background:#0b1e42;color:#ffb03d;font-weight:800;font-size:13px;padding:10px">${STEP_T[curLang].lock}</div>`;
 }
 function syncPhotoThumb(){
@@ -934,7 +935,7 @@ function showStatus(id){ setNav(false);
   window.scrollTo(0,0);
   checkStatus();
   clearInterval(stPoll); clearInterval(stTick);
-  stPoll = setInterval(checkStatus, 15000);
+  stPoll = setInterval(checkStatus, 5000);
   stTick = setInterval(tickTimer, 1000);
 }
 function downloadFile(type){
@@ -973,6 +974,7 @@ async function checkStatus(){
     const data = await r.json();
     if (data.created) orderCreated = data.created;
     let text = ui.st[data.status] || ui.st.form_received;
+    if (data.tier && data.tier.startsWith("human") && data.status === "approved") text = ({ps:"✅ تادیه تایید شوه! لاندې ګوګل فورم ډک کړه.",fa:"✅ پرداخت تایید شد! فورم گوگل پایین را پر کن.",en:"✅ Payment approved! Fill the Google Form below."}[curLang]);
     const eta = ui.eta && ui.eta[data.status];
     if (eta) text += "\n" + ((data.tier&&data.tier.startsWith("human")&&data.status==="approved") ? ({ps:"⏱️ ستاسو CV به په ۲-۴ ساعتونو کې چمتو وي. انتظار وکړئ، له صفحې وتلی شئ او وروسته بېرته راشئ.",fa:"⏱️ CV شما در ۲-۴ ساعت آماده می‌شود. صبر کنید، می‌توانید بیرون شوید و بعد برگردید.",en:"⏱️ Your CV will be ready in 2-4 hours. Please wait, you can leave and come back later."}[curLang]) : eta);
     if (data.msg) text += "\n" + data.msg;
@@ -982,7 +984,7 @@ async function checkStatus(){
       const a=document.createElement("a"); a.id="gform-btn"; a.href="https://docs.google.com/forms/d/e/1FAIpQLSfPX7L-u4cAhR4IGVjI0HpNq3Jx2bVaroP5J9siOVoY5KZkpA/viewform"; a.target="_blank"; a.textContent="📝 ګوګل فورم ډک کړه"; a.style.cssText="display:block;text-align:center;background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;font-weight:800;border-radius:16px;padding:14px;margin:12px 0;text-decoration:none";
       document.getElementById("st-note").after(a);
     }
-    document.getElementById("st-wait").style.display = ["payment_review","form_received","approved","need_more"].includes(data.status) ? "" : "none";
+    document.getElementById("st-wait").style.display = (["payment_review","form_received","need_more"].includes(data.status) || (data.status==="approved" && data.tier && data.tier.startsWith("human"))) ? "" : "none";
     const stage = STAGE[data.status] ?? 1;
     document.getElementById("st-bar").style.width = (stage/4*100) + "%";
     document.getElementById("st-steps").innerHTML = ui.steps.map((label,i) =>
@@ -995,9 +997,9 @@ async function checkStatus(){
     }
     const isHuman = data.tier && data.tier.startsWith("human");
     if (!isHuman && (data.status === "approved" || data.status === "delivered")) {
-      const dl = {ps:{h:"⬇️ ستاسو CV ډاونلوډ کړئ",word:"⬇️ Word ډاونلوډ",pdf:"⬇️ PDF ډاونلوډ",wait:"⏳ CV جوړېږي — چې چمتو شي، د Word او PDF ډاونلوډ تڼۍ به دلته پخپله ښکاره شي."},
-                  fa:{h:"⬇️ CV خود را دانلود کنید",word:"⬇️ دانلود Word",pdf:"⬇️ دانلود PDF",wait:"⏳ CV ساخته می‌شود — وقتی آماده شد، دکمه‌های دانلود Word و PDF خودکار اینجا دیده می‌شود."},
-                  en:{h:"⬇️ Download your CV",word:"⬇️ Download Word",pdf:"⬇️ Download PDF",wait:"⏳ Your CV is being made — when ready, the Word and PDF download buttons will appear here automatically."}}[curLang];
+      const dl = {ps:{h:"⬇️ ستاسو CV ډاونلوډ کړئ",word:"⬇️ Word ډاونلوډ",pdf:"⬇️ PDF ډاونلوډ",wait:"⬇️ بې له ځنډه ډاونلوډ کړئ — که تڼۍ لا فعاله نه وي، یوه شېبه وروسته به پخپله فعاله شي."},
+                  fa:{h:"⬇️ CV خود را دانلود کنید",word:"⬇️ دانلود Word",pdf:"⬇️ دانلود PDF",wait:"⬇️ بدون تأخیر دانلود کنید — اگر دکمه هنوز فعال نیست، لحظه‌ای بعد خودکار فعال می‌شود."},
+                  en:{h:"⬇️ Download your CV",word:"⬇️ Download Word",pdf:"⬇️ Download PDF",wait:"⬇️ Download with no delay — if a button is not active yet, it will activate automatically in a moment."}}[curLang];
       const btn = (type,label) => files.includes(type)
         ? `<button class="card hot" style="width:100%" onclick="downloadFile('${type}')"><span class="icon">📄</span><span><b>${label}</b></span><span class="price">⬇</span></button>`
         : `<button class="card" style="width:100%;opacity:.55" disabled><span class="icon">⏳</span><span><b>${label}</b></span></button>`;
@@ -1136,7 +1138,7 @@ const FAQ=[
  [["قیمت","بیه","څومره","price","cost","قیمتش"],"بوټ CV ۱۰۰ افغانۍ، له ثبت نام سره ۱۵۰. انساني همکار CV ۱۵۰ افغانۍ، له ثبت نام سره ۲۵۰. وړیا هم شته: ۳۰ نفره راوله CV وړیا، ۵۰ نفره CV + ثبت نام وړیا."],
  [["وړیا","free","رایگان"],"وړیا CV لپاره په خپل لینک ۳۰ نفره چینل سبسکرایب کړه، ۵۰ نفره CV + ثبت نام وړیا کېږي. په عمومي صفحه کې وړیا افشن ووهه، لینک دې هلته دی."],
  [["پیسې","تادیه","حساب","pay","hesabpay","پرداخت"],"پیسې په حساب پې دې شمېرې ته لېږل کېږي: 0779611341. بیا سکرین شاټ په اپ کې واچوه او «امر ولېږه» ووهه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه."],
- [["وخت","څومره وخت","کله","time","when","چقدر"],"تادیه معمولاً په ۳۰ دقیقو کې تاییدېږي او CV په ۳۰ دقیقو کې چمتو کېږي. له صفحې وتلی شې، وروسته بېرته راشه."],
+ [["وخت","څومره وخت","کله","time","when","چقدر"],"بوټ او وړیا CV کې تادیه چې تایید شي، CV بې له ځنډه په «زما امر» کې په Word او PDF کې ډاونلوډ کېږي. انساني همکار برخه کې CV په ۲-۴ ساعتونو کې چمتو کېږي."],
  [["ډاونلوډ","download","دانلود"],"CV چې تیار شي، په اپ کې «زما امر» کې ډاونلوډ بټن راځي. Word او PDF دواړه درکول کېږي."],
  [["ثبت","apply","اپلای","ثبت نام"],"ثبت نام پکیج کې موږ ستا CV او لېټر د ایمیل یا فورم له لارې لېږو او ثبوت درته رالېږو. د دندې لینک یا ایمیل په فورمه کې ولیکه."],
  [["فورمه","form","فورم"],"پکیج وټاکه، فورمه ډکه کړه. تیار انتخابونه مرسته کوي، هر ځای خپله هم لیکلی شې. نوم، شمېره، ولایت، زده کړې او تجربه ضرور دي."],
