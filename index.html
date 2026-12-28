@@ -502,7 +502,7 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   document.querySelector(".hero").style.display = "none";
   document.getElementById("formview").style.display = "";
   document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("input",updatePreview));
-  const tjEl=document.getElementById("f-target_job"); if(tjEl){tjEl.addEventListener("input",updateJobChips);tjEl.addEventListener("change",updateJobChips);} updateJobChips();
+  const tjEl=document.getElementById("f-target_job"); if(tjEl){["input","change","keyup","blur"].forEach(ev=>tjEl.addEventListener(ev,updateJobChips));} updateJobChips();
   document.querySelectorAll("#fields input,#fields textarea").forEach(e=>e.addEventListener("change",updatePreview));
   const hid=document.createElement("input"); hid.type="hidden"; hid.id="f-design_color"; document.getElementById("fields").appendChild(hid);
   buildDesignBtns(); curStep=1; showStep(); updatePreview();
@@ -526,6 +526,7 @@ const STEP_T={
   tpl:"🎨 Choose a template",col:"🎨 Choose a color",lock:"🔒 Download after payment — Word + PDF"}};
 let curStep=1;
 function showStep(){
+  if(document.getElementById("chips-skills"))updateJobChips();
   const st=STEP_T[curLang];
   document.querySelectorAll("#fields .field").forEach(el=>{
     el.style.display = (+el.dataset.step===curStep) ? "" : "none";});
@@ -645,18 +646,18 @@ function removePhoto(){
 }
 
 function updateJobChips(){
-  const tj=document.getElementById("f-target_job"); const job=((tj&&tj.value)||"").toLowerCase();
+  const tj=document.getElementById("f-target_job"); const lp=document.getElementById("f-letter_position"); const job=(((tj&&tj.value)||(lp&&lp.value)||"")).toLowerCase().trim();
   const G={skills:["Communication","Teamwork","Reporting","Fast learner","Honest and punctual","Data collection"],computer:["Word","Excel","Internet / Email","Typing (Pashto / Dari / English)"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)","English (Basic)"]};
   const M=[
-   [/teacher|teaching|استاد|معلم/,{skills:["Teaching","Lesson planning","Classroom management","Communication","Child protection","Reporting"],computer:["Word","PowerPoint","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)"]}],
-   [/nurse|midwife|pharmac|lab|health|doctor|نرس|قابله/,{skills:["Health care","First aid","Patient care","Record keeping","Health education","Teamwork"],computer:["Word","Excel","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Basic)"]}],
-   [/driver|driving|ډرېور/,{skills:["Driving","Vehicle maintenance","Road safety","Route knowledge","Honest and punctual"],computer:["No computer skills","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)"]}],
-   [/watchman|guard|security|ساتونکی/,{skills:["Security","Patrolling","Honest and punctual","Reporting","First aid"],computer:["No computer skills"],languages:["Pashto (Native)","Dari (Fluent)"]}],
-   [/finance|account|محاسب/,{skills:["Accounting","Budgeting","Reporting","Record keeping","Attention to detail"],computer:["Excel","Word","QuickBooks","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)"]}],
+   [/teacher|teaching|ښوونک|استاد|معلم|مدرس/,{skills:["Teaching","Lesson planning","Classroom management","Communication","Child protection","Reporting"],computer:["Word","PowerPoint","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)"]}],
+   [/nurse|midwife|pharmac|lab|health|doctor|نرس|قابله|ډاکټر|صحي|روغتیا/,{skills:["Health care","First aid","Patient care","Record keeping","Health education","Teamwork"],computer:["Word","Excel","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Basic)"]}],
+   [/driver|driving|ډرېور|ډرایور|چلوونک/,{skills:["Driving","Vehicle maintenance","Road safety","Route knowledge","Honest and punctual"],computer:["No computer skills","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)"]}],
+   [/watchman|guard|security|ساتونک|ګارد|امنیت/,{skills:["Security","Patrolling","Honest and punctual","Reporting","First aid"],computer:["No computer skills"],languages:["Pashto (Native)","Dari (Fluent)"]}],
+   [/finance|account|محاسب|مالي|حسابدار/,{skills:["Accounting","Budgeting","Reporting","Record keeping","Attention to detail"],computer:["Excel","Word","QuickBooks","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)"]}],
    [/admin|hr |human resource|procurement|logistic|store|اداري/,{skills:["Office administration","Record keeping","Reporting","Communication","Teamwork","Procurement"],computer:["Word","Excel","PowerPoint","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)"]}],
    [/it |computer|data entry|کمپیوټر/,{skills:["Data entry","Typing","Troubleshooting","Reporting","Attention to detail"],computer:["Word","Excel","PowerPoint","Internet / Email","Typing (Pashto / Dari / English)"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)"]}],
    [/field|survey|enumerator|m&e|program|social|monitor/,{skills:["Data collection","KoBo / ODK","Survey / Interviewing","Community mobilization","Reporting","Monitoring"],computer:["KoBo / ODK","Excel","Word","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)"]}],
-   [/cleaner|cook|پاک|اشپز/,{skills:["Cleaning","Cooking","Hygiene","Honest and punctual","Teamwork"],computer:["No computer skills"],languages:["Pashto (Native)","Dari (Fluent)"]}],
+   [/cleaner|cook|پاککار|صفا|اشپز|پخلن/,{skills:["Cleaning","Cooking","Hygiene","Honest and punctual","Teamwork"],computer:["No computer skills"],languages:["Pashto (Native)","Dari (Fluent)"]}],
    [/electric|plumber|carpenter|tailor|construction|برېښنا/,{skills:["Construction","Repair and maintenance","Safety","Teamwork","Honest and punctual"],computer:["No computer skills"],languages:["Pashto (Native)","Dari (Fluent)"]}],
    [/sales|marketing|پلور/,{skills:["Sales","Customer service","Communication","Reporting","Teamwork"],computer:["Excel","Word","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Basic)"]}],
    [/project manager|manager|مدیر/,{skills:["Project management","Team supervision","Reporting","Budgeting","Monitoring","Communication"],computer:["Excel","Word","PowerPoint","Internet / Email"],languages:["Pashto (Native)","Dari (Fluent)","English (Good)"]}]
@@ -665,6 +666,7 @@ function updateJobChips(){
   ["skills","computer","languages"].forEach(k=>{
     const box=document.getElementById("chips-"+k); if(!box)return;
     box.innerHTML=sug[k].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${k}','${v}')">${v}</button>`).join("");
+    autoSet(document.getElementById("f-"+k),sug[k].join(", "));
   });
 }
 function addChip(id, val){
