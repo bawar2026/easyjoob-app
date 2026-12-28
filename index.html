@@ -292,8 +292,11 @@ const FIELDS = [
  ["certifications","textarea",{ps:"📜 سندونه / سرټیفکیټونه (که لرئ)",fa:"📜 گواهینامه‌ها (اگر دارید)",en:"📜 Certifications (if any)"}],
  ["trainings","textarea",{ps:"🎓 ټرېننګونه او کورسونه (که لرئ)",fa:"🎓 آموزش‌ها و دوره‌ها (اگر دارید)",en:"🎓 Trainings & Courses (if any)"}]];
 const LETTER = [
- ["letter_org","text",{ps:"Letter کومې ادارې او کومې دندې ته دی؟ *",fa:"لتر برای کدام اداره و وظیفه است؟ *",en:"Letter: which organization and job? *"}],
- ["letter_why","textarea",{ps:"ولې د دې دندې لپاره مناسب یې؟ *",fa:"چرا برای این وظیفه مناسب هستی؟ *",en:"Why are you suitable for this job? *"}]];
+ ["letter_org","text",{ps:"✉️ کاور لېټر کومې ادارې ته دی؟ *",fa:"✉️ کاور لتر برای کدام اداره است؟ *",en:"✉️ Cover letter: which organization? *"}],
+ ["letter_position","text",{ps:"✉️ کومې دندې / بست ته غوښتنه کوې؟ *",fa:"✉️ برای کدام وظیفه / بست درخواست می‌دهی؟ *",en:"✉️ Which job / position are you applying for? *"}],
+ ["letter_why","textarea",{ps:"✉️ ولې د دې دندې لپاره مناسب یې؟ *",fa:"✉️ چرا برای این وظیفه مناسب هستی؟ *",en:"✉️ Why are you suitable for this job? *"}],
+ ["letter_strengths","textarea",{ps:"✉️ ستا تجربه او مهارتونه چې دې دندې ته ګټور دي",fa:"✉️ تجربه و مهارت‌هایت که برای این وظیفه مفید است",en:"✉️ Your experience and skills useful for this job"}],
+ ["letter_closing","textarea",{ps:"✉️ وروستۍ خبره (اختیاري) — مننه، مرکې ته چمتو یم...",fa:"✉️ حرف آخر (اختیاری) — تشکر، برای مصاحبه آماده‌ام...",en:"✉️ Closing words (optional) — thank you, ready for interview..."}]];
 const APPLY = [
  ["apply_job","textarea",{ps:"کومې دندې ته ثبت نام غواړې؟ (نوم او لینک) *",fa:"برای کدام وظیفه ثبت‌نام می‌خواهی؟ (نام و لینک) *",en:"Which job to apply for? (title and link) *"}],
  ["apply_deadline","text",{ps:"ډیډلاین کله دی؟ که نه پوهېږې ولیکه: نه پوهېږم *",fa:"ددلاین چه وقت است؟ اگر نمی‌دانی بنویس: نمی‌دانم *",en:"Deadline? If unknown write: don't know *"}],
@@ -412,7 +415,7 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   document.getElementById("submitbtn").textContent = ui.submit;
   document.getElementById("err").textContent = "";
   let fields = FIELDS.slice();
-  if (tier === "paid_cv" || tier === "paid_cv_apply") fields = fields.concat(LETTER);
+  fields = fields.concat(LETTER); // bot/free only: human never reaches here
   if (tier === "paid_cv_apply" || tier === "free_cv_apply") fields = fields.concat(APPLY);
   const CHOICES = {
     province:["Kabul","Herat","Kandahar","Balkh","Nangarhar","Kunduz","Khost","Paktia","Ghazni","Helmand","Badakhshan","Bamyan","Faryab","Jawzjan","Baghlan","Takhar","Logar","Wardak","Parwan","Kapisa","Laghman","Kunar","Nuristan","Panjshir","Samangan","Sar-e Pol","Ghor","Daykundi","Uruzgan","Zabul","Paktika","Farah","Nimruz"],
@@ -438,6 +441,21 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
     return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="${type}"></div>`;
   }).join("");
+  const PHOTO_T={ps:["📷 ستاسو عکس (اختیاري) — په CV کې به ښکاري","🗑 عکس لرې کړه"],
+                 fa:["📷 عکس شما (اختیاری) — در CV دیده می‌شود","🗑 عکس را حذف کن"],
+                 en:["📷 Your photo (optional) — shown on the CV","🗑 Remove photo"]}[curLang];
+  document.getElementById("fields").insertAdjacentHTML("afterbegin",
+   `<div class="field" data-step="1" id="photo-field"><label>${PHOTO_T[0]}</label>
+    <div style="display:flex;gap:12px;align-items:center">
+      <img id="photo-thumb" alt="" style="display:none;width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #f58c20;flex:0 0 auto">
+      <div id="photo-placeholder" style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 auto">👤</div>
+      <div style="flex:1;min-width:0">
+        <input id="photo-file" type="file" accept="image/*" onchange="onPhotoPick(this)">
+        <button type="button" id="photo-remove" class="sample" style="display:none;margin-top:8px" onclick="removePhoto()">${PHOTO_T[1]}</button>
+      </div>
+    </div>
+    <input type="hidden" id="f-photo_data" value="">
+   </div>`);
   if (window.selectedJob) {
     const tj = document.getElementById("f-target_job");
     if (tj && !tj.value) tj.value = window.selectedJob.title;
@@ -445,6 +463,8 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
     if (aj && !aj.value) aj.value = window.selectedJob.title + "\n" + window.selectedJob.link;
     const lo = document.getElementById("f-letter_org");
     if (lo && !lo.value) lo.value = window.selectedJob.title;
+    const lp = document.getElementById("f-letter_position");
+    if (lp && !lp.value) lp.value = window.selectedJob.title;
   }
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
@@ -455,21 +475,21 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   buildDesignBtns(); curStep=1; showStep(); updatePreview();
   window.scrollTo(0,0);
 }
-// ---- CV builder (makemycv-style): 6 steps, live preview, 12 templates ----
-const STEP_OF={full_name:1,phone:1,email:1,province:1,address:1,father_name:1,dob:1,target_job:1,
+// ---- CV builder (makemycv-style): 7 steps incl. separate cover-letter page, live preview, 12 templates ----
+const STEP_OF={photo_data:1,full_name:1,phone:1,email:1,province:1,address:1,father_name:1,dob:1,target_job:1,
  experience:2,work_detail:2,achievements:2,volunteer:2,
  education:3,school:3,university:3,faculty:3,grad_year:3,trainings:3,certifications:3,awards:3,
  skills:4,computer:4,languages:4,references:4,
- summary:5,letter_org:5,letter_why:5,apply_job:5,apply_deadline:5,apply_docs:5,design:6};
+ summary:5,apply_job:5,apply_deadline:5,apply_docs:5,letter_org:6,letter_position:6,letter_why:6,letter_strengths:6,letter_closing:6,design:7};
 const STEP_T={
- ps:{names:["اړیکه","تجربه","زده کړې","مهارتونه","لنډیز","وروستی"],prev:"⬅ شاته",next:"بل ګام ➡",
-  tips:["نوم او شمېره سم ولیکئ — اداره به همدلته اړیکه نیسي.","خپله تجربه ولیکئ؛ که تجربه نه لرئ، ولیکئ: نشته.","درجه، پوهنتون/ښوونځی او کال ولیکئ.","مهارتونه او ژبې وټاکئ یا خپله ولیکئ.","په ۲-۴ جملو کې ځان معرفي کړئ.","ډیزاین او رنګ وټاکئ، CV وګورئ، بیا امر ولېږئ. ډاونلوډ له تادیې وروسته کېږي."],
+ ps:{names:["اړیکه","تجربه","زده کړې","مهارتونه","لنډیز","کاور لېټر","وروستی"],prev:"⬅ شاته",next:"بل ګام ➡",
+  tips:["نوم او شمېره سم ولیکئ — اداره به همدلته اړیکه نیسي.","خپله تجربه ولیکئ؛ که تجربه نه لرئ، ولیکئ: نشته.","درجه، پوهنتون/ښوونځی او کال ولیکئ.","مهارتونه او ژبې وټاکئ یا خپله ولیکئ.","په ۲-۴ جملو کې ځان معرفي کړئ.","✉️ دا جلا صفحه یوازې د کاور / موټیویشن لېټر لپاره ده — اداره، بست او ولې مناسب یاست ولیکئ، لېټر به لاندې په جلا پاڼه کې ښکاري.","ډیزاین او رنګ وټاکئ، CV وګورئ، بیا امر ولېږئ. ډاونلوډ له تادیې وروسته کېږي."],
   tpl:"🎨 ډیزاین وټاکئ",col:"🎨 رنګ وټاکئ",lock:"🔒 ډاونلوډ له تادیې وروسته — Word + PDF"},
- fa:{names:["تماس","تجربه","تحصیلات","مهارت‌ها","خلاصه","نهایی"],prev:"⬅ قبلی",next:"مرحله بعد ➡",
-  tips:["نام و شماره را درست بنویسید — اداره همینجا تماس می‌گیرد.","تجربه‌تان را بنویسید؛ اگر ندارید بنویسید: ندارم.","درجه، پوهنتون/مکتب و سال را بنویسید.","مهارت‌ها و زبان‌ها را انتخاب کنید یا خودتان بنویسید.","در ۲-۴ جمله خود را معرفی کنید.","دیزاین و رنگ را انتخاب کنید، CV را ببینید، بعد سفارش بفرستید. دانلود بعد از پرداخت است."],
+ fa:{names:["تماس","تجربه","تحصیلات","مهارت‌ها","خلاصه","کاور لتر","نهایی"],prev:"⬅ قبلی",next:"مرحله بعد ➡",
+  tips:["نام و شماره را درست بنویسید — اداره همینجا تماس می‌گیرد.","تجربه‌تان را بنویسید؛ اگر ندارید بنویسید: ندارم.","درجه، پوهنتون/مکتب و سال را بنویسید.","مهارت‌ها و زبان‌ها را انتخاب کنید یا خودتان بنویسید.","در ۲-۴ جمله خود را معرفی کنید.","✉️ این صفحه جدا فقط برای کاور / موتیویشن لتر است — اداره، بست و چرا مناسب هستید را بنویسید، لتر پایین در صفحه جدا دیده می‌شود.","دیزاین و رنگ را انتخاب کنید، CV را ببینید، بعد سفارش بفرستید. دانلود بعد از پرداخت است."],
   tpl:"🎨 دیزاین را انتخاب کنید",col:"🎨 رنگ را انتخاب کنید",lock:"🔒 دانلود بعد از پرداخت — Word + PDF"},
- en:{names:["Contact","Experience","Education","Skills","Summary","Finalize"],prev:"⬅ Back",next:"Next ➡",
-  tips:["Write your name and number correctly — employers contact you here.","Write your experience; if none, write: none.","Write degree, university/school and year.","Pick skills and languages, or type your own.","Introduce yourself in 2-4 sentences.","Pick a template and color, check your CV, then send the order. Download unlocks after payment."],
+ en:{names:["Contact","Experience","Education","Skills","Summary","Cover Letter","Finalize"],prev:"⬅ Back",next:"Next ➡",
+  tips:["Write your name and number correctly — employers contact you here.","Write your experience; if none, write: none.","Write degree, university/school and year.","Pick skills and languages, or type your own.","Introduce yourself in 2-4 sentences.","✉️ This separate page is only for your cover / motivation letter — write the organization, position and why you fit; the letter shows below on its own page.","Pick a template and color, check your CV, then send the order. Download unlocks after payment."],
   tpl:"🎨 Choose a template",col:"🎨 Choose a color",lock:"🔒 Download after payment — Word + PDF"}};
 let curStep=1;
 function showStep(){
@@ -478,14 +498,14 @@ function showStep(){
     el.style.display = (+el.dataset.step===curStep) ? "" : "none";});
   document.getElementById("step-bar").innerHTML=st.names.map((n,i)=>
     `<button type="button" onclick="goStep(${i+1})" style="flex:1;border:0;border-radius:99px;padding:7px 2px;font-size:11px;font-weight:800;cursor:pointer;background:${i+1===curStep?"#f58c20":(i+1<curStep?"#1d9e62":"rgba(255,255,255,.16)")};color:#fff">${i+1}. ${n}</button>`).join("");
-  document.getElementById("step-title").textContent=(curStep)+"/6 — "+st.names[curStep-1];
+  document.getElementById("step-title").textContent=(curStep)+"/"+st.names.length+" — "+st.names[curStep-1];
   document.getElementById("step-tip").textContent="💡 "+st.tips[curStep-1];
   const prev=document.getElementById("step-prev"),next=document.getElementById("step-next");
   prev.textContent=st.prev; next.textContent=st.next;
   prev.style.display=curStep===1?"none":"";
-  next.style.display=curStep===6?"none":"";
-  document.getElementById("design-btns").style.display=curStep===6?"":"none";
-  document.getElementById("submitbtn").style.display=curStep===6?"":"none";
+  next.style.display=curStep===st.names.length?"none":"";
+  document.getElementById("design-btns").style.display=curStep===st.names.length?"":"none";
+  document.getElementById("submitbtn").style.display=curStep===st.names.length?"":"none";
 }
 function goStep(n){
   if(n>curStep && curStep===1){
@@ -494,7 +514,7 @@ function goStep(n){
       document.getElementById("err").textContent=UI[curLang].err; return;}
   }
   document.getElementById("err").textContent="";
-  curStep=Math.max(1,Math.min(6,n)); showStep(); updatePreview();
+  curStep=Math.max(1,Math.min(STEP_T[curLang].names.length,n)); showStep(); updatePreview();
   document.getElementById("step-bar").scrollIntoView({behavior:"smooth",block:"start"});
 }
 const TPL_COLS=["#1a7a4a","#374151","#0b2c5c","#92400e","#0f766e","#9d174d","#111827","#1d4ed8","#4d7c0f","#b91c1c","#000000","#6d28d9"];
@@ -525,22 +545,67 @@ function updatePreview(){
   const extra=[g("trainings")?"Trainings: "+g("trainings"):"",g("certifications")?"Certificates: "+g("certifications"):"",g("awards")?"Awards: "+g("awards"):"",g("achievements")?"Achievements: "+g("achievements"):"",g("volunteer")?"Volunteer: "+g("volunteer"):""].filter(Boolean).join("\n");
   const main=sec("SUMMARY",g("summary"))+sec("EXPERIENCE",exp)+sec("EDUCATION",edu)+sec("SKILLS",[g("skills"),g("computer")].filter(Boolean).join("\n"))+sec("LANGUAGES",g("languages"))+sec("MORE",extra)+sec("REFERENCES",g("references"));
   const name=esc(g("full_name")||"Your Name"), job=esc(g("target_job"));
+  const rawPhoto=g("photo_data");
+  const photoSrc=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(rawPhoto)?rawPhoto:"";
+  const photoCircle=(size,border,bg,center)=>photoSrc
+    ?`<img src="${photoSrc}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;border:3px solid ${border};display:block;margin:${center?"0 auto 12px":"0 0 12px"}">`
+    :`<div style="width:${size}px;height:${size}px;border-radius:50%;background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:${Math.round(size*0.42)}px;margin:${center?"0 auto 12px":"0 0 12px"}">👤</div>`;
   let page="";
   if(layout===0){
-    page=`<div style="display:flex;min-height:520px"><div style="flex:0 0 34%;background:${c};color:#fff;padding:20px 14px"><div style="font-size:20px;font-weight:800;line-height:1.25">${name}</div><div style="font-size:13px;opacity:.9;margin-top:4px">${job}</div><div style="font-size:11.5px;line-height:1.8;margin-top:16px;word-break:break-word">${esc(contact)}<br>${esc(personal)}</div></div><div style="flex:1;padding:18px 16px">${main}</div></div>`;
+    page=`<div style="display:flex;min-height:520px"><div style="flex:0 0 34%;background:${c};color:#fff;padding:20px 14px">${photoCircle(92,"#fff","rgba(255,255,255,.22)")}<div style="font-size:20px;font-weight:800;line-height:1.25">${name}</div><div style="font-size:13px;opacity:.9;margin-top:4px">${job}</div><div style="font-size:11.5px;line-height:1.8;margin-top:16px;word-break:break-word">${esc(contact)}<br>${esc(personal)}</div></div><div style="flex:1;padding:18px 16px">${main}</div></div>`;
   }else if(layout===1){
-    page=`<div style="min-height:520px"><div style="background:${c};color:#fff;padding:20px"><div style="font-size:24px;font-weight:800">${name}</div><div style="font-size:14px;opacity:.92">${job}</div><div style="font-size:12px;margin-top:8px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div></div><div style="padding:6px 20px 20px">${main}</div></div>`;
+    page=`<div style="min-height:520px"><div style="background:${c};color:#fff;padding:20px">${photoCircle(96,"#fff","rgba(255,255,255,.22)")}<div style="font-size:24px;font-weight:800">${name}</div><div style="font-size:14px;opacity:.92">${job}</div><div style="font-size:12px;margin-top:8px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div></div><div style="padding:6px 20px 20px">${main}</div></div>`;
   }else if(layout===2){
-    page=`<div style="min-height:520px;padding:22px 20px"><div style="text-align:center"><div style="font-size:25px;font-weight:800;color:${c}">${name}</div><div style="font-size:14px">${job}</div><div style="font-size:12px;color:#444;margin-top:6px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div><div style="height:3px;background:${c};margin:14px auto 0;width:60%"></div></div>${main}</div>`;
+    page=`<div style="min-height:520px;padding:22px 20px"><div style="text-align:center">${photoCircle(104,c,"#eef2f7",true)}<div style="font-size:25px;font-weight:800;color:${c}">${name}</div><div style="font-size:14px">${job}</div><div style="font-size:12px;color:#444;margin-top:6px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div><div style="height:3px;background:${c};margin:14px auto 0;width:60%"></div></div>${main}</div>`;
   }else{
-    page=`<div style="min-height:520px;padding:22px 20px;border-top:10px solid ${c}"><div style="font-size:24px;font-weight:800">${name}</div><div style="font-size:14px;color:${c};font-weight:700">${job}</div><div style="font-size:12px;color:#444;margin-top:6px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div>${main}</div>`;
+    page=`<div style="min-height:520px;padding:22px 20px;border-top:10px solid ${c}">${photoCircle(96,c,"#eef2f7")}<div style="font-size:24px;font-weight:800">${name}</div><div style="font-size:14px;color:${c};font-weight:700">${job}</div><div style="font-size:12px;color:#444;margin-top:6px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div>${main}</div>`;
   }
-  let letter="";
-  if(g("letter_org")||g("letter_why")){
-    letter=`<div style="border-top:6px dashed #cbd5e1;padding:20px;font-size:13.5px;line-height:1.8"><div style="font-weight:800;color:${c};letter-spacing:1px;font-size:12px">COVER / MOTIVATION LETTER</div><p style="margin-top:10px">Dear Hiring Manager,</p><p style="margin-top:8px">I am applying for <b>${esc(g("letter_org"))}</b>.</p><p style="margin-top:8px;white-space:pre-line">${esc(g("letter_why"))}</p><p style="margin-top:12px">Sincerely,<br><b>${name}</b><br>${esc(g("phone"))}</p></div>`;
-  }
+  const letter=`<div style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;line-height:1.85">
+    <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:20px;font-weight:800;color:${c}">${name}</div><div style="font-size:12px;color:#444">${esc(contact)}</div></div>
+    <p style="margin-top:16px">To: <b>${esc(g("letter_org")||"Organization")}</b></p>
+    <p>Subject: Application for <b>${esc(g("letter_position")||g("target_job")||"the position")}</b></p>
+    <p style="margin-top:14px">Dear Hiring Manager,</p>
+    <p style="margin-top:8px">I am writing to apply for the position of <b>${esc(g("letter_position")||g("target_job")||"—")}</b> at <b>${esc(g("letter_org")||"your organization")}</b>.</p>
+    ${g("letter_why")?`<p style="margin-top:8px;white-space:pre-line">${esc(g("letter_why"))}</p>`:`<p style="margin-top:8px;color:#94a3b8">Why you are suitable for this job will appear here…</p>`}
+    ${g("letter_strengths")?`<p style="margin-top:8px;white-space:pre-line">${esc(g("letter_strengths"))}</p>`:""}
+    <p style="margin-top:8px;white-space:pre-line">${esc(g("letter_closing")||"Thank you for your time and consideration. I would welcome the opportunity for an interview.")}</p>
+    <p style="margin-top:18px">Sincerely,<br><b>${name}</b><br>${esc(g("phone"))}${g("email")?"<br>"+esc(g("email")):""}</p>
+  </div></div>`;
   document.getElementById("cv-preview").innerHTML=page+letter+
    `<div style="text-align:center;background:#0b1e42;color:#ffb03d;font-weight:800;font-size:13px;padding:10px">${STEP_T[curLang].lock}</div>`;
+}
+function syncPhotoThumb(){
+  const hid=document.getElementById("f-photo_data"),thumb=document.getElementById("photo-thumb"),
+        ph=document.getElementById("photo-placeholder"),rm=document.getElementById("photo-remove");
+  const has=!!(hid&&hid.value);
+  if(thumb){thumb.src=has?hid.value:"";thumb.style.display=has?"":"none";}
+  if(ph)ph.style.display=has?"none":"flex";
+  if(rm)rm.style.display=has?"":"none";
+}
+function onPhotoPick(input){
+  const file=input.files&&input.files[0]; if(!file)return;
+  const url=URL.createObjectURL(file), img=new Image();
+  img.onload=()=>{
+    try{
+      const MAX=400, scale=Math.min(1,MAX/Math.max(img.width,img.height));
+      const w=Math.max(1,Math.round(img.width*scale)), h=Math.max(1,Math.round(img.height*scale));
+      const c=document.createElement("canvas"); c.width=w; c.height=h;
+      const ctx=c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      let data=c.toDataURL("image/jpeg",0.82);
+      if(data.length>180000)data=c.toDataURL("image/jpeg",0.6);
+      const hid=document.getElementById("f-photo_data"); if(hid)hid.value=data;
+      syncPhotoThumb(); updatePreview();
+    }catch(e){}
+    URL.revokeObjectURL(url);
+  };
+  img.onerror=()=>URL.revokeObjectURL(url);
+  img.src=url;
+}
+function removePhoto(){
+  const hid=document.getElementById("f-photo_data"); if(hid)hid.value="";
+  const fi=document.getElementById("photo-file"); if(fi)fi.value="";
+  syncPhotoThumb(); updatePreview();
 }
 function addChip(id, val){
   const el = document.getElementById(id);
@@ -556,12 +621,15 @@ function submitForm(){
   const f = {};
   document.querySelectorAll("#fields [id^='f-']").forEach(el => {
     const v = el.value.trim();
-    if (v) f[el.id.slice(2)] = v.slice(0, 800);
+    if (!v) return;
+    if (el.id === "f-photo_data") {
+      if (/^data:image\/(jpeg|png|webp);base64,/.test(v) && v.length <= 500000) f.photo_data = v;
+    } else f[el.id.slice(2)] = v.slice(0, 800);
   });
   const digits = (f.phone || "").replace(/\D/g, "").length;
   const required = ["full_name","phone","province","education","experience","skills",
                     "languages","computer","target_job"];
-  if (curTier !== "free_cv" && curTier !== "free_cv_apply") required.push("letter_org","letter_why");
+  if (curTier !== "free_cv" && curTier !== "free_cv_apply") required.push("letter_org","letter_position","letter_why");
   if (curTier.endsWith("apply"))
     required.push("apply_job","apply_deadline","apply_docs");
   if (digits < 9 || required.some(k => !f[k])) {
@@ -728,14 +796,29 @@ async function checkStatus(){
     document.getElementById("st-steps").innerHTML = ui.steps.map((label,i) =>
       `<div style="opacity:${i < stage ? 1 : .45}">${i < stage ? "✅" : "⬜"} ${label}</div>`).join("");
     tickTimer();
-    if (data.status === "delivered" || data.status === "rejected") {
+    const files = data.files || [];
+    if (data.status === "rejected" || (data.status === "delivered" && files.length)) {
       clearInterval(stPoll);
       document.getElementById("st-timer").textContent = "";
     }
-    document.getElementById("st-files").innerHTML = (data.files || []).map(type =>
-      `<button class="card hot" onclick="downloadFile('${type}')">
-         <span class="icon">📄</span><span><b>CV — ${type.toUpperCase()}</b></span>
-         <span class="price">⬇</span></button>`).join("");
+    const isHuman = data.tier && data.tier.startsWith("human");
+    if (!isHuman && (data.status === "approved" || data.status === "delivered")) {
+      const dl = {ps:{h:"⬇️ ستاسو CV ډاونلوډ کړئ",word:"⬇️ Word ډاونلوډ",pdf:"⬇️ PDF ډاونلوډ",wait:"⏳ CV جوړېږي — چې چمتو شي، د Word او PDF ډاونلوډ تڼۍ به دلته پخپله ښکاره شي."},
+                  fa:{h:"⬇️ CV خود را دانلود کنید",word:"⬇️ دانلود Word",pdf:"⬇️ دانلود PDF",wait:"⏳ CV ساخته می‌شود — وقتی آماده شد، دکمه‌های دانلود Word و PDF خودکار اینجا دیده می‌شود."},
+                  en:{h:"⬇️ Download your CV",word:"⬇️ Download Word",pdf:"⬇️ Download PDF",wait:"⏳ Your CV is being made — when ready, the Word and PDF download buttons will appear here automatically."}}[curLang];
+      const btn = (type,label) => files.includes(type)
+        ? `<button class="card hot" style="width:100%" onclick="downloadFile('${type}')"><span class="icon">📄</span><span><b>${label}</b></span><span class="price">⬇</span></button>`
+        : `<button class="card" style="width:100%;opacity:.55" disabled><span class="icon">⏳</span><span><b>${label}</b></span></button>`;
+      document.getElementById("st-files").innerHTML =
+        `<div style="font-weight:800;font-size:17px;margin:16px 0 8px">${dl.h}</div>` +
+        btn("docx",dl.word) + btn("pdf",dl.pdf) +
+        (files.length >= 2 ? "" : `<div class="note">${dl.wait}</div>`);
+    } else {
+      document.getElementById("st-files").innerHTML = files.map(type =>
+        `<button class="card hot" onclick="downloadFile('${type}')">
+           <span class="icon">📄</span><span><b>CV — ${type.toUpperCase()}</b></span>
+           <span class="price">⬇</span></button>`).join("");
+    }
   } catch(e) {}
 }
 
@@ -874,7 +957,7 @@ const FAQ=[
  [["انټرویو","interview","مصاحبه"],"انټرویو کې: په وخت ورشه، د ادارې په اړه معلومات واخله، خپله تجربه په لنډ ډول ووایه، او په پای کې یوه پوښتنه وکړه."],
  [["کوم بست","کومه دنده","بست وټاک","which job"],"هغه بست وټاکه چې زده کړې او تجربه دې ورسره سمون خوري. تازه دندې لاندې ښکاري، په بست کلیک پوره معلومات ګورې."],
  [["ایمیل","email"],"ثبت نام کې ایمیل مهم دی، سم یې ولیکه. که ایمیل نه لرې، په فورمه کې ولیکه چې ایمیل نشته، په واټساپ به درسره مرسته وکړو: 0782969523"],
- [["عکس","photo","تصویر"],"په CV کې عکس اختیاري دی. که غواړې، په واټساپ یې راولېږه: 0782969523"],
+ [["عکس","photo","تصویر"],"په CV کې عکس اختیاري دی. په فورمه کې په لومړي ګام (اړیکه) کې خپل عکس اپلوډ کړه، په CV کې به په دایره کې ښکاري."],
  [["کورس","سرټیفیکټ","certificate"],"کورسونه او سرټیفیکټونه په فورمه کې ولیکه، CV دې قوي کوي."],
  [["ژبه","انګلیسي","english"],"ژبې له کچې سره ولیکه: پښتو، دري، انګلیسي — لږ، منځنۍ یا ښه."],
  [["سلام","hello","hi"],"سلام! زه د Easyjoob مرستیال یم. د CV، قیمت، تادیې یا ثبت نام په اړه پوښتنه وکړه."],
