@@ -610,7 +610,7 @@ async function checkStatus(){
     if (data.created) orderCreated = data.created;
     let text = ui.st[data.status] || ui.st.form_received;
     const eta = ui.eta && ui.eta[data.status];
-    if (eta) text += "\n" + eta;
+    if (eta) text += "\n" + ((data.tier&&data.tier.startsWith("human")&&data.status==="approved") ? ({ps:"⏱️ ستاسو CV به په ۲-۴ ساعتونو کې چمتو وي. انتظار وکړئ، له صفحې وتلی شئ او وروسته بېرته راشئ.",fa:"⏱️ CV شما در ۲-۴ ساعت آماده می‌شود. صبر کنید، می‌توانید بیرون شوید و بعد برگردید.",en:"⏱️ Your CV will be ready in 2-4 hours. Please wait, you can leave and come back later."}[curLang]) : eta);
     if (data.msg) text += "\n" + data.msg;
     if (data.tier && data.tier.includes("apply")) text += "\n" + ({ps:"📌 ثبت نام: صبر وکړئ، موږ به ستاسو CV او لېټر د ایمیل یا فورم له لارې ولېږو او ثبوت به درته راولېږو. که څه پاتې وي، په واټساپ اړیکه ونیسئ: 0782969523",fa:"📌 ثبت‌نام: صبر کنید، CV و نامه شما را با ایمیل یا فورم می‌فرستیم و ثبوت را برای تان می‌فرستیم. اگر چیزی ماند، در واتساپ تماس بگیرید: 0782969523",en:"📌 Application: please wait, we will send your CV and letter by email or form and send you the proof. If anything remains, contact on WhatsApp: 0782969523"}[curLang]);
     document.getElementById("st-note").textContent = text;
