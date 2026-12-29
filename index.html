@@ -571,7 +571,7 @@ const TEMPLATES=[
  {n:"Red Professional",c:"#b91c1c",l:1,img:"design13.jpg"},{n:"Purple Creative",c:"#6d28d9",l:2,img:"design14.jpg"},
  {n:"Orange Modern",c:"#ea580c",l:1,img:"design15.jpg"},{n:"Dark Elegant",c:"#000000",l:2,img:"design16.jpg"}];
 const TPL_COLS=TEMPLATES.map(t=>t.c);
-const SWATCHES=["#1a7a4a","#0b2c5c","#b91c1c","#f58c20","#0f766e","#6d28d9","#111827","#92400e"];
+const SWATCHES=["#47523f","#2f5468","#263645","#5b7a8c","#7a8b6f","#8c6a5b","#6b7f9e","#4f6f6a","#7d5a6e","#5a5a5a","#8a7a5b","#14509e"];
 function tplThumb(t){
   if(t.img)return `<span style="display:block;aspect-ratio:0.71;background:url(${t.img}) center/cover"></span>`;
   const lines=`<span style="display:block;height:34px;margin:6px;background:repeating-linear-gradient(#d7dee9 0 3px,transparent 3px 8px)"></span>`;
@@ -642,7 +642,7 @@ function updatePreview(){
     :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto">👤</div>`;
   let page="";
   if(d===1){ // Green Professional: olive top band, beige sidebar, arch photo
-    const olive=g("design_color")||"#47523f", beige="#e9ded1";
+    const olive=g("design_color")||"#47523f", beige=`color-mix(in srgb, ${olive} 20%, white)`;
     const lh="font-weight:800;letter-spacing:1.5px;font-size:13px;margin:18px 0 6px";
     const rh="font-weight:800;letter-spacing:1.5px;font-size:13px;margin:16px 0 6px;border-bottom:1px solid #999;padding-bottom:4px";
     page=`<div style="min-height:560px;background:#fff;color:#222;font-family:Georgia,serif">
@@ -665,7 +665,7 @@ function updatePreview(){
     const orange=g("design_color")||"#f4a261";
     const bar=`background:${orange};color:#222;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:6px;padding:5px 10px;margin:0 0 7px`;
     const card=(t,body)=>body?`<div style="background:#fff;border-radius:10px;padding:10px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.08)">${H(t,bar)}${B(body)}</div>`:"";
-    page=`<div style="min-height:560px;background:#fdeadd;color:#222;padding:16px 12px">
+    page=`<div style="min-height:560px;background:color-mix(in srgb, ${orange} 22%, white);color:#222;padding:16px 12px">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div style="flex:0 0 34%">${photoBox(104,104,"50%","#fff","#fff3e6")}</div>
       <div style="flex:1;text-align:center"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="height:2px;background:#888;margin:8px 10%"></div><div style="font-size:13px">${job}</div></div></div>
       <div style="display:flex;gap:12px"><div style="flex:0 0 36%">${card("CONTACT",contactLines)}${card("OBJECTIVE",S.summary)}${card("SKILLS",[S.skills,S.computer,S.lang].filter(Boolean).join("\n"))}</div>
@@ -674,7 +674,7 @@ function updatePreview(){
     const blue=g("design_color")||"#14509e";
     const bar=`background:${blue};color:#fff;font-weight:800;font-size:13px;padding:5px 10px;margin:14px -12px 7px`;
     page=`<div style="min-height:560px;background:#fff;color:#222;display:flex">
-      <div style="flex:0 0 34%;background:#dbe7f3;padding:14px 12px 18px">${photoBox(100,100,"50%","#fff","#eef4fb")}
+      <div style="flex:0 0 34%;background:color-mix(in srgb, ${blue} 18%, white);padding:14px 12px 18px">${photoBox(100,100,"50%","#fff","#eef4fb")}
         ${SEC("Contact",contactLines,bar)}${SEC("personal INFO",personal,bar)}${SEC("Education",S.edu,bar)}${SEC("Language",S.lang,bar)}${SEC("Computer skills",S.computer,bar)}</div>
       <div style="flex:1;padding:18px 16px"><div style="font-size:25px;font-weight:800;color:${blue};text-transform:uppercase">${name}</div>
         <div style="font-size:14px;font-weight:800;color:${blue};text-transform:uppercase;margin:4px 0 12px">${job}</div>
@@ -684,7 +684,7 @@ function updatePreview(){
         ${SEC("References",S.refs,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`)}
         ${S.skills?SEC("Skills",S.skills,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`):""}</div></div>`;
   }else if(d===5){ // Brown Cream: brown frame, cream columns, dark-brown pills
-    const brown=g("design_color")||"#4a2418", frame="#a97c6f";
+    const brown=g("design_color")||"#4a2418", frame=`color-mix(in srgb, ${brown} 55%, white)`;
     const pill=`background:${brown};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`;
     page=`<div style="min-height:560px;background:${frame};color:#2b1a12;padding:14px">
       <div style="display:flex;gap:12px"><div style="flex:0 0 38%;background:#f7efe4;border-radius:16px;padding:16px 12px">${photoBox(104,104,"50%",frame,"#efe2d2")}
@@ -699,7 +699,7 @@ function updatePreview(){
     page=`<div style="min-height:560px;background:#fff;color:#222">
       <div style="display:flex;background:${navy};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
       <div style="flex:1;padding:22px 14px"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:3px">${job}</div></div></div>
-      <div style="display:flex"><div style="flex:0 0 36%;background:#e5e7eb;padding:0 14px 18px;margin-top:-64px">${photoBox(104,104,"50%","#fff","#d1d5db")}
+      <div style="display:flex"><div style="flex:0 0 36%;background:color-mix(in srgb, ${navy} 16%, white);padding:0 14px 18px;margin-top:-64px">${photoBox(104,104,"50%","#fff","#d1d5db")}
         ${SEC("CONTACT",contactLines,lh)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),lh)}${SEC("LANGUAGES",S.lang,lh)}${SEC("REFERENCE",S.refs,lh)}</div>
       <div style="flex:1;padding:4px 16px 18px">${SEC("◉ PROFILE",S.summary,rh)}${SEC("💼 WORK EXPERIENCE",S.exp,rh)}${SEC("🎓 EDUCATION",S.edu,rh)}${SEC("MORE",S.extra,rh)}</div></div></div>`;
   }else{ // 7-16 Canva-style: distinct color + layout + heading style
