@@ -168,7 +168,7 @@
   <h2 id="st-title"></h2>
   <div class="note" id="st-note"></div>
   <div id="st-wait" style="text-align:center;font-size:30px;margin:10px 0;display:none">⏳<span class="dots"></span></div>
-  <div style="background:rgba(255,255,255,.12);border-radius:99px;height:14px;overflow:hidden;margin:14px 0 8px">
+  <div id="st-barwrap" style="background:rgba(255,255,255,.12);border-radius:99px;height:14px;overflow:hidden;margin:14px 0 8px">
     <div id="st-bar" style="height:100%;width:10%;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,#ffb03d);transition:width 1s"></div>
   </div>
   <div id="st-steps" style="font-size:14px;line-height:2"></div>
@@ -1116,7 +1116,7 @@ function showOrdersList(){
   document.getElementById("st-refresh").style.display="none";
   document.getElementById("del-btn").style.display="none";
   document.getElementById("st-steps").innerHTML="";document.getElementById("st-timer").textContent="";
-  document.getElementById("st-bar").style.width="0%";
+  document.getElementById("st-bar").style.width="0%";document.getElementById("st-barwrap").style.display="none";document.getElementById("st-wait").style.display="none";document.getElementById("st-note").style.display=orders.length?"none":"";
   window.scrollTo(0,0);
 }
 function showStatus(id){ setNav(false);
@@ -1129,7 +1129,7 @@ function showStatus(id){ setNav(false);
   document.getElementById("edit-btn").style.display="";
   document.getElementById("st-refresh").style.display="";
   document.getElementById("del-btn").style.display="";
-  document.getElementById("del-btn").textContent={ps:"🗑 امر ړنګ کړه",fa:"🗑 حذف سفارش",en:"🗑 Delete order"}[curLang];
+  document.getElementById("st-barwrap").style.display="";document.getElementById("st-note").style.display="";document.getElementById("del-btn").textContent={ps:"🗑 امر ړنګ کړه",fa:"🗑 حذف سفارش",en:"🗑 Delete order"}[curLang];
   document.getElementById("edit-label").textContent = ui.editLabel;
   document.getElementById("edit-send").textContent = ui.editSend;
   document.getElementById("edit-box").style.display = "none";
