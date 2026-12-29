@@ -455,7 +455,7 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
       <div id="chips-${key}" class="helper-chips" style="display:none">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div></div>`;
     if (type === "select") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <select id="f-${key}"><option value="">${ui.design0}</option>
-      ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
+      ${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
     const chips = HELPER[key] ? `<div class="helper-chips" style="display:none">${HELPER[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addHelper('f-${key}','${v}')">${v}</button>`).join("")}</div>` : "";
     const ph = PLACEHOLDER[key] ? ` placeholder="${PLACEHOLDER[key][curLang]}"` : "";
     if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
@@ -556,26 +556,49 @@ function goStep(n){
   showStep(); updatePreview();
   document.getElementById("step-bar").scrollIntoView({behavior:"smooth",block:"start"});
 }
-const TPL_COLS=["#1a7a4a","#374151","#0b2c5c","#92400e","#0f766e","#9d174d","#111827","#1d4ed8","#4d7c0f","#b91c1c","#000000","#6d28d9"];
+// Templates 1-4 = user's own formats, 5-6 = user's Canva designs, 7-16 = Canva-style designs
+const TEMPLATES=[
+ {n:"Green Professional",c:"#1a7a4a",l:0,img:"design1.jpg"},
+ {n:"Grey Modern",c:"#374151",l:1,img:"design2.jpg"},
+ {n:"Formal Blue",c:"#0b2c5c",l:3,img:"design3.jpg"},
+ {n:"Application Formal",c:"#b91c1c",l:3,img:"design4.jpg"},
+ {n:"Brown Cream",c:"#92400e",l:0,img:"design5.jpg?v=33"},
+ {n:"Blue Gray",c:"#1d4ed8",l:1,img:"design6.jpg?v=33"},
+ {n:"Navy Gold",c:"#0b2c5c",l:2},{n:"Teal Sidebar",c:"#0f766e",l:0},
+ {n:"Pink Modern",c:"#9d174d",l:2},{n:"Black Minimal",c:"#111827",l:3},
+ {n:"Royal Blue",c:"#1d4ed8",l:1},{n:"Olive Fresh",c:"#4d7c0f",l:0},
+ {n:"Red Professional",c:"#b91c1c",l:1},{n:"Purple Creative",c:"#6d28d9",l:2},
+ {n:"Orange Modern",c:"#ea580c",l:1},{n:"Dark Elegant",c:"#000000",l:2}];
+const TPL_COLS=TEMPLATES.map(t=>t.c);
 const SWATCHES=["#1a7a4a","#0b2c5c","#b91c1c","#f58c20","#0f766e","#6d28d9","#111827","#92400e"];
+function tplThumb(t){
+  if(t.img)return `<span style="display:block;aspect-ratio:0.71;background:url(${t.img}) center/cover"></span>`;
+  const lines=`<span style="display:block;height:34px;margin:6px;background:repeating-linear-gradient(#d7dee9 0 3px,transparent 3px 8px)"></span>`;
+  if(t.l===0)return `<span style="display:flex;aspect-ratio:0.71"><span style="flex:0 0 36%;background:${t.c}"></span><span style="flex:1">${lines}</span></span>`;
+  if(t.l===1)return `<span style="display:block;aspect-ratio:0.71"><span style="display:block;height:34%;background:${t.c}"></span>${lines}</span>`;
+  if(t.l===2)return `<span style="display:block;aspect-ratio:0.71;text-align:center;padding-top:8px"><span style="display:block;width:26px;height:26px;border-radius:50%;background:${t.c};margin:0 auto"></span>${lines}</span>`;
+  return `<span style="display:block;aspect-ratio:0.71;border-top:8px solid ${t.c}">${lines}</span>`;
+}
 function buildDesignBtns(){
   const st=STEP_T[curLang];
+  const sel=parseInt((document.getElementById("f-design")||{}).value)||1;
   document.getElementById("design-btns").innerHTML=
-   `<div style="font-weight:800;margin:6px 0">${st.tpl}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">`+
-   TPL_COLS.map((c,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="border:2px solid rgba(255,255,255,.35);border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left"><span style="display:block;height:14px;background:${c}"></span><span style="display:block;padding:6px 8px;font-size:12px;font-weight:800">${i+1}</span><span style="display:block;height:26px;margin:0 8px 8px;background:repeating-linear-gradient(#d7dee9 0 3px,transparent 3px 8px)"></span></button>`).join("")+
+   `<div style="font-weight:800;margin:6px 0">${st.tpl} (16)</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">`+
+   TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"3px solid #f58c20":"2px solid rgba(255,255,255,.35)"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${tplThumb(t)}<span style="display:block;padding:5px 6px;font-size:10.5px;font-weight:800;line-height:1.25">${i+1}. ${t.n}${i+1===sel?" ✅":""}</span></button>`).join("")+
    `</div><div style="font-weight:800;margin:12px 0 6px">${st.col}</div><div style="display:flex;gap:8px;flex-wrap:wrap">`+
    SWATCHES.map(c=>`<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:${c};cursor:pointer"></button>`).join("")+
    `</div>`;
 }
 function pickTemplate(n){document.getElementById("f-design").value=String(n);
-  const h=document.getElementById("f-design_color"); if(h)h.value=""; updatePreview();}
+  const h=document.getElementById("f-design_color"); if(h)h.value=""; buildDesignBtns(); updatePreview();}
 function pickColor(c){const h=document.getElementById("f-design_color"); if(h)h.value=c; updatePreview();}
 function esc(v){return (v||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function updatePreview(){
   const g=k=>{const e=document.getElementById("f-"+k);return e?String(e.value).trim():""};
   const d=parseInt(g("design"))||1;
-  const c=g("design_color")||TPL_COLS[(d-1)%12];
-  const layout=(d-1)%4; // 0 sidebar, 1 top bar, 2 centered, 3 minimal
+  const tpl=TEMPLATES[(d-1)%16]||TEMPLATES[0];
+  const c=g("design_color")||tpl.c;
+  const layout=tpl.l; // 0 sidebar, 1 top bar, 2 centered, 3 minimal
   const sec=(t,body)=>body?`<div style="margin-top:14px"><div style="font-weight:800;letter-spacing:1px;font-size:12px;color:${c};border-bottom:2px solid ${c};padding-bottom:3px">${t}</div><div style="font-size:13px;line-height:1.65;margin-top:5px;white-space:pre-line">${esc(body)}</div></div>`:"";
   const contact=[g("phone"),g("email"),g("province"),g("address")].filter(Boolean).join("  •  ");
   const personal=[g("father_name")?"Father: "+g("father_name"):"",g("dob")?"DOB: "+g("dob"):""].filter(Boolean).join("  •  ");
@@ -1143,7 +1166,7 @@ const FAQ=[
  [["ثبت","apply","اپلای","ثبت نام"],"ثبت نام پکیج کې موږ ستا CV او لېټر د ایمیل یا فورم له لارې لېږو او ثبوت درته رالېږو. د دندې لینک یا ایمیل په فورمه کې ولیکه."],
  [["فورمه","form","فورم"],"پکیج وټاکه، فورمه ډکه کړه. تیار انتخابونه مرسته کوي، هر ځای خپله هم لیکلی شې. نوم، شمېره، ولایت، زده کړې او تجربه ضرور دي."],
  [["بدلون","اېډېټ","edit","تغییر"],"CV کې بدلون غواړې؟ «زما امر» کې د اېډېټ بټن ووهه او ولیکه چې څه سم شي."],
- [["ډیزاین","design","نمونه","sample"],"په عمومي صفحه کې د CV ډیزاینونه ښکاري. په فورمه کې وټاکه چې کوم ډیزاین غواړې (۱ تر ۴)."],
+ [["ډیزاین","design","نمونه","sample"],"په عمومي صفحه کې د CV ډیزاینونه ښکاري. په فورمه کې وټاکه چې کوم ډیزاین غواړې (۱ تر ۱۶)."],
  [["دنده","job","بست","وظیفه"],"تازه دندې په عمومي صفحه لاندې ښکاري. په بست کلیک چینل پوسټ خلاصوي، Apply Now دې پکیجونو ته بیايي."],
  [["واټساپ","whatsapp","اړیکه","contact"],"ستونزه لرې؟ په واټساپ اړیکه ونیسه: 0782969523"],
  [["څنګه سي وي","ښه سي وي","cv جوړ","cv څنګه"],"ښه CV: لنډ او روښانه وي، تجربه او مهارتونه د دندې سره سم ولیکه، شمېره او ایمیل سم وي. موږ یې په معیاري ډیزاین کې درته جوړوو، ته فقط فورمه ډکه کړه."],
