@@ -636,7 +636,7 @@ function updatePreview(){
   window.__compact=g("compact")==="1"&&!auto3;
   const H=(t,style)=>`<div style="${style}">${t}</div>`;
   const B=(body,style=(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:left")=>body?`<div style="${style}">${esc(body)}</div>`:"";
-  const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:justify;text-justify:inter-word;hyphens:auto":bStyle);};
+  const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:left":bStyle);};
   const photoBox=(w,h,radius,border,bg)=>photoSrc
     ?`<img src="${photoSrc}" alt="" style="width:${w}px;height:${h}px;border-radius:${radius};object-fit:cover;border:3px solid ${border};display:block;margin:0 auto">`
     :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto">👤</div>`;
@@ -690,7 +690,7 @@ function updatePreview(){
       <div style="display:flex;gap:12px"><div style="flex:0 0 38%;background:#f7efe4;border-radius:16px;padding:16px 12px">${photoBox(104,104,"50%",frame,"#efe2d2")}
         ${SEC("⌕ CONTACT",contactLines,pill)}${SEC("💡 SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("🌐 LANGUAGE",S.lang,pill)}${SEC("⌕ REFERENCE",S.refs,pill)}</div>
       <div style="flex:1;background:#fbf6ee;border-radius:4px;padding:16px 14px"><div style="font-size:26px;font-weight:800;color:${brown};text-transform:uppercase;line-height:1.15">${name}</div><div style="font-size:13px;font-weight:700;color:${brown};margin-top:3px">${job}</div>
-        ${B(S.summary,"font-size:12.5px;line-height:1.5;white-space:pre-line;margin-top:6px;text-align:justify;text-justify:inter-word;hyphens:auto")}
+        ${B(S.summary,"font-size:12.5px;line-height:1.5;white-space:pre-line;margin-top:6px;text-align:left")}
         ${SEC("💼 WORK EXPERIENCE",S.exp,pill)}${SEC("🎓 EDUCATION",S.edu,pill)}${SEC("🏆 ACHIEVEMENTS",S.extra,pill)}</div></div></div>`;
   }else if(d===6){ // Blue Gray: navy top, grey sidebar, icon headings
     const navy=g("design_color")||"#263645";
