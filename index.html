@@ -1167,11 +1167,20 @@ function showStatus(id){ setNav(false);
   stPoll = setInterval(checkStatus, 3000);
   stTick = setInterval(tickTimer, 1000);
 }
+function cleanSnap(html){
+  const d=document.createElement("div");d.innerHTML=html;
+  d.querySelectorAll("button").forEach(b=>{const par=b.parentElement;if(par&&par.children.length===1)par.remove();else b.remove();});
+  d.querySelectorAll("div").forEach(el=>{
+    const t=(el.textContent||"").trim();
+    if(el.children.length===0&&(/COVER \/ MOTIVATION LETTER/.test(t)||/CV — PAGE/.test(t)||/قلف/.test(t)||/ډاونلوډ له تادیې/.test(t)))el.remove();
+  });
+  return d.innerHTML;
+}
 function downloadFile(type){
   if(!orderApproved){alert("لومړی تادیه تایید شي، بیا CV ډاونلوډ کېږي.");return;}
   let snap=""; try{snap=localStorage.getItem("easyjoob_cv_"+orderId)||"";}catch(e){}
   if(snap){
-    const docHtml="<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:0}body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}</style></head><body><div style='background:#fff;color:#111;direction:ltr;text-align:left'>"+snap+"</div></body></html>";
+    snap=cleanSnap(snap);const docHtml="<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:0}body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}</style></head><body><div style='background:#fff;color:#111;direction:ltr;text-align:left'>"+snap+"</div></body></html>";
     if(type==="docx"){
       const blob=new Blob(["\ufeff"+docHtml],{type:"application/msword"});
       const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Easyjoob-CV.doc";a.click();return;
