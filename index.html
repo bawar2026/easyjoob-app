@@ -180,7 +180,7 @@
     <button class="submit" id="edit-send" onclick="sendEdit()"></button>
     <p class="err" id="edit-err"></p>
   </div>
-  <button class="back" style="margin-top:14px" id="edit-btn" onclick="toggleEdit()"></button>
+  <button class="back" style="margin-top:14px" id="edit-btn" onclick="reEdit()"></button>
   <button class="submit" id="st-refresh" onclick="checkStatus()"></button>
   <button class="back" style="margin-top:14px" id="st-home" onclick="showHome()"></button>
 </main>
@@ -972,7 +972,7 @@ async function aiLetter(btn){
     const el=document.getElementById("f-"+k);if(el){el.dataset.autofilled="1";delete el.dataset.autovalue;}});
   aiBusy(btn,false);updatePreview();
 }
-let pendingForm = null;
+let pendingForm = null; let editingOrder="";
 function submitForm(){
   if(curTier.startsWith("human")){pendingForm={};showPay();return;}
   autoFillSummary(); autoFillLetter(); updatePreview();
@@ -999,6 +999,11 @@ function submitForm(){
     return;
   }
   pendingForm = f;
+  if (editingOrder){
+    try{localStorage.setItem("easyjoob_cv_"+editingOrder,document.getElementById("cv-preview").innerHTML);
+        localStorage.setItem("easyjoob_form_"+editingOrder,JSON.stringify(f));}catch(e){}
+    const id=editingOrder; editingOrder=""; showStatus(id); return;
+  }
   if (AMOUNT[curTier]) showPay();
   else submitOrder();
 }
@@ -1067,7 +1072,7 @@ async function submitOrder(){
       body: JSON.stringify({tier:curTier, lang:curLang, f:pendingForm, shot, tg_user:(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)?tg.initDataUnsafe.user.id:null})});
     const data = await r.json();
     if (!data.ok) throw new Error("bad");
-    try{localStorage.setItem("easyjoob_cv_"+data.id,document.getElementById("cv-preview").innerHTML);}catch(e){}
+    try{localStorage.setItem("easyjoob_cv_"+data.id,document.getElementById("cv-preview").innerHTML);localStorage.setItem("easyjoob_form_"+data.id,JSON.stringify(pendingForm));}catch(e){}
     saveMyOrder({id:data.id,name:(pendingForm&&pendingForm.full_name)||"",tier:curTier,date:Date.now(),hash:formHash(pendingForm)});
     showStatus(data.id);
   } catch(e) {
@@ -1129,6 +1134,14 @@ function downloadFile(type){
     });
   } else if (tg && tg.openLink) tg.openLink(url);
   else window.open(url, "_blank");
+}
+function reEdit(){
+  let f=null; try{f=JSON.parse(localStorage.getItem("easyjoob_form_"+orderId)||"null");}catch(e){}
+  const ord=myOrders().find(x=>x.id===orderId);
+  editingOrder=orderId;
+  openForm((ord&&ord.tier)||"paid_cv");
+  if(f)Object.keys(f).forEach(k=>setF(k,f[k]));
+  syncPhotoThumb(); updatePreview(); goStep(7);
 }
 function toggleEdit(){
   const box = document.getElementById("edit-box");
