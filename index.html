@@ -1086,6 +1086,7 @@ function showStatus(id){ setNav(false);
 }
 function downloadFile(type){
   const url = API + "/file?id=" + encodeURIComponent(orderId) + "&type=" + type;
+  if (type === "pdf" && tg && tg.openLink) { tg.openLink(url); return; }
   if (tg && tg.downloadFile) {
     tg.downloadFile({url: url, file_name: "Easyjoob-CV." + type}, function(ok){
       if (!ok && tg.openLink) tg.openLink(url);
