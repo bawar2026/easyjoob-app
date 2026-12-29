@@ -515,6 +515,7 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   document.querySelectorAll("#fields input,#fields textarea").forEach(e=>e.addEventListener("change",updatePreview));
   const hid=document.createElement("input"); hid.type="hidden"; hid.id="f-design_color"; document.getElementById("fields").appendChild(hid);
   ["pages","page3_text","compact"].forEach(k=>{const h=document.createElement("input");h.type="hidden";h.id="f-"+k;document.getElementById("fields").appendChild(h);});
+  const dEl=document.getElementById("f-design"); if(dEl&&!dEl.value)dEl.value="4";
   buildDesignBtns(); curStep=1; showStep(); updatePreview();
   window.scrollTo(0,0);
 }
@@ -585,7 +586,7 @@ function tplThumb(t){
 }
 function buildDesignBtns(){
   const st=STEP_T[curLang];
-  const sel=parseInt((document.getElementById("f-design")||{}).value)||1;
+  const sel=parseInt((document.getElementById("f-design")||{}).value)||4;
   document.getElementById("design-btns").innerHTML=
    `<div style="font-weight:800;margin:6px 0">${st.tpl} (16)</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">`+
    TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"3px solid #f58c20":"2px solid rgba(255,255,255,.35)"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${tplThumb(t)}<span style="display:block;padding:5px 6px;font-size:10.5px;font-weight:800;line-height:1.25">${i+1}. ${t.n}${i+1===sel?" ✅":""}</span></button>`).join("")+
@@ -613,7 +614,7 @@ function restorePage3(){const h=document.getElementById("f-pages");if(h)h.value=
 function esc(v){return (v||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function updatePreview(){
   const g=k=>{const e=document.getElementById("f-"+k);return e?String(e.value).trim():""};
-  const d=parseInt(g("design"))||1;
+  const d=parseInt(g("design"))||4;
   const tpl=TEMPLATES[(d-1)%16]||TEMPLATES[0];
   const c=g("design_color")||tpl.c;
   const layout=tpl.l; // 0 sidebar, 1 top bar, 2 centered, 3 minimal
