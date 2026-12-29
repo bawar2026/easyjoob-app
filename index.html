@@ -588,12 +588,12 @@ function buildDesignBtns(){
    TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"3px solid #f58c20":"2px solid rgba(255,255,255,.35)"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${tplThumb(t)}<span style="display:block;padding:5px 6px;font-size:10.5px;font-weight:800;line-height:1.25">${i+1}. ${t.n}${i+1===sel?" ✅":""}</span></button>`).join("")+
    `</div>`+
    `<div style="font-weight:800;margin:12px 0 6px">${st.col}</div><div style="display:flex;gap:8px;flex-wrap:wrap">`+
-   SWATCHES.map(c=>`<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:${c};cursor:pointer"></button>`).join("")+
+   SWATCHES.map(c=>{const selC=((document.getElementById("f-design_color")||{}).value||"")===c;return `<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:42px;height:42px;border-radius:50%;border:${selC?"4px solid #ffb03d":"2px solid #fff"};box-shadow:${selC?"0 0 0 3px #fff,0 0 12px #ffb03d":"none"};background:${c};color:#fff;font-size:18px;font-weight:900;cursor:pointer">${selC?"✓":""}</button>`;}).join("")+
    `</div>`;
 }
 function pickTemplate(n){document.getElementById("f-design").value=String(n);
   buildDesignBtns(); updatePreview();}
-function pickColor(c){const h=document.getElementById("f-design_color"); if(h)h.value=c; updatePreview();}
+function pickColor(c){const h=document.getElementById("f-design_color"); if(h)h.value=c; buildDesignBtns(); updatePreview();}
 const P3_T={ps:{add:"➕ دریمه صفحه اضافه کړه",remove:"🗑 دریمه صفحه لرې کړه",label:"دریمې صفحې معلومات (که معلومات زیات وي دلته یې ولیکئ)",ph:"نوره تجربه، کورسونه، سرټیفیکټونه، لاسته راوړنې..."},
  fa:{add:"➕ صفحه سوم را اضافه کن",remove:"🗑 صفحه سوم را حذف کن",label:"معلومات صفحه سوم (اگر معلومات زیاد است اینجا بنویسید)",ph:"تجربه بیشتر، کورس‌ها، سرتیفکت‌ها، دستاوردها..."},
  en:{add:"➕ Add third page",remove:"🗑 Remove third page",label:"Third page information (write extra information here)",ph:"More experience, courses, certificates, achievements..."}};
@@ -674,7 +674,7 @@ function updatePreview(){
     const blue=g("design_color")||"#14509e";
     const bar=`background:${blue};color:#fff;font-weight:800;font-size:13px;padding:5px 10px;margin:14px -12px 7px`;
     page=`<div style="min-height:560px;background:#fff;color:#222;display:flex">
-      <div style="flex:0 0 34%;background:color-mix(in srgb, ${blue} 18%, white);padding:14px 12px 18px">${photoBox(100,100,"50%","#fff",`color-mix(in srgb, ${blue} 20%, white)`)}
+      <div style="flex:0 0 34%;background:color-mix(in srgb, ${blue} 30%, white);padding:14px 12px 18px">${photoBox(100,100,"50%","#fff",`color-mix(in srgb, ${blue} 20%, white)`)}
         ${SEC("Contact",contactLines,bar)}${SEC("personal INFO",personal,bar)}${SEC("Education",S.edu,bar)}${SEC("Language",S.lang,bar)}${SEC("Computer skills",S.computer,bar)}</div>
       <div style="flex:1;padding:18px 16px"><div style="font-size:25px;font-weight:800;color:${blue};text-transform:uppercase">${name}</div>
         <div style="font-size:14px;font-weight:800;color:${blue};text-transform:uppercase;margin:4px 0 12px">${job}</div>
@@ -714,9 +714,9 @@ function updatePreview(){
     }else if(layout===1){
       page=`<div style="min-height:560px;background:#fff;color:#222"><div style="background:${c};color:#fff;padding:18px;display:flex;gap:14px;align-items:center"><div>${photoBox(92,92,"50%","#fff","rgba(255,255,255,.25)")}</div><div><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase">${job}</div></div></div><div style="display:flex"><div style="flex:0 0 36%;padding:2px 14px 18px">${left}</div><div style="flex:1;padding:2px 16px 18px">${right}</div></div></div>`;
     }else if(layout===2){
-      page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px"><div style="text-align:center">${photoBox(104,104,"50%",c,"#eef2f7")}<div style="font-size:25px;font-weight:800;color:${c};text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase">${job}</div><div style="height:3px;background:${c};width:60%;margin:12px auto 0"></div></div>${right}${left}</div>`;
+      page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px"><div style="text-align:center">${photoBox(104,104,"50%",c,`color-mix(in srgb, ${c} 25%, white)`)}<div style="font-size:25px;font-weight:800;color:${c};text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase">${job}</div><div style="height:3px;background:${c};width:60%;margin:12px auto 0"></div></div>${right}${left}</div>`;
     }else{
-      page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px;border-top:12px solid ${c}">${photoBox(96,96,"50%",c,"#eef2f7")}<div style="font-size:24px;font-weight:800;text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;font-weight:800;color:${c};text-transform:uppercase">${job}</div>${right}${left}</div>`;
+      page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px;border-top:12px solid ${c}">${photoBox(96,96,"50%",c,`color-mix(in srgb, ${c} 25%, white)`)}<div style="font-size:24px;font-weight:800;text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;font-weight:800;color:${c};text-transform:uppercase">${job}</div>${right}${left}</div>`;
     }
   }
   const letter=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;line-height:1.5;text-align:justify;text-justify:inter-word;hyphens:auto">
