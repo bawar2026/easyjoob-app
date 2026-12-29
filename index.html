@@ -513,6 +513,10 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   document.getElementById("formview").style.display = "";
   wireHelperChips();
   document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("input",updatePreview));
+  document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("focus",()=>{
+    ["letter","cv","p3"].forEach(x=>{const o=document.getElementById("pv-"+x);const b=document.getElementById("lock-"+x);
+      if(o){o.setAttribute("contenteditable","false");o.style.outline="";} if(b)b.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";});
+  }));
   const tjEl=document.getElementById("f-target_job"); if(tjEl){["input","change","keyup","blur"].forEach(ev=>tjEl.addEventListener(ev,updateJobChips));} updateJobChips();
   document.querySelectorAll("#fields input,#fields textarea").forEach(e=>e.addEventListener("change",updatePreview));
   const hid=document.createElement("input"); hid.type="hidden"; hid.id="f-design_color"; document.getElementById("fields").appendChild(hid);
@@ -751,8 +755,23 @@ function updatePreview(){
     </div></div></div>`;
   }
   const restoreBtn=(totalLen>1500&&g("pages")==="no3")?`<div style="text-align:center;padding:10px;background:#fff"><button type="button" onclick="restorePage3()" style="background:#0b2c5c;color:#fff;border:0;border-radius:99px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer">➕ دریمه صفحه بېرته اضافه کړه</button></div>`:"";
-  document.getElementById("cv-preview").innerHTML=letter+cvPage+page3+restoreBtn+
+  const lockBtn=(id)=>`<div style="text-align:right;background:#0b1e42;padding:6px 10px"><button type="button" id="lock-${id}" onclick="togglePageLock('${id}',this)" style="background:#f58c20;color:#fff;border:0;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer">🔒 قلف دی — اېډېټ لپاره خلاص کړه</button></div>`;
+  document.getElementById("cv-preview").innerHTML=
+   (letter?lockBtn("letter")+`<div id="pv-letter">${letter}</div>`:"")+
+   lockBtn("cv")+`<div id="pv-cv">${cvPage}</div>`+
+   (page3?lockBtn("p3")+`<div id="pv-p3">${page3}</div>`:"")+restoreBtn+
    `<div style="text-align:center;background:#0b1e42;color:#ffb03d;font-weight:800;font-size:13px;padding:10px">${STEP_T[curLang].lock}</div>`;
+}
+function togglePageLock(id,btn){
+  const el=document.getElementById("pv-"+id); if(!el)return;
+  const open=el.getAttribute("contenteditable")==="true";
+  if(open){el.setAttribute("contenteditable","false");el.style.outline="";btn.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";}
+  else{
+    ["letter","cv","p3"].forEach(x=>{const o=document.getElementById("pv-"+x);const b=document.getElementById("lock-"+x);
+      if(o&&x!==id){o.setAttribute("contenteditable","false");o.style.outline="";if(b)b.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";}});
+    el.setAttribute("contenteditable","true");el.style.outline="3px dashed #f58c20";el.focus();
+    btn.textContent="🔓 خلاص دی — اوس هر ځای کلیک او اېډېټ وکړه، بیا قلف کړه";
+  }
 }
 function syncPhotoThumb(){
   const hid=document.getElementById("f-photo_data"),thumb=document.getElementById("photo-thumb"),
