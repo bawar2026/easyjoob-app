@@ -1073,7 +1073,7 @@ function showStatus(id){ setNav(false);
   window.scrollTo(0,0);
   checkStatus();
   clearInterval(stPoll); clearInterval(stTick);
-  stPoll = setInterval(checkStatus, 5000);
+  stPoll = setInterval(checkStatus, 3000);
   stTick = setInterval(tickTimer, 1000);
 }
 function downloadFile(type){
@@ -1105,6 +1105,8 @@ async function sendEdit(){
     }
   } catch(e) {}
 }
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&orderId)checkStatus();});
+window.addEventListener("focus",()=>{if(orderId)checkStatus();});
 async function checkStatus(){
   const ui = UI[curLang];
   try {
