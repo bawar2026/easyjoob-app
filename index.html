@@ -628,14 +628,15 @@ function updatePreview(){
     ?`<img src="${photoSrc}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;border:3px solid ${border};display:block;margin:${center?"0 auto 12px":"0 0 12px"}">`
     :`<div style="width:${size}px;height:${size}px;border-radius:50%;background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:${Math.round(size*0.42)}px;margin:${center?"0 auto 12px":"0 0 12px"}">👤</div>`;
   // Exact template previews: 1-6 replicate the user's formats, 7-16 Canva-style variants
-  const S={summary:g("summary"),exp,edu,skills:g("skills"),computer:g("computer"),lang:g("languages"),extra,refs:g("references")};
+  const bullets=v=>v?v.split(/[,;\n•]+/).map(x=>x.trim()).filter(Boolean).map(x=>"• "+x).join("\n"):"";
+  const S={summary:g("summary"),exp,edu,skills:bullets(g("skills")),computer:bullets(g("computer")),lang:bullets(g("languages")),extra,refs:g("references")};
   const contactLines=[g("phone"),g("email"),g("province"),g("address"),personal].filter(Boolean).join("\n");
   const totalLen=[S.summary,S.exp,S.edu,S.skills,S.computer,S.lang,S.extra,S.refs].join("").length;
   const auto3=totalLen>1500&&g("pages")!=="no3";
   window.__compact=g("compact")==="1"&&!auto3;
   const H=(t,style)=>`<div style="${style}">${t}</div>`;
   const B=(body,style=(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:left")=>body?`<div style="${style}">${esc(body)}</div>`:"";
-  const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:justify;text-justify:inter-word":bStyle);};
+  const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:justify;text-justify:inter-word;hyphens:auto":bStyle);};
   const photoBox=(w,h,radius,border,bg)=>photoSrc
     ?`<img src="${photoSrc}" alt="" style="width:${w}px;height:${h}px;border-radius:${radius};object-fit:cover;border:3px solid ${border};display:block;margin:0 auto">`
     :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto">👤</div>`;
@@ -689,7 +690,7 @@ function updatePreview(){
       <div style="display:flex;gap:12px"><div style="flex:0 0 38%;background:#f7efe4;border-radius:16px;padding:16px 12px">${photoBox(104,104,"50%",frame,"#efe2d2")}
         ${SEC("⌕ CONTACT",contactLines,pill)}${SEC("💡 SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("🌐 LANGUAGE",S.lang,pill)}${SEC("⌕ REFERENCE",S.refs,pill)}</div>
       <div style="flex:1;background:#fbf6ee;border-radius:4px;padding:16px 14px"><div style="font-size:26px;font-weight:800;color:${brown};text-transform:uppercase;line-height:1.15">${name}</div><div style="font-size:13px;font-weight:700;color:${brown};margin-top:3px">${job}</div>
-        ${B(S.summary,"font-size:12.5px;line-height:1.5;white-space:pre-line;margin-top:6px;text-align:justify;text-justify:inter-word")}
+        ${B(S.summary,"font-size:12.5px;line-height:1.5;white-space:pre-line;margin-top:6px;text-align:justify;text-justify:inter-word;hyphens:auto")}
         ${SEC("💼 WORK EXPERIENCE",S.exp,pill)}${SEC("🎓 EDUCATION",S.edu,pill)}${SEC("🏆 ACHIEVEMENTS",S.extra,pill)}</div></div></div>`;
   }else if(d===6){ // Blue Gray: navy top, grey sidebar, icon headings
     const navy=g("design_color")||"#263645";
@@ -718,7 +719,7 @@ function updatePreview(){
       page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px;border-top:12px solid ${c}">${photoBox(96,96,"50%",c,"#eef2f7")}<div style="font-size:24px;font-weight:800;text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;font-weight:800;color:${c};text-transform:uppercase">${job}</div>${right}${left}</div>`;
     }
   }
-  const letter=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;line-height:1.5;text-align:justify;text-justify:inter-word">
+  const letter=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;line-height:1.5;text-align:justify;text-justify:inter-word;hyphens:auto">
     <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:20px;font-weight:800;color:${c}">${name}</div><div style="font-size:12px;color:#444">${esc(contact)}</div></div>
     <p style="margin-top:16px">To: <b>${esc(g("letter_org")||"Organization")}</b></p>
     <p>Subject: Application for <b>${esc(g("letter_position")||g("target_job")||"the position")}</b></p>
