@@ -1280,6 +1280,10 @@ function render(lang){
   document.getElementById("steps").innerHTML = t.steps.join("<br>");
   let orders=myOrders();
   if(!orders.length){let saved="";try{saved=localStorage.getItem("easyjoob_order")||"";}catch(e){} if(saved)orders=[{id:saved,name:"",date:0}];}
+  if(!orders.length)document.getElementById("packs").innerHTML +=
+    `<button class="card" onclick="alert('تر اوسه امر نشته')">
+       <span class="icon">🧾</span><span><b>${UI[lang].stTitle}</b></span>
+       <span class="price">›</span></button>`;
   orders.slice(0,3).forEach((o,i)=>{
     document.getElementById("packs").innerHTML +=
     `<button class="card" onclick="showStatus('${o.id}')">
