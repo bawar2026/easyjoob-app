@@ -471,7 +471,7 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
     if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <textarea id="f-${key}"${ph}></textarea>${chips}</div>`;
     return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
-      <input id="f-${key}" type="${type}"${ph}>${chips}</div>`;
+      <input id="f-${key}" type="${type}"${ph}${type==="date"?' dir="ltr" onclick="try{this.showPicker()}catch(e){}"':""}>${chips}</div>`;
   }).join("");
   // AI auto-write buttons (bot/free builder only; human never reaches openForm form)
   const AI_T={ps:{sum:"✨ اتومات شکل لنډیز جوړول",let:"✨ اتومات شکل کاور لېټر جوړول",note:"ستاسو له ډکو معلوماتو به اتومات جوړ شي. وروسته یې خپله بدلولی شئ."},
