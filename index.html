@@ -422,7 +422,7 @@ function showHome(){ setNav(true);
   document.querySelector(".hero").style.display = "";
   window.scrollTo(0,0);
 }
-function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={};showPay();return;} setNav(false);
+function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=tier;pendingForm={};showPay();return;} setNav(false);
   curTier = tier;
   const t = T[curLang], ui = UI[curLang];
   const card = t.cards.find(c => c[1] === tier);
@@ -1082,7 +1082,7 @@ async function submitOrder(){
     errEl.textContent = "⚠️ بیا هڅه وکړه / واټساپ: 0782969523";
   }
 }
-let orderId = "", orderCreated = null, stPoll = null, stTick = null;
+let orderId = "", orderCreated = null, stPoll = null, stTick = null, orderApproved=false;
 const STAGE = {form_received:1, payment_review:1, need_more:1, approved:3, delivered:4, rejected:0};
 function fmtWait(ms, ui){
   const sec = Math.max(0, Math.floor(ms/1000));
@@ -1117,6 +1117,7 @@ function showStatus(id){ setNav(false);
   stTick = setInterval(tickTimer, 1000);
 }
 function downloadFile(type){
+  if(!orderApproved){alert("لومړی تادیه تایید شي، بیا CV ډاونلوډ کېږي.");return;}
   let snap=""; try{snap=localStorage.getItem("easyjoob_cv_"+orderId)||"";}catch(e){}
   if(snap){
     const docHtml="<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:0}body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}</style></head><body><div style='background:#fff;color:#111;direction:ltr;text-align:left'>"+snap+"</div></body></html>";
@@ -1139,8 +1140,9 @@ function downloadFile(type){
 function reEdit(){
   let f=null; try{f=JSON.parse(localStorage.getItem("easyjoob_form_"+orderId)||"null");}catch(e){}
   const ord=myOrders().find(x=>x.id===orderId);
-  editingOrder=orderId;
+  const eid=orderId;
   openForm((ord&&ord.tier)||"paid_cv");
+  editingOrder=eid;
   if(f)Object.keys(f).forEach(k=>setF(k,f[k]));
   syncPhotoThumb(); updatePreview(); goStep(7);
 }
@@ -1194,6 +1196,7 @@ async function checkStatus(){
     document.getElementById("st-steps").innerHTML = ui.steps.map((label,i) =>
       `<div style="opacity:${i < stage ? 1 : .45}">${i < stage ? "✅" : "⬜"} ${label}</div>`).join("");
     tickTimer();
+    orderApproved=(data.status==="approved"||data.status==="delivered");
     const files = data.files || [];
     if (data.status === "rejected" || (data.status === "delivered" && files.length)) {
       clearInterval(stPoll);
