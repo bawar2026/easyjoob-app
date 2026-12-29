@@ -177,8 +177,8 @@
   <div class="note" id="step-tip"></div>
   <div id="fields"></div>
   <div id="step-nav" style="display:flex;gap:10px;align-items:center;margin:6px 0">
-    <button type="button" class="back" id="step-prev" style="margin:0" onclick="goStep(curStep-1)"></button>
-    <button type="button" class="submit" id="step-next" style="flex:1;margin:0" onclick="goStep(curStep+1)"></button>
+    <button type="button" class="back" id="step-prev" style="margin:0;touch-action:manipulation" onclick="goStep(curStep-1)"></button>
+    <button type="button" class="submit" id="step-next" style="flex:1;margin:0;touch-action:manipulation" onclick="goStep(curStep+1)"></button>
   </div>
   <div id="design-btns" style="display:none;margin:10px 0"></div>
   <div id="cv-preview" style="background:#fff;color:#111;border-radius:8px;padding:0;margin:14px 0;direction:ltr;text-align:left;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45)"></div>
@@ -545,11 +545,6 @@ function showStep(){
   document.getElementById("submitbtn").style.display=curStep===st.names.length?"":"none";
 }
 function goStep(n){
-  if(n>curStep && curStep===1){
-    const nm=document.getElementById("f-full_name"),ph=document.getElementById("f-phone");
-    if(!nm.value.trim() || ph.value.replace(/\D/g,"").length<9){
-      document.getElementById("err").textContent=UI[curLang].err; return;}
-  }
   document.getElementById("err").textContent="";
   curStep=Math.max(1,Math.min(STEP_T[curLang].names.length,n));
   if(curStep===5)autoFillSummary();
