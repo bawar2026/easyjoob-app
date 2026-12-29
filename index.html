@@ -616,8 +616,8 @@ function updatePreview(){
   const S={summary:g("summary"),exp,edu,skills:g("skills"),computer:g("computer"),lang:g("languages"),extra,refs:g("references")};
   const contactLines=[g("phone"),g("email"),g("province"),g("address"),personal].filter(Boolean).join("\n");
   const H=(t,style)=>`<div style="${style}">${t}</div>`;
-  const B=(body,style="font-size:12.5px;line-height:1.7;white-space:pre-line;word-break:break-word;text-align:justify;text-justify:inter-word")=>body?`<div style="${style}">${esc(body)}</div>`:"";
-  const SEC=(t,body,hStyle,bStyle)=>body?H(t,hStyle)+B(body,bStyle):"";
+  const B=(body,style="font-size:12.5px;line-height:1.7;white-space:pre-line;word-break:break-word;text-align:left")=>body?`<div style="${style}">${esc(body)}</div>`:"";
+  const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?"font-size:12.5px;line-height:1.7;white-space:pre-line;word-break:break-word;text-align:justify;text-justify:inter-word":bStyle);};
   const photoBox=(w,h,radius,border,bg)=>photoSrc
     ?`<img src="${photoSrc}" alt="" style="width:${w}px;height:${h}px;border-radius:${radius};object-fit:cover;border:3px solid ${border};display:block;margin:0 auto">`
     :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto">👤</div>`;
