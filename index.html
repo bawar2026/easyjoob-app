@@ -1042,6 +1042,7 @@ async function submitOrder(){
       body: JSON.stringify({tier:curTier, lang:curLang, f:pendingForm, shot, tg_user:(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)?tg.initDataUnsafe.user.id:null})});
     const data = await r.json();
     if (!data.ok) throw new Error("bad");
+    try{localStorage.setItem("easyjoob_cv_"+data.id,document.getElementById("cv-preview").innerHTML);}catch(e){}
     saveMyOrder({id:data.id,name:(pendingForm&&pendingForm.full_name)||"",tier:curTier,date:Date.now(),hash:formHash(pendingForm)});
     showStatus(data.id);
   } catch(e) {
@@ -1085,6 +1086,16 @@ function showStatus(id){ setNav(false);
   stTick = setInterval(tickTimer, 1000);
 }
 function downloadFile(type){
+  let snap=""; try{snap=localStorage.getItem("easyjoob_cv_"+orderId)||"";}catch(e){}
+  if(snap){
+    const docHtml="<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:0}body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}</style></head><body><div style='background:#fff;color:#111;direction:ltr;text-align:left'>"+snap+"</div></body></html>";
+    if(type==="docx"){
+      const blob=new Blob(["\ufeff"+docHtml],{type:"application/msword"});
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Easyjoob-CV.doc";a.click();return;
+    }
+    const w=window.open("","_blank");
+    if(w){w.document.write(docHtml+"<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script>");w.document.close();return;}
+  }
   const url = API + "/file?id=" + encodeURIComponent(orderId) + "&type=" + type;
   if (type === "pdf" && tg && tg.openLink) { tg.openLink(url); return; }
   if (tg && tg.downloadFile) {
