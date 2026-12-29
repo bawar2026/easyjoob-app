@@ -571,7 +571,7 @@ const TEMPLATES=[
  {n:"Red Professional",c:"#b91c1c",l:1,img:"design13.jpg"},{n:"Purple Creative",c:"#6d28d9",l:2,img:"design14.jpg"},
  {n:"Orange Modern",c:"#ea580c",l:1,img:"design15.jpg"},{n:"Dark Elegant",c:"#000000",l:2,img:"design16.jpg"}];
 const TPL_COLS=TEMPLATES.map(t=>t.c);
-const SWATCHES=["#47523f","#2f5468","#263645","#5b7a8c","#7a8b6f","#8c6a5b","#6b7f9e","#4f6f6a","#7d5a6e","#5a5a5a","#8a7a5b","#14509e"];
+const SWATCHES=["#47523f","#2f5468","#263645","#5b7a8c","#7a8b6f","#8c6a5b","#6b7f9e","#4f6f6a","#7d5a6e","#5a5a5a","#8a7a5b","#3e5c76"];
 function tplThumb(t){
   if(t.img)return `<span style="display:block;aspect-ratio:0.71;background:url(${t.img}) center/cover"></span>`;
   const lines=`<span style="display:block;height:34px;margin:6px;background:repeating-linear-gradient(#d7dee9 0 3px,transparent 3px 8px)"></span>`;
@@ -592,7 +592,7 @@ function buildDesignBtns(){
    `</div>`;
 }
 function pickTemplate(n){document.getElementById("f-design").value=String(n);
-  const h=document.getElementById("f-design_color"); if(h)h.value=""; buildDesignBtns(); updatePreview();}
+  buildDesignBtns(); updatePreview();}
 function pickColor(c){const h=document.getElementById("f-design_color"); if(h)h.value=c; updatePreview();}
 const P3_T={ps:{add:"➕ دریمه صفحه اضافه کړه",remove:"🗑 دریمه صفحه لرې کړه",label:"دریمې صفحې معلومات (که معلومات زیات وي دلته یې ولیکئ)",ph:"نوره تجربه، کورسونه، سرټیفیکټونه، لاسته راوړنې..."},
  fa:{add:"➕ صفحه سوم را اضافه کن",remove:"🗑 صفحه سوم را حذف کن",label:"معلومات صفحه سوم (اگر معلومات زیاد است اینجا بنویسید)",ph:"تجربه بیشتر، کورس‌ها، سرتیفکت‌ها، دستاوردها..."},
@@ -639,7 +639,7 @@ function updatePreview(){
   const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:left":bStyle);};
   const photoBox=(w,h,radius,border,bg)=>photoSrc
     ?`<img src="${photoSrc}" alt="" style="width:${w}px;height:${h}px;border-radius:${radius};object-fit:cover;border:3px solid ${border};display:block;margin:0 auto">`
-    :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto">👤</div>`;
+    :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#666;letter-spacing:1px;margin:0 auto">PHOTO</div>`;
   let page="";
   if(d===1){ // Green Professional: olive top band, beige sidebar, arch photo
     const olive=g("design_color")||"#47523f", beige=`color-mix(in srgb, ${olive} 20%, white)`;
@@ -648,7 +648,7 @@ function updatePreview(){
     page=`<div style="min-height:560px;background:#fff;color:#222;font-family:Georgia,serif">
       <div style="display:flex;background:${olive};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
       <div style="flex:1;padding:22px 14px"><div style="font-size:24px;font-weight:800;letter-spacing:1px;text-transform:uppercase">${name}</div><div style="font-size:14px;margin-top:3px">${job}</div></div></div>
-      <div style="display:flex"><div style="flex:0 0 36%;background:${beige};padding:0 14px 18px;margin-top:-64px">${photoBox(104,128,"60px 60px 8px 8px","#fff","#d8c9b8")}
+      <div style="display:flex"><div style="flex:0 0 36%;background:${beige};padding:0 14px 18px;margin-top:-64px">${photoBox(104,128,"60px 60px 8px 8px","#fff",`color-mix(in srgb, ${olive} 25%, white)`)}
         ${SEC("CONTACT",contactLines,lh)}${SEC("EDUCATION",S.edu,lh)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),lh)}${SEC("LANGUAGE",S.lang,lh)}</div>
       <div style="flex:1;padding:4px 16px 18px">${SEC("ABOUT ME",S.summary,rh)}${SEC("EXPERIENCE",S.exp,rh)}${SEC("MORE",S.extra,rh)}${SEC("REFERENCES",S.refs,rh)}</div></div></div>`;
   }else if(d===2){ // Grey Modern: slate top, oval photo/contact, pill headings
@@ -658,7 +658,7 @@ function updatePreview(){
       <div style="display:flex;background:${slate};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
       <div style="flex:1;padding:24px 14px"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:3px">${job}</div></div></div>
       <div style="display:flex"><div style="flex:0 0 36%;padding:0 14px 18px;margin-top:-70px">
-        <div style="border:2px solid ${slate};border-radius:70px;padding:10px 8px 16px;text-align:center;background:#fff">${photoBox(96,96,"50%","#fff","#dbe7ee")}${B(contactLines,"font-size:11.5px;line-height:1.8;white-space:pre-line;word-break:break-word;margin-top:8px")}</div>
+        <div style="border:2px solid ${slate};border-radius:70px;padding:10px 8px 16px;text-align:center;background:#fff">${photoBox(96,96,"50%","#fff",`color-mix(in srgb, ${slate} 22%, white)`)}${B(contactLines,"font-size:11.5px;line-height:1.8;white-space:pre-line;word-break:break-word;margin-top:8px")}</div>
         ${SEC("EDUCATION",S.edu,pill)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("LANGUAGES",S.lang,pill)}</div>
       <div style="flex:1;padding:4px 16px 18px">${SEC("ABOUT ME",S.summary,pill)}${SEC("EXPERIENCE",S.exp,pill)}${SEC("MORE",S.extra,pill)}${SEC("REFERENCES",S.refs,pill)}</div></div></div>`;
   }else if(d===3){ // Formal: peach background, orange bars, white cards
@@ -666,7 +666,7 @@ function updatePreview(){
     const bar=`background:${orange};color:#222;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:6px;padding:5px 10px;margin:0 0 7px`;
     const card=(t,body)=>body?`<div style="background:#fff;border-radius:10px;padding:10px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.08)">${H(t,bar)}${B(body)}</div>`:"";
     page=`<div style="min-height:560px;background:color-mix(in srgb, ${orange} 22%, white);color:#222;padding:16px 12px">
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div style="flex:0 0 34%">${photoBox(104,104,"50%","#fff","#fff3e6")}</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div style="flex:0 0 34%">${photoBox(104,104,"50%","#fff",`color-mix(in srgb, ${orange} 25%, white)`)}</div>
       <div style="flex:1;text-align:center"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="height:2px;background:#888;margin:8px 10%"></div><div style="font-size:13px">${job}</div></div></div>
       <div style="display:flex;gap:12px"><div style="flex:0 0 36%">${card("CONTACT",contactLines)}${card("OBJECTIVE",S.summary)}${card("SKILLS",[S.skills,S.computer,S.lang].filter(Boolean).join("\n"))}</div>
       <div style="flex:1">${card("EDUCATION",S.edu)}${card("WORK EXPERIENCE",S.exp)}${card("MORE",S.extra)}${card("REFERENCES",S.refs)}</div></div></div>`;
@@ -674,7 +674,7 @@ function updatePreview(){
     const blue=g("design_color")||"#14509e";
     const bar=`background:${blue};color:#fff;font-weight:800;font-size:13px;padding:5px 10px;margin:14px -12px 7px`;
     page=`<div style="min-height:560px;background:#fff;color:#222;display:flex">
-      <div style="flex:0 0 34%;background:color-mix(in srgb, ${blue} 18%, white);padding:14px 12px 18px">${photoBox(100,100,"50%","#fff","#eef4fb")}
+      <div style="flex:0 0 34%;background:color-mix(in srgb, ${blue} 18%, white);padding:14px 12px 18px">${photoBox(100,100,"50%","#fff",`color-mix(in srgb, ${blue} 20%, white)`)}
         ${SEC("Contact",contactLines,bar)}${SEC("personal INFO",personal,bar)}${SEC("Education",S.edu,bar)}${SEC("Language",S.lang,bar)}${SEC("Computer skills",S.computer,bar)}</div>
       <div style="flex:1;padding:18px 16px"><div style="font-size:25px;font-weight:800;color:${blue};text-transform:uppercase">${name}</div>
         <div style="font-size:14px;font-weight:800;color:${blue};text-transform:uppercase;margin:4px 0 12px">${job}</div>
@@ -687,9 +687,9 @@ function updatePreview(){
     const brown=g("design_color")||"#4a2418", frame=`color-mix(in srgb, ${brown} 55%, white)`;
     const pill=`background:${brown};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`;
     page=`<div style="min-height:560px;background:${frame};color:#2b1a12;padding:14px">
-      <div style="display:flex;gap:12px"><div style="flex:0 0 38%;background:#f7efe4;border-radius:16px;padding:16px 12px">${photoBox(104,104,"50%",frame,"#efe2d2")}
+      <div style="display:flex;gap:12px"><div style="flex:0 0 38%;background:color-mix(in srgb, ${brown} 10%, white);border-radius:16px;padding:16px 12px">${photoBox(104,104,"50%",frame,`color-mix(in srgb, ${brown} 22%, white)`)}
         ${SEC("⌕ CONTACT",contactLines,pill)}${SEC("💡 SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("🌐 LANGUAGE",S.lang,pill)}${SEC("⌕ REFERENCE",S.refs,pill)}</div>
-      <div style="flex:1;background:#fbf6ee;border-radius:4px;padding:16px 14px"><div style="font-size:26px;font-weight:800;color:${brown};text-transform:uppercase;line-height:1.15">${name}</div><div style="font-size:13px;font-weight:700;color:${brown};margin-top:3px">${job}</div>
+      <div style="flex:1;background:color-mix(in srgb, ${brown} 6%, white);border-radius:4px;padding:16px 14px"><div style="font-size:26px;font-weight:800;color:${brown};text-transform:uppercase;line-height:1.15">${name}</div><div style="font-size:13px;font-weight:700;color:${brown};margin-top:3px">${job}</div>
         ${B(S.summary,"font-size:12.5px;line-height:1.5;white-space:pre-line;margin-top:6px;text-align:left")}
         ${SEC("💼 WORK EXPERIENCE",S.exp,pill)}${SEC("🎓 EDUCATION",S.edu,pill)}${SEC("🏆 ACHIEVEMENTS",S.extra,pill)}</div></div></div>`;
   }else if(d===6){ // Blue Gray: navy top, grey sidebar, icon headings
@@ -699,7 +699,7 @@ function updatePreview(){
     page=`<div style="min-height:560px;background:#fff;color:#222">
       <div style="display:flex;background:${navy};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
       <div style="flex:1;padding:22px 14px"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:3px">${job}</div></div></div>
-      <div style="display:flex"><div style="flex:0 0 36%;background:color-mix(in srgb, ${navy} 16%, white);padding:0 14px 18px;margin-top:-64px">${photoBox(104,104,"50%","#fff","#d1d5db")}
+      <div style="display:flex"><div style="flex:0 0 36%;background:color-mix(in srgb, ${navy} 16%, white);padding:0 14px 18px;margin-top:-64px">${photoBox(104,104,"50%","#fff",`color-mix(in srgb, ${navy} 22%, white)`)}
         ${SEC("CONTACT",contactLines,lh)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),lh)}${SEC("LANGUAGES",S.lang,lh)}${SEC("REFERENCE",S.refs,lh)}</div>
       <div style="flex:1;padding:4px 16px 18px">${SEC("◉ PROFILE",S.summary,rh)}${SEC("💼 WORK EXPERIENCE",S.exp,rh)}${SEC("🎓 EDUCATION",S.edu,rh)}${SEC("MORE",S.extra,rh)}</div></div></div>`;
   }else{ // 7-16 Canva-style: distinct color + layout + heading style
@@ -734,7 +734,7 @@ function updatePreview(){
   let page3="";
   if(auto3){
     const p3bg=d===3?"#fdeadd":d===5?"#a97c6f":"#fff";
-    const p3inner=d===5?"background:#fbf6ee;border-radius:4px;padding:18px 16px":"padding:18px 16px";
+    const p3inner=d===5?"background:color-mix(in srgb, ${brown} 6%, white);border-radius:4px;padding:18px 16px":"padding:18px 16px";
     const p3head=`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`;
     page3=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 3 <button type="button" onclick="removePage3()" style="background:#b91c1c;color:#fff;border:0;border-radius:99px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;margin-inline-start:8px">🗑 دریمه صفحه لرې کړه</button></div><div style="background:${p3bg};margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden;min-height:560px;color:#222"><div style="${p3inner}">
       <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:22px;font-weight:800;color:${c};text-transform:uppercase">${name}</div><div style="font-size:13px;font-weight:700">${job}</div><div style="font-size:11.5px;color:#555;margin-top:4px">${esc(contact)}</div></div>
