@@ -485,6 +485,8 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
               fa:{sum:"✨ ساختن خلاصه به شکل اتومات",let:"✨ ساختن کاور لتر به شکل اتومات",note:"از معلومات پرشده شما اتومات ساخته می‌شود. بعداً خودتان تغییر داده می‌توانید."},
               en:{sum:"✨ Auto-write summary",let:"✨ Auto-write cover letter",note:"Auto-written from your filled information. You can edit it after."}}[curLang];
   const aiBtn=(id,fn,label)=>`<button type="button" id="${id}" onclick="${fn}" style="width:100%;margin-top:8px;background:linear-gradient(90deg,#6d28d9,#9333ea);color:#fff;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(109,40,217,.45)">${label}</button><div style="font-size:12px;opacity:.85;margin-top:5px">💡 ${AI_T.note}</div>`;
+  const wdEl=document.getElementById("f-work_detail");
+  if(wdEl)wdEl.insertAdjacentHTML("afterend",aiBtn("ai-work-btn","aiWork(this)",{ps:"✨ اتومات شکل مسؤلیتونه جوړول",fa:"✨ ساختن مسئولیت‌ها به شکل اتومات",en:"✨ Auto-write responsibilities"}[curLang]));
   const sumEl=document.getElementById("f-summary");
   if(sumEl)sumEl.insertAdjacentHTML("afterend",aiBtn("ai-summary-btn","aiSummary(this)",AI_T.sum));
   const orgEl=document.getElementById("f-letter_org");
@@ -935,6 +937,14 @@ function aiNote(){
   document.getElementById("err").textContent={ps:"⚠️ تیار متن مو درته جوړ کړ — خپله یې بدل کړئ.",
     fa:"⚠️ متن آماده برایتان ساخته شد — خودتان تغییر دهید.",
     en:"⚠️ A ready text was made for you — please edit it."}[curLang];
+}
+async function aiWork(btn){
+  aiBusy(btn,true);
+  const job=fv("target_job")||fv("experience");
+  const q="Write 4-5 short CV responsibility bullet lines in English for this job: "+job.slice(0,80)+". Experience: "+fv("experience").slice(0,100)+". Reply ONLY bullet lines starting with •, no intro.";
+  try{const a=await askWrite(q); if(a.trim())setF("work_detail",(fv("work_detail")?fv("work_detail")+"\n":"")+a.trim());}
+  catch(e){setF("work_detail",(fv("work_detail")?fv("work_detail")+"\n":"")+"• Daily reporting and record keeping\n• Teamwork and communication\n• Planning and completing tasks on time");aiNote();}
+  aiBusy(btn,false);updatePreview();
 }
 async function aiSummary(btn){
   aiBusy(btn,true);
