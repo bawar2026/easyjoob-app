@@ -700,7 +700,7 @@ function updatePreview(){
       page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px;border-top:12px solid ${c}">${photoBox(96,96,"50%",c,"#eef2f7")}<div style="font-size:24px;font-weight:800;text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;font-weight:800;color:${c};text-transform:uppercase">${job}</div>${right}${left}</div>`;
     }
   }
-  const letter=`<div style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;line-height:1.85;text-align:justify;text-justify:inter-word">
+  const letter=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;line-height:1.85;text-align:justify;text-justify:inter-word">
     <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:20px;font-weight:800;color:${c}">${name}</div><div style="font-size:12px;color:#444">${esc(contact)}</div></div>
     <p style="margin-top:16px">To: <b>${esc(g("letter_org")||"Organization")}</b></p>
     <p>Subject: Application for <b>${esc(g("letter_position")||g("target_job")||"the position")}</b></p>
@@ -711,7 +711,7 @@ function updatePreview(){
     <p style="margin-top:8px;white-space:pre-line">${esc(g("letter_closing")||"Thank you for your time and consideration. I would welcome the opportunity for an interview.")}</p>
     <p style="margin-top:18px">Sincerely,<br><b>${name}</b><br>${esc(g("phone"))}${g("email")?"<br>"+esc(g("email")):""}</p>
   </div></div>`;
-  const cvPage=`<div style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 2</div><div style="background:#fff;margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden">${page}</div></div>`;
+  const cvPage=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 2</div><div style="background:#fff;margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden">${page}</div></div>`;
   document.getElementById("cv-preview").innerHTML=letter+cvPage+
    `<div style="text-align:center;background:#0b1e42;color:#ffb03d;font-weight:800;font-size:13px;padding:10px">${STEP_T[curLang].lock}</div>`;
 }
