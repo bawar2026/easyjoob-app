@@ -506,7 +506,7 @@ function openForm(tier){ if(tier.startsWith("human")){curTier=tier;pendingForm={
   const tjEl=document.getElementById("f-target_job"); if(tjEl){["input","change","keyup","blur"].forEach(ev=>tjEl.addEventListener(ev,updateJobChips));} updateJobChips();
   document.querySelectorAll("#fields input,#fields textarea").forEach(e=>e.addEventListener("change",updatePreview));
   const hid=document.createElement("input"); hid.type="hidden"; hid.id="f-design_color"; document.getElementById("fields").appendChild(hid);
-  ["pages","page3_text"].forEach(k=>{const h=document.createElement("input");h.type="hidden";h.id="f-"+k;document.getElementById("fields").appendChild(h);});
+  ["pages","page3_text","compact"].forEach(k=>{const h=document.createElement("input");h.type="hidden";h.id="f-"+k;document.getElementById("fields").appendChild(h);});
   buildDesignBtns(); curStep=1; showStep(); updatePreview();
   window.scrollTo(0,0);
 }
@@ -586,7 +586,7 @@ function buildDesignBtns(){
   document.getElementById("design-btns").innerHTML=
    `<div style="font-weight:800;margin:6px 0">${st.tpl} (16)</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">`+
    TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"3px solid #f58c20":"2px solid rgba(255,255,255,.35)"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${tplThumb(t)}<span style="display:block;padding:5px 6px;font-size:10.5px;font-weight:800;line-height:1.25">${i+1}. ${t.n}${i+1===sel?" ✅":""}</span></button>`).join("")+
-   `</div>`+page3UI()+
+   `</div>`+
    `<div style="font-weight:800;margin:12px 0 6px">${st.col}</div><div style="display:flex;gap:8px;flex-wrap:wrap">`+
    SWATCHES.map(c=>`<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:${c};cursor:pointer"></button>`).join("")+
    `</div>`;
@@ -605,6 +605,8 @@ function page3UI(){
 }
 function togglePage3(){const h=document.getElementById("f-pages"); if(h)h.value=h.value==="3"?"":"3"; buildDesignBtns(); updatePreview();}
 function syncPage3(el){const h=document.getElementById("f-page3_text"); if(h)h.value=el.value; updatePreview();}
+function removePage3(){const h=document.getElementById("f-pages");if(h)h.value="no3";const c=document.getElementById("f-compact");if(c)c.value="1";updatePreview();}
+function restorePage3(){const h=document.getElementById("f-pages");if(h)h.value="";const c=document.getElementById("f-compact");if(c)c.value="";updatePreview();}
 function esc(v){return (v||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function updatePreview(){
   const g=k=>{const e=document.getElementById("f-"+k);return e?String(e.value).trim():""};
@@ -628,9 +630,12 @@ function updatePreview(){
   // Exact template previews: 1-6 replicate the user's formats, 7-16 Canva-style variants
   const S={summary:g("summary"),exp,edu,skills:g("skills"),computer:g("computer"),lang:g("languages"),extra,refs:g("references")};
   const contactLines=[g("phone"),g("email"),g("province"),g("address"),personal].filter(Boolean).join("\n");
+  const totalLen=[S.summary,S.exp,S.edu,S.skills,S.computer,S.lang,S.extra,S.refs].join("").length;
+  const auto3=totalLen>1500&&g("pages")!=="no3";
+  window.__compact=g("compact")==="1"&&!auto3;
   const H=(t,style)=>`<div style="${style}">${t}</div>`;
-  const B=(body,style="font-size:12.5px;line-height:1.5;white-space:pre-line;word-break:break-word;text-align:left")=>body?`<div style="${style}">${esc(body)}</div>`:"";
-  const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?"font-size:12.5px;line-height:1.5;white-space:pre-line;word-break:break-word;text-align:justify;text-justify:inter-word":bStyle);};
+  const B=(body,style=(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:left")=>body?`<div style="${style}">${esc(body)}</div>`:"";
+  const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:justify;text-justify:inter-word":bStyle);};
   const photoBox=(w,h,radius,border,bg)=>photoSrc
     ?`<img src="${photoSrc}" alt="" style="width:${w}px;height:${h}px;border-radius:${radius};object-fit:cover;border:3px solid ${border};display:block;margin:0 auto">`
     :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto">👤</div>`;
@@ -726,19 +731,20 @@ function updatePreview(){
   </div></div>`;
   const cvPage=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 2</div><div style="background:#fff;margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden">${page}</div></div>`;
   let page3="";
-  if(g("pages")==="3"){
+  if(auto3){
     const p3bg=d===3?"#fdeadd":d===5?"#a97c6f":"#fff";
     const p3inner=d===5?"background:#fbf6ee;border-radius:4px;padding:18px 16px":"padding:18px 16px";
     const p3head=`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`;
-    page3=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 3</div><div style="background:${p3bg};margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden;min-height:560px;color:#222"><div style="${p3inner}">
+    page3=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 3 <button type="button" onclick="removePage3()" style="background:#b91c1c;color:#fff;border:0;border-radius:99px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;margin-inline-start:8px">🗑 دریمه صفحه لرې کړه</button></div><div style="background:${p3bg};margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden;min-height:560px;color:#222"><div style="${p3inner}">
       <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:22px;font-weight:800;color:${c};text-transform:uppercase">${name}</div><div style="font-size:13px;font-weight:700">${job}</div><div style="font-size:11.5px;color:#555;margin-top:4px">${esc(contact)}</div></div>
-      ${SEC("MORE INFORMATION",g("page3_text")||"Extra information will appear here…",p3head)}
+      ${SEC("MORE INFORMATION",S.extra,p3head)}
       ${SEC("TRAININGS / CERTIFICATES",[g("trainings"),g("certifications")].filter(Boolean).join("\n"),p3head)}
       ${SEC("ACHIEVEMENTS",[g("achievements"),g("awards"),g("volunteer")].filter(Boolean).join("\n"),p3head)}
       ${SEC("REFERENCES",S.refs,p3head)}
     </div></div></div>`;
   }
-  document.getElementById("cv-preview").innerHTML=letter+cvPage+page3+
+  const restoreBtn=(totalLen>1500&&g("pages")==="no3")?`<div style="text-align:center;padding:10px;background:#fff"><button type="button" onclick="restorePage3()" style="background:#0b2c5c;color:#fff;border:0;border-radius:99px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer">➕ دریمه صفحه بېرته اضافه کړه</button></div>`:"";
+  document.getElementById("cv-preview").innerHTML=letter+cvPage+page3+restoreBtn+
    `<div style="text-align:center;background:#0b1e42;color:#ffb03d;font-weight:800;font-size:13px;padding:10px">${STEP_T[curLang].lock}</div>`;
 }
 function syncPhotoThumb(){
