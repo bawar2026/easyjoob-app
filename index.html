@@ -1013,9 +1013,14 @@ function readShot(){
     img.src = URL.createObjectURL(file);
   });
 }
+function myOrders(){try{return JSON.parse(localStorage.getItem("easyjoob_orders")||"[]");}catch(e){return[];}}
+function saveMyOrder(o){let a=myOrders().filter(x=>x.id!==o.id);a.unshift(o);a=a.slice(0,3);try{localStorage.setItem("easyjoob_orders",JSON.stringify(a));localStorage.setItem("easyjoob_order",o.id);}catch(e){}}
+function formHash(f){const t=JSON.stringify(f||{});let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return String(h);}
 let sendingOrder=false;
 async function submitOrder(){
   if (sendingOrder) return;
+  const dup=myOrders().find(x=>x.hash&&x.hash===formHash(pendingForm)&&x.tier===curTier);
+  if(dup){showStatus(dup.id);return;}
   const ui = UI[curLang];
   const btn=document.getElementById(AMOUNT[curTier]?"pay-submit":"submitbtn");
   const btnText=btn.textContent;
@@ -1034,7 +1039,7 @@ async function submitOrder(){
       body: JSON.stringify({tier:curTier, lang:curLang, f:pendingForm, shot, tg_user:(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)?tg.initDataUnsafe.user.id:null})});
     const data = await r.json();
     if (!data.ok) throw new Error("bad");
-    try { localStorage.setItem("easyjoob_order", data.id); } catch(e) {}
+    saveMyOrder({id:data.id,name:(pendingForm&&pendingForm.full_name)||"",tier:curTier,date:Date.now(),hash:formHash(pendingForm)});
     showStatus(data.id);
   } catch(e) {
     sendingOrder=false; btn.disabled=false; btn.textContent=btnText;
@@ -1211,11 +1216,13 @@ function render(lang){
        <div oncontextmenu="return false" style="aspect-ratio:0.71;background:url(design${[1,2,5,6][n-1]}.jpg) center/cover;-webkit-touch-callout:none;user-select:none"></div>
        <div style="padding:10px">${t.sample} ${n}</div></button>`).join("");
   document.getElementById("steps").innerHTML = t.steps.join("<br>");
-  let saved = ""; try { saved = localStorage.getItem("easyjoob_order") || ""; } catch(e) {}
-  if (saved) document.getElementById("packs").innerHTML +=
-    `<button class="card" onclick="showStatus('${saved}')">
-       <span class="icon">🧾</span><span><b>${UI[lang].stTitle}</b></span>
-       <span class="price">›</span></button>`;
+  let orders=myOrders();
+  if(!orders.length){let saved="";try{saved=localStorage.getItem("easyjoob_order")||"";}catch(e){} if(saved)orders=[{id:saved,name:"",date:0}];}
+  orders.slice(0,3).forEach((o,i)=>{
+    document.getElementById("packs").innerHTML +=
+    `<button class="card" onclick="showStatus('${o.id}')">
+       <span class="icon">🧾</span><span><b>${UI[lang].stTitle} ${i+1}${o.name?" — "+o.name.replace(/[<>&"]/g,""):""}</b><small>${o.date?new Date(o.date).toLocaleDateString():""}</small></span>
+       <span class="price">›</span></button>`;});
 }
 document.querySelectorAll(".langs button").forEach(b =>
   b.onclick = () => render(b.dataset.lang));
