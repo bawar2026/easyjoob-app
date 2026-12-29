@@ -1116,7 +1116,7 @@ function showOrdersList(){
   document.getElementById("st-refresh").style.display="none";
   document.getElementById("del-btn").style.display="none";
   document.getElementById("st-steps").innerHTML="";document.getElementById("st-timer").textContent="";
-  document.getElementById("st-bar").style.width="0%";document.getElementById("st-barwrap").style.display="none";document.getElementById("st-wait").style.display="none";document.getElementById("st-note").style.display=orders.length?"none":"";
+  document.getElementById("st-bar").style.width="0%";document.getElementById("st-barwrap").style.display="none";document.getElementById("st-wait").style.display="none";document.getElementById("st-note").style.display=orders.length?"none":"";document.getElementById("st-timer").style.display="none";document.getElementById("st-steps").style.display="none";
   window.scrollTo(0,0);
 }
 function showStatus(id){ setNav(false);
@@ -1129,7 +1129,7 @@ function showStatus(id){ setNav(false);
   document.getElementById("edit-btn").style.display="";
   document.getElementById("st-refresh").style.display="";
   document.getElementById("del-btn").style.display="";
-  document.getElementById("st-barwrap").style.display="";document.getElementById("st-note").style.display="";document.getElementById("del-btn").textContent={ps:"🗑 امر ړنګ کړه",fa:"🗑 حذف سفارش",en:"🗑 Delete order"}[curLang];
+  document.getElementById("st-barwrap").style.display="";document.getElementById("st-note").style.display="";document.getElementById("st-timer").style.display="";document.getElementById("st-steps").style.display="";document.getElementById("del-btn").textContent={ps:"🗑 امر ړنګ کړه",fa:"🗑 حذف سفارش",en:"🗑 Delete order"}[curLang];
   document.getElementById("edit-label").textContent = ui.editLabel;
   document.getElementById("edit-send").textContent = ui.editSend;
   document.getElementById("edit-box").style.display = "none";
