@@ -326,7 +326,7 @@ const UI = {
      help:"❓ مرسته او لارښوونې", helpTitle:"❓ مرسته او لارښوونې", helpBody:"📦 ۱. پکیج وټاکئ\n📝 ۲. فورمه ډکه کړئ، تیار انتخابونه وکاروئ\n💳 ۳. پیسې په حساب پې ولېږئ: 0779611341\n📸 ۴. سکرین شاټ اپلوډ کړئ او امر ولېږئ\n✅ ۵. تادیه چې تایید شي، CV بې له ځنډه چمتو دی\n⬇️ ۶. CV له همدې اپ څخه په Word او PDF کې ډاونلوډ کړئ\n✏️ بدلون غواړئ؟ د اېډېټ تڼۍ ووهئ\n📞 ستونزه لرئ؟ واټساپ: 0782969523", editBtn:"✏️ اېډېټ غواړم", editLabel:"څه بدلون غواړئ؟ ولیکئ", editSend:"✅ ولېږه", editDone:"✅ غوښتنه مو ولېږل شوه، CV به سم شي.", waited:"تېر وخت", min:"دقیقې", sec:"ثانیې", hour:"ساعت",
      st:{payment_review:"⏳ سکرین شاټ مو ترلاسه شو. تادیه تاییدېږي، لږ انتظار وکړه.",
          form_received:"⏳ فورمه مو ترلاسه شوه. لږ انتظار وکړه.",
-         approved:"✅ تادیه مو ترلاسه شوه! ستاسو CV لاندې برخه کې ډاونلوډ ته چمتو دی، مستقیم یې ډاونلوډ کړئ:",
+         approved:"✅ تادیه مو ترلاسه شوه! ستاسو CV اوس تیارېږي، لږ انتظار وکړئ — چې چمتو شي لاندې برخه کې به مستقیم ډاونلوډ شي. صفحه پخپله اپډېټ کېږي، بیا خلاصولو ته اړتیا نشته:",
          delivered:"🎉 CV مو چمتو دی! لاندې یې ډاونلوډ کړه:",
          rejected:"❌ تادیه تایید نه شوه. په واټساپ اړیکه ونیسه: 0782969523",
          need_more:"⏳ فورمه مو ساتل شوې ده."}},
@@ -1145,7 +1145,7 @@ async function checkStatus(){
     }
     const isHuman = data.tier && data.tier.startsWith("human");
     if (!isHuman && (data.status === "approved" || data.status === "delivered")) {
-      const dl = {ps:{h:"⬇️ ستاسو CV ډاونلوډ کړئ",word:"⬇️ Word ډاونلوډ",pdf:"⬇️ PDF ډاونلوډ",wait:"⬇️ CV مو چمتو کېږي — لاندې به مستقیم ډاونلوډ شي."},
+      const dl = {ps:{h:"⬇️ ستاسو CV ډاونلوډ کړئ",word:"⬇️ Word ډاونلوډ",pdf:"⬇️ PDF ډاونلوډ",wait:"⏳ لږ انتظار وکړئ، CV مو تیارېږي. چې چمتو شي، همدلته لاندې به ډاونلوډ تڼۍ فعاله شي."},
                   fa:{h:"⬇️ CV خود را دانلود کنید",word:"⬇️ دانلود Word",pdf:"⬇️ دانلود PDF",wait:"⬇️ بدون تأخیر دانلود کنید — اگر دکمه هنوز فعال نیست، لحظه‌ای بعد خودکار فعال می‌شود."},
                   en:{h:"⬇️ Download your CV",word:"⬇️ Download Word",pdf:"⬇️ Download PDF",wait:"⬇️ Download with no delay — if a button is not active yet, it will activate automatically in a moment."}}[curLang];
       const btn = (type,label) => files.includes(type)
