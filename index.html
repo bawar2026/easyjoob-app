@@ -612,15 +612,93 @@ function updatePreview(){
   const photoCircle=(size,border,bg,center)=>photoSrc
     ?`<img src="${photoSrc}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;border:3px solid ${border};display:block;margin:${center?"0 auto 12px":"0 0 12px"}">`
     :`<div style="width:${size}px;height:${size}px;border-radius:50%;background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:${Math.round(size*0.42)}px;margin:${center?"0 auto 12px":"0 0 12px"}">👤</div>`;
+  // Exact template previews: 1-6 replicate the user's formats, 7-16 Canva-style variants
+  const S={summary:g("summary"),exp,edu,skills:g("skills"),computer:g("computer"),lang:g("languages"),extra,refs:g("references")};
+  const contactLines=[g("phone"),g("email"),g("province"),g("address"),personal].filter(Boolean).join("\n");
+  const H=(t,style)=>`<div style="${style}">${t}</div>`;
+  const B=(body,style="font-size:12.5px;line-height:1.65;white-space:pre-line;word-break:break-word")=>body?`<div style="${style}">${esc(body)}</div>`:"";
+  const SEC=(t,body,hStyle,bStyle)=>body?H(t,hStyle)+B(body,bStyle):"";
+  const photoBox=(w,h,radius,border,bg)=>photoSrc
+    ?`<img src="${photoSrc}" alt="" style="width:${w}px;height:${h}px;border-radius:${radius};object-fit:cover;border:3px solid ${border};display:block;margin:0 auto">`
+    :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto">👤</div>`;
   let page="";
-  if(layout===0){
-    page=`<div style="display:flex;min-height:520px"><div style="flex:0 0 34%;background:${c};color:#fff;padding:20px 14px">${photoCircle(92,"#fff","rgba(255,255,255,.22)")}<div style="font-size:20px;font-weight:800;line-height:1.25">${name}</div><div style="font-size:13px;opacity:.9;margin-top:4px">${job}</div><div style="font-size:11.5px;line-height:1.8;margin-top:16px;word-break:break-word">${esc(contact)}<br>${esc(personal)}</div></div><div style="flex:1;padding:18px 16px">${main}</div></div>`;
-  }else if(layout===1){
-    page=`<div style="min-height:520px"><div style="background:${c};color:#fff;padding:20px">${photoCircle(96,"#fff","rgba(255,255,255,.22)")}<div style="font-size:24px;font-weight:800">${name}</div><div style="font-size:14px;opacity:.92">${job}</div><div style="font-size:12px;margin-top:8px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div></div><div style="padding:6px 20px 20px">${main}</div></div>`;
-  }else if(layout===2){
-    page=`<div style="min-height:520px;padding:22px 20px"><div style="text-align:center">${photoCircle(104,c,"#eef2f7",true)}<div style="font-size:25px;font-weight:800;color:${c}">${name}</div><div style="font-size:14px">${job}</div><div style="font-size:12px;color:#444;margin-top:6px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div><div style="height:3px;background:${c};margin:14px auto 0;width:60%"></div></div>${main}</div>`;
-  }else{
-    page=`<div style="min-height:520px;padding:22px 20px;border-top:10px solid ${c}">${photoCircle(96,c,"#eef2f7")}<div style="font-size:24px;font-weight:800">${name}</div><div style="font-size:14px;color:${c};font-weight:700">${job}</div><div style="font-size:12px;color:#444;margin-top:6px">${esc(contact)}${personal?"<br>"+esc(personal):""}</div>${main}</div>`;
+  if(d===1){ // Green Professional: olive top band, beige sidebar, arch photo
+    const olive=g("design_color")||"#47523f", beige="#e9ded1";
+    const lh="font-weight:800;letter-spacing:1.5px;font-size:13px;margin:18px 0 6px";
+    const rh="font-weight:800;letter-spacing:1.5px;font-size:13px;margin:16px 0 6px;border-bottom:1px solid #999;padding-bottom:4px";
+    page=`<div style="min-height:560px;background:#fff;color:#222;font-family:Georgia,serif">
+      <div style="display:flex;background:${olive};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
+      <div style="flex:1;padding:22px 14px"><div style="font-size:24px;font-weight:800;letter-spacing:1px;text-transform:uppercase">${name}</div><div style="font-size:14px;margin-top:3px">${job}</div></div></div>
+      <div style="display:flex"><div style="flex:0 0 36%;background:${beige};padding:0 14px 18px;margin-top:-64px">${photoBox(104,128,"60px 60px 8px 8px","#fff","#d8c9b8")}
+        ${SEC("CONTACT",contactLines,lh)}${SEC("EDUCATION",S.edu,lh)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),lh)}${SEC("LANGUAGE",S.lang,lh)}</div>
+      <div style="flex:1;padding:4px 16px 18px">${SEC("ABOUT ME",S.summary,rh)}${SEC("EXPERIENCE",S.exp,rh)}${SEC("MORE",S.extra,rh)}${SEC("REFERENCES",S.refs,rh)}</div></div></div>`;
+  }else if(d===2){ // Grey Modern: slate top, oval photo/contact, pill headings
+    const slate=g("design_color")||"#2f5468";
+    const pill=`background:${slate};color:#fff;font-weight:800;letter-spacing:1.5px;font-size:12px;border-radius:0 99px 99px 0;padding:6px 12px;margin:16px 0 7px -14px`;
+    page=`<div style="min-height:560px;background:#fff;color:#222">
+      <div style="display:flex;background:${slate};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
+      <div style="flex:1;padding:24px 14px"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:3px">${job}</div></div></div>
+      <div style="display:flex"><div style="flex:0 0 36%;padding:0 14px 18px;margin-top:-70px">
+        <div style="border:2px solid ${slate};border-radius:70px;padding:10px 8px 16px;text-align:center;background:#fff">${photoBox(96,96,"50%","#fff","#dbe7ee")}${B(contactLines,"font-size:11.5px;line-height:1.8;white-space:pre-line;word-break:break-word;margin-top:8px")}</div>
+        ${SEC("EDUCATION",S.edu,pill)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("LANGUAGES",S.lang,pill)}</div>
+      <div style="flex:1;padding:4px 16px 18px">${SEC("ABOUT ME",S.summary,pill)}${SEC("EXPERIENCE",S.exp,pill)}${SEC("MORE",S.extra,pill)}${SEC("REFERENCES",S.refs,pill)}</div></div></div>`;
+  }else if(d===3){ // Formal: peach background, orange bars, white cards
+    const orange=g("design_color")||"#f4a261";
+    const bar=`background:${orange};color:#222;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:6px;padding:5px 10px;margin:0 0 7px`;
+    const card=(t,body)=>body?`<div style="background:#fff;border-radius:10px;padding:10px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.08)">${H(t,bar)}${B(body)}</div>`:"";
+    page=`<div style="min-height:560px;background:#fdeadd;color:#222;padding:16px 12px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div style="flex:0 0 34%">${photoBox(104,104,"50%","#fff","#fff3e6")}</div>
+      <div style="flex:1;text-align:center"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="height:2px;background:#888;margin:8px 10%"></div><div style="font-size:13px">${job}</div></div></div>
+      <div style="display:flex;gap:12px"><div style="flex:0 0 36%">${card("CONTACT",contactLines)}${card("OBJECTIVE",S.summary)}${card("SKILLS",[S.skills,S.computer,S.lang].filter(Boolean).join("\n"))}</div>
+      <div style="flex:1">${card("EDUCATION",S.edu)}${card("WORK EXPERIENCE",S.exp)}${card("MORE",S.extra)}${card("REFERENCES",S.refs)}</div></div></div>`;
+  }else if(d===4){ // Application Formal: light-blue sidebar, dark-blue bars
+    const blue=g("design_color")||"#14509e";
+    const bar=`background:${blue};color:#fff;font-weight:800;font-size:13px;padding:5px 10px;margin:14px -12px 7px`;
+    page=`<div style="min-height:560px;background:#fff;color:#222;display:flex">
+      <div style="flex:0 0 34%;background:#dbe7f3;padding:14px 12px 18px">${photoBox(100,100,"50%","#fff","#eef4fb")}
+        ${SEC("Contact",contactLines,bar)}${SEC("personal INFO",personal,bar)}${SEC("Education",S.edu,bar)}${SEC("Language",S.lang,bar)}${SEC("Computer skills",S.computer,bar)}</div>
+      <div style="flex:1;padding:18px 16px"><div style="font-size:25px;font-weight:800;color:${blue};text-transform:uppercase">${name}</div>
+        <div style="font-size:14px;font-weight:800;color:${blue};text-transform:uppercase;margin:4px 0 12px">${job}</div>
+        ${SEC("PROFESSIONAL PROFILE",S.summary,`font-weight:800;color:${blue};font-size:14px;margin:10px 0 5px`)}
+        ${SEC("Professional Experience",S.exp,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`)}
+        ${SEC("More",S.extra,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`)}
+        ${SEC("References",S.refs,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`)}
+        ${S.skills?SEC("Skills",S.skills,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`):""}</div></div>`;
+  }else if(d===5){ // Brown Cream: brown frame, cream columns, dark-brown pills
+    const brown=g("design_color")||"#4a2418", frame="#a97c6f";
+    const pill=`background:${brown};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`;
+    page=`<div style="min-height:560px;background:${frame};color:#2b1a12;padding:14px">
+      <div style="display:flex;gap:12px"><div style="flex:0 0 38%;background:#f7efe4;border-radius:16px;padding:16px 12px">${photoBox(104,104,"50%",frame,"#efe2d2")}
+        ${SEC("⌕ CONTACT",contactLines,pill)}${SEC("💡 SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("🌐 LANGUAGE",S.lang,pill)}${SEC("⌕ REFERENCE",S.refs,pill)}</div>
+      <div style="flex:1;background:#fbf6ee;border-radius:4px;padding:16px 14px"><div style="font-size:26px;font-weight:800;color:${brown};text-transform:uppercase;line-height:1.15">${name}</div>
+        ${B(S.summary,"font-size:12.5px;line-height:1.65;white-space:pre-line;margin-top:6px")}
+        ${SEC("💼 WORK EXPERIENCE",S.exp,pill)}${SEC("🎓 EDUCATION",S.edu,pill)}${SEC("🏆 ACHIEVEMENTS",S.extra,pill)}</div></div></div>`;
+  }else if(d===6){ // Blue Gray: navy top, grey sidebar, icon headings
+    const navy=g("design_color")||"#263645";
+    const lh="font-weight:800;letter-spacing:1.5px;font-size:13px;margin:18px 0 6px;border-bottom:2px solid #888;padding-bottom:4px";
+    const rh=`font-weight:800;letter-spacing:1.5px;font-size:13px;margin:16px 0 6px;border-bottom:2px solid ${navy};padding-bottom:4px`;
+    page=`<div style="min-height:560px;background:#fff;color:#222">
+      <div style="display:flex;background:${navy};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
+      <div style="flex:1;padding:22px 14px"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:3px">${job}</div></div></div>
+      <div style="display:flex"><div style="flex:0 0 36%;background:#e5e7eb;padding:0 14px 18px;margin-top:-64px">${photoBox(104,104,"50%","#fff","#d1d5db")}
+        ${SEC("CONTACT",contactLines,lh)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),lh)}${SEC("LANGUAGES",S.lang,lh)}${SEC("REFERENCE",S.refs,lh)}</div>
+      <div style="flex:1;padding:4px 16px 18px">${SEC("◉ PROFILE",S.summary,rh)}${SEC("💼 WORK EXPERIENCE",S.exp,rh)}${SEC("🎓 EDUCATION",S.edu,rh)}${SEC("MORE",S.extra,rh)}</div></div></div>`;
+  }else{ // 7-16 Canva-style: distinct color + layout + heading style
+    const variant=d%3; // heading style rotates
+    const hStyle=variant===0?`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`
+      :variant===1?`font-weight:800;letter-spacing:1.5px;font-size:13px;color:${c};border-bottom:2px solid ${c};padding-bottom:4px;margin:16px 0 6px`
+      :`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;padding:6px 10px;margin:16px 0 7px`;
+    const left=SEC("CONTACT",contactLines,hStyle)+SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),hStyle)+SEC("LANGUAGES",S.lang,hStyle)+SEC("REFERENCES",S.refs,hStyle);
+    const right=SEC("PROFILE",S.summary,hStyle)+SEC("EXPERIENCE",S.exp,hStyle)+SEC("EDUCATION",S.edu,hStyle)+SEC("MORE",S.extra,hStyle);
+    if(layout===0){
+      page=`<div style="min-height:560px;background:#fff;color:#222;display:flex"><div style="flex:0 0 36%;background:${c};color:#fff;padding:18px 14px">${photoBox(100,100,"50%","#fff","rgba(255,255,255,.25)")}<div style="font-size:20px;font-weight:800;text-transform:uppercase;margin-top:12px">${name}</div><div style="font-size:13px;margin:3px 0 8px">${job}</div>${left}</div><div style="flex:1;padding:6px 16px 18px">${right}</div></div>`;
+    }else if(layout===1){
+      page=`<div style="min-height:560px;background:#fff;color:#222"><div style="background:${c};color:#fff;padding:18px;display:flex;gap:14px;align-items:center"><div>${photoBox(92,92,"50%","#fff","rgba(255,255,255,.25)")}</div><div><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase">${job}</div></div></div><div style="display:flex"><div style="flex:0 0 36%;padding:2px 14px 18px">${left}</div><div style="flex:1;padding:2px 16px 18px">${right}</div></div></div>`;
+    }else if(layout===2){
+      page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px"><div style="text-align:center">${photoBox(104,104,"50%",c,"#eef2f7")}<div style="font-size:25px;font-weight:800;color:${c};text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase">${job}</div><div style="height:3px;background:${c};width:60%;margin:12px auto 0"></div></div>${right}${left}</div>`;
+    }else{
+      page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px;border-top:12px solid ${c}">${photoBox(96,96,"50%",c,"#eef2f7")}<div style="font-size:24px;font-weight:800;text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;font-weight:800;color:${c};text-transform:uppercase">${job}</div>${right}${left}</div>`;
+    }
   }
   const letter=`<div style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;line-height:1.85">
     <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:20px;font-weight:800;color:${c}">${name}</div><div style="font-size:12px;color:#444">${esc(contact)}</div></div>
