@@ -80,6 +80,8 @@
   #step-next{font-size:18px}
   .langs button{padding:9px 20px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
   .sample{box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .field input,.field textarea,.field select{border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:box-shadow .2s,transform .2s;outline:none}
+  .field input:focus,.field textarea:focus,.field select:focus{box-shadow:0 0 0 3px rgba(245,140,32,.65),0 8px 20px rgba(0,0,0,.25)}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -846,7 +848,7 @@ function addHelper(id, val){
 }
 // ---- AI auto-write: Professional Summary + Cover/Motivation Letter (bot/free only) ----
 function fv(k){const e=document.getElementById("f-"+k);return e?String(e.value).trim():"";}
-function setF(k,v){const e=document.getElementById("f-"+k);if(e&&v){e.value=v;}}
+function setF(k,v){const e=document.getElementById("f-"+k);if(e&&v){e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));}}
 function endDot(v){v=(v||"").trim();return v&&!/[.!?]$/.test(v)?v+".":v;}
 function noExp(v){return /^(none|no|no experience|نشته|ندارم|نه لرم)$/i.test((v||"").trim());}
 function summaryTemplate(){
@@ -866,6 +868,7 @@ function autoSet(el,v){
   if(!el||!v)return;
   if(!el.value.trim()&&!el.dataset.autofilled){el.value=v;el.dataset.autofilled="1";el.dataset.autovalue=v;}
   else if(el.dataset.autovalue&&el.value===el.dataset.autovalue){el.value=v;el.dataset.autovalue=v;}
+  el.dispatchEvent(new Event("input",{bubbles:true}));
 }
 function autoFillSummary(){autoSet(document.getElementById("f-summary"),summaryTemplate());}
 function letterTemplates(){
