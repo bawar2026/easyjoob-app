@@ -1144,6 +1144,7 @@ function showOrdersList(){
 }
 function showStatus(id){ setNav(false);
   orderId = id;
+  if(id&&!myOrders().find(x=>x.id===id))saveMyOrder({id:id,name:"",tier:"",date:Date.now(),hash:""});
   const ui = UI[curLang];
   document.getElementById("st-title").textContent = ui.stTitle;
   document.getElementById("st-refresh").textContent = ui.refresh;
