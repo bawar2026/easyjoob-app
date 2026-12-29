@@ -1096,6 +1096,25 @@ function tickTimer(){
   if (!orderCreated) { el.textContent = ""; return; }
   el.textContent = "⏳ " + ui.waited + ": " + fmtWait(Date.now() - orderCreated, ui);
 }
+function showOrdersList(){
+  const ui=UI[curLang];
+  const no={ps:"امر نشته",fa:"سفارش نیست",en:"No orders"}[curLang];
+  let orders=myOrders();
+  if(!orders.length){let saved="";try{saved=localStorage.getItem("easyjoob_order")||"";}catch(e){} if(saved)orders=[{id:saved,name:"",date:0}];}
+  document.getElementById("homeview").style.display="none";
+  document.querySelector(".hero").style.display="none";
+  ["formview","payview"].forEach(v=>document.getElementById(v).style.display="none");
+  document.getElementById("statusview").style.display="";
+  document.getElementById("st-title").textContent=ui.stTitle;
+  document.getElementById("st-note").textContent=orders.length?"":no;
+  document.getElementById("st-files").innerHTML=orders.slice(0,3).map((o,i)=>
+    `<button class="card" style="width:100%" onclick="showStatus('${o.id}')">
+       <span class="icon">🧾</span><span><b>${ui.stTitle} ${i+1}${o.name?" — "+o.name.replace(/[<>&"]/g,""):""}</b><small>${o.date?new Date(o.date).toLocaleDateString():""}</small></span>
+       <span class="price">›</span></button>`).join("");
+  document.getElementById("st-steps").innerHTML="";document.getElementById("st-timer").textContent="";
+  document.getElementById("st-bar").style.width="0%";
+  window.scrollTo(0,0);
+}
 function showStatus(id){ setNav(false);
   orderId = id;
   const ui = UI[curLang];
@@ -1284,15 +1303,10 @@ function render(lang){
   document.getElementById("steps").innerHTML = t.steps.join("<br>");
   let orders=myOrders();
   if(!orders.length){let saved="";try{saved=localStorage.getItem("easyjoob_order")||"";}catch(e){} if(saved)orders=[{id:saved,name:"",date:0}];}
-  if(!orders.length)document.getElementById("packs").innerHTML +=
-    `<button class="card" onclick="alert('تر اوسه امر نشته')">
-       <span class="icon">🧾</span><span><b>${UI[lang].stTitle}</b></span>
+  document.getElementById("packs").innerHTML +=
+    `<button class="card" onclick="showOrdersList()">
+       <span class="icon">🧾</span><span><b>${UI[lang].stTitle}</b><small>${orders.length?orders.length+"":""}</small></span>
        <span class="price">›</span></button>`;
-  orders.slice(0,3).forEach((o,i)=>{
-    document.getElementById("packs").innerHTML +=
-    `<button class="card" onclick="showStatus('${o.id}')">
-       <span class="icon">🧾</span><span><b>${UI[lang].stTitle} ${i+1}${o.name?" — "+o.name.replace(/[<>&"]/g,""):""}</b><small>${o.date?new Date(o.date).toLocaleDateString():""}</small></span>
-       <span class="price">›</span></button>`;});
 }
 document.querySelectorAll(".langs button").forEach(b =>
   b.onclick = () => render(b.dataset.lang));
