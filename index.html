@@ -670,7 +670,7 @@ function updatePreview(){
     page=`<div style="min-height:560px;background:${frame};color:#2b1a12;padding:14px">
       <div style="display:flex;gap:12px"><div style="flex:0 0 38%;background:#f7efe4;border-radius:16px;padding:16px 12px">${photoBox(104,104,"50%",frame,"#efe2d2")}
         ${SEC("⌕ CONTACT",contactLines,pill)}${SEC("💡 SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("🌐 LANGUAGE",S.lang,pill)}${SEC("⌕ REFERENCE",S.refs,pill)}</div>
-      <div style="flex:1;background:#fbf6ee;border-radius:4px;padding:16px 14px"><div style="font-size:26px;font-weight:800;color:${brown};text-transform:uppercase;line-height:1.15">${name}</div>
+      <div style="flex:1;background:#fbf6ee;border-radius:4px;padding:16px 14px"><div style="font-size:26px;font-weight:800;color:${brown};text-transform:uppercase;line-height:1.15">${name}</div><div style="font-size:13px;font-weight:700;color:${brown};margin-top:3px">${job}</div>
         ${B(S.summary,"font-size:12.5px;line-height:1.65;white-space:pre-line;margin-top:6px")}
         ${SEC("💼 WORK EXPERIENCE",S.exp,pill)}${SEC("🎓 EDUCATION",S.edu,pill)}${SEC("🏆 ACHIEVEMENTS",S.extra,pill)}</div></div></div>`;
   }else if(d===6){ // Blue Gray: navy top, grey sidebar, icon headings
