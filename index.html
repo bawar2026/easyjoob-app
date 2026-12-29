@@ -183,7 +183,7 @@
   <button class="back" style="margin-top:14px" id="edit-btn" onclick="reEdit()"></button>
   <button class="submit" id="st-refresh" onclick="checkStatus()"></button>
   <button class="back" style="margin-top:14px" id="st-home" onclick="showHome()"></button>
-  <button class="back" style="margin-top:14px;background:#b91c1c;color:#fff" onclick="deleteOrder()">🗑 امر ړنګ کړه</button>
+  <button class="back" id="del-btn" style="margin-top:14px;background:#b91c1c;color:#fff" onclick="deleteOrder()">🗑 امر ړنګ کړه</button>
 </main>
 <main id="formview" style="display:none;padding-top:64px">
   <button class="back" id="backbtn" onclick="showHome()">⬅</button>
@@ -1111,6 +1111,10 @@ function showOrdersList(){
     `<button class="card" style="width:100%" onclick="showStatus('${o.id}')">
        <span class="icon">🧾</span><span><b>${ui.stTitle} ${i+1}${o.name?" — "+o.name.replace(/[<>&"]/g,""):""}</b><small>${o.date?new Date(o.date).toLocaleDateString():""}</small></span>
        <span class="price">›</span></button>`).join("");
+  document.getElementById("st-home").textContent=ui.home;
+  document.getElementById("edit-btn").style.display="none";
+  document.getElementById("st-refresh").style.display="none";
+  document.getElementById("del-btn").style.display="none";
   document.getElementById("st-steps").innerHTML="";document.getElementById("st-timer").textContent="";
   document.getElementById("st-bar").style.width="0%";
   window.scrollTo(0,0);
@@ -1122,6 +1126,10 @@ function showStatus(id){ setNav(false);
   document.getElementById("st-refresh").textContent = ui.refresh;
   document.getElementById("st-home").textContent = ui.home;
   document.getElementById("edit-btn").textContent = ui.editBtn;
+  document.getElementById("edit-btn").style.display="";
+  document.getElementById("st-refresh").style.display="";
+  document.getElementById("del-btn").style.display="";
+  document.getElementById("del-btn").textContent={ps:"🗑 امر ړنګ کړه",fa:"🗑 حذف سفارش",en:"🗑 Delete order"}[curLang];
   document.getElementById("edit-label").textContent = ui.editLabel;
   document.getElementById("edit-send").textContent = ui.editSend;
   document.getElementById("edit-box").style.display = "none";
