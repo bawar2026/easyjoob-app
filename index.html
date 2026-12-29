@@ -183,7 +183,7 @@
   <button class="back" style="margin-top:14px" id="edit-btn" onclick="reEdit()"></button>
   <button class="submit" id="st-refresh" onclick="checkStatus()"></button>
   <button class="back" style="margin-top:14px" id="st-home" onclick="showHome()"></button>
-  <button class="back" style="margin-top:14px;background:#b91c1c;color:#fff" onclick="deleteCV()">🗑 CV ړنګ کړه</button>
+  <button class="back" style="margin-top:14px;background:#b91c1c;color:#fff" onclick="deleteOrder()">🗑 امر ړنګ کړه</button>
 </main>
 <main id="formview" style="display:none;padding-top:64px">
   <button class="back" id="backbtn" onclick="showHome()">⬅</button>
@@ -1146,10 +1146,14 @@ function reEdit(){
   if(f)Object.keys(f).forEach(k=>setF(k,f[k]));
   syncPhotoThumb(); updatePreview(); goStep(7);
 }
-function deleteCV(){
-  if(!confirm("CV ړنګ شي؟ امر به پاتې وي."))return;
-  try{localStorage.removeItem("easyjoob_cv_"+orderId);}catch(e){}
-  alert("CV ړنګ شو، امر مو پاتې دی.");
+function deleteOrder(){
+  if(!confirm("امر او جوړه شوې CV ټوله ډاټا ړنګ شي؟"))return;
+  let a=myOrders().filter(x=>x.id!==orderId);
+  try{localStorage.setItem("easyjoob_orders",JSON.stringify(a));
+      localStorage.removeItem("easyjoob_cv_"+orderId);
+      localStorage.removeItem("easyjoob_form_"+orderId);
+      if(localStorage.getItem("easyjoob_order")===orderId)localStorage.removeItem("easyjoob_order");}catch(e){}
+  clearInterval(stPoll);clearInterval(stTick);showHome();render(curLang);
 }
 function toggleEdit(){
   const box = document.getElementById("edit-box");
