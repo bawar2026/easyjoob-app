@@ -113,9 +113,9 @@
 <main id="homeview" style="padding-top:64px">
   <section id="tab-packs">
   <div style="display:flex;gap:8px;margin:4px 0 14px">
-    <div style="flex:1;background:linear-gradient(145deg,rgba(245,140,32,.28),rgba(255,255,255,.06));border:1px solid rgba(245,140,32,.5);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">⚡</div><b style="font-size:13px">سمدستي</b><div style="font-size:11px;color:#cfe0f7">CV ډاونلوډ</div></div>
-    <div style="flex:1;background:linear-gradient(145deg,rgba(29,158,98,.3),rgba(255,255,255,.06));border:1px solid rgba(29,158,98,.55);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">✅</div><b style="font-size:13px">معیاري</b><div style="font-size:11px;color:#cfe0f7">Word + PDF</div></div>
-    <div style="flex:1;background:linear-gradient(145deg,rgba(47,125,225,.35),rgba(255,255,255,.06));border:1px solid rgba(47,125,225,.6);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">💼</div><b style="font-size:13px">هره ورځ</b><div style="font-size:11px;color:#cfe0f7">نوې دندې</div></div>
+    <div style="flex:1;background:linear-gradient(145deg,rgba(245,140,32,.28),rgba(255,255,255,.06));border:1px solid rgba(245,140,32,.5);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">⚡</div><b id="feat1a" style="font-size:13px">سمدستي</b><div id="feat1b" style="font-size:11px;color:#cfe0f7">CV ډاونلوډ</div></div>
+    <div style="flex:1;background:linear-gradient(145deg,rgba(29,158,98,.3),rgba(255,255,255,.06));border:1px solid rgba(29,158,98,.55);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">✅</div><b id="feat2a" style="font-size:13px">معیاري</b><div id="feat2b" style="font-size:11px;color:#cfe0f7">Word + PDF</div></div>
+    <div style="flex:1;background:linear-gradient(145deg,rgba(47,125,225,.35),rgba(255,255,255,.06));border:1px solid rgba(47,125,225,.6);border-radius:16px;padding:11px 6px;text-align:center"><div style="font-size:20px">💼</div><b id="feat3a" style="font-size:13px">هره ورځ</b><div id="feat3b" style="font-size:11px;color:#cfe0f7">نوې دندې</div></div>
   </div>
   <h2 id="t-packs">📦 پیکجونه</h2>
   <div id="packs"></div>
@@ -1363,6 +1363,9 @@ function render(lang){
   document.getElementById("nav-samples").textContent = NAV[1];
   document.getElementById("nav-how").textContent = NAV[2];
   document.getElementById("nav-help").textContent = NAV[3];
+  const FEAT={ps:[["سمدستي","CV ډاونلوډ"],["معیاري","Word + PDF"],["هره ورځ","نوې دندې"]],fa:[["فوری","دانلود CV"],["استندرد","Word + PDF"],["هر روز","وظیفه‌های تازه"]],en:[["Instant","CV download"],["Standard","Word + PDF"],["Daily","New jobs"]]}[lang];
+  ["feat1a","feat2a","feat3a"].forEach((id,i)=>{const e=document.getElementById(id);if(e)e.textContent=FEAT[i][0];});
+  ["feat1b","feat2b","feat3b"].forEach((id,i)=>{const e=document.getElementById(id);if(e)e.textContent=FEAT[i][1];});
   document.querySelectorAll(".langs button").forEach(b =>
     b.classList.toggle("on", b.dataset.lang === lang));
   document.getElementById("packs").innerHTML = t.cards.map(c =>
