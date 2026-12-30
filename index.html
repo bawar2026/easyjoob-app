@@ -1513,6 +1513,8 @@ function shareLink(){
 render(T[startLang] ? startLang : "ps"); showWelcome();
 </script>
 <style>@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}</style>
+<a id="wa-float" href="https://wa.me/93782969523" target="_blank" style="position:fixed;bottom:20px;inset-inline-end:10px;z-index:70;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(37,211,102,.5);font-size:28px;text-decoration:none">💬</a>
+<button id="askai-btn" onclick="toggleAsk()" style="position:fixed;bottom:84px;inset-inline-end:10px;z-index:70;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:800;font-size:12px;opacity:.92;box-shadow:0 6px 20px rgba(0,0,0,.4)">🤖 څه پوښتنه لرې؟</button>
 <div id="askai-panel" style="display:none;position:fixed;inset:auto 10px 150px 10px;z-index:71;background:linear-gradient(165deg,#163a75,#0a1c3d);border:1px solid rgba(245,140,32,.55);border-radius:24px;padding:16px;max-height:68vh;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.55)">
   <div style="display:flex;justify-content:space-between;align-items:center"><b>🤖 Ask AI — پوښتنه لرئ؟</b><button onclick="toggleAsk()" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
   <div id="askai-msgs" style="overflow-y:auto;margin:10px 0;font-size:14px;line-height:1.7;min-height:120px"></div>
