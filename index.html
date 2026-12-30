@@ -530,7 +530,7 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
   document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("input",updatePreview));
   document.querySelectorAll("#fields input,#fields textarea,#fields select").forEach(e=>e.addEventListener("focus",()=>{
     ["letter","cv","p3"].forEach(x=>{const o=document.getElementById("pv-"+x);const b=document.getElementById("lock-"+x);
-      if(o){o.setAttribute("contenteditable","false");o.style.outline="";} if(b)b.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";});
+      if(o){o.setAttribute("contenteditable","false");o.style.outline="";} if(b)b.textContent=LOCK_T[curLang][0];});
   }));
   const tjEl=document.getElementById("f-target_job"); if(tjEl){["input","change","keyup","blur"].forEach(ev=>tjEl.addEventListener(ev,updateJobChips));} updateJobChips();
   document.querySelectorAll("#fields input,#fields textarea").forEach(e=>e.addEventListener("change",updatePreview));
@@ -770,7 +770,7 @@ function updatePreview(){
     </div></div></div>`;
   }
   const restoreBtn=(totalLen>1500&&g("pages")==="no3")?`<div style="text-align:center;padding:10px;background:#fff"><button type="button" onclick="restorePage3()" style="background:#0b2c5c;color:#fff;border:0;border-radius:99px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer">➕ دریمه صفحه بېرته اضافه کړه</button></div>`:"";
-  const lockBtn=(id)=>`<div style="text-align:right;background:#0b1e42;padding:6px 10px"><button type="button" id="lock-${id}" onclick="togglePageLock('${id}',this)" style="background:#f58c20;color:#fff;border:0;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer">🔒 قلف دی — اېډېټ لپاره خلاص کړه</button></div>`;
+  const lockBtn=(id)=>`<div style="text-align:right;background:#0b1e42;padding:6px 10px"><button type="button" id="lock-${id}" onclick="togglePageLock('${id}',this)" style="background:#f58c20;color:#fff;border:0;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer">${LOCK_T[curLang][0]}</button></div>`;
   document.getElementById("cv-preview").innerHTML=
    (letter?lockBtn("letter")+`<div id="pv-letter">${letter}</div>`:"")+
    lockBtn("cv")+`<div id="pv-cv">${cvPage}</div>`+
@@ -782,7 +782,7 @@ function ctxToolbar(el){
   selEl=el;
   const tb=document.getElementById("edit-toolbar"); if(!tb)return;
   const isText=el&&el.textContent&&el.textContent.trim()&&el.children.length<3;
-  tb.innerHTML='<span style="font-weight:800;padding:8px">'+(isText?"✏️ لیکنه":"🎨 ډیزاین")+'</span>'
+  tb.innerHTML='<span style="font-weight:800;padding:8px">'+(isText?{ps:"✏️ لیکنه",fa:"✏️ متن",en:"✏️ Text"}[curLang]:{ps:"🎨 ډیزاین",fa:"🎨 دیزاین",en:"🎨 Design"}[curLang])+'</span>'
    +'<select onchange="editCmd(\'fontName\',this.value)"><option>Arial</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option><option>Tahoma</option></select>'
    +'<select onchange="if(selEl)selEl.style.fontSize=this.value"><option>11px</option><option>12px</option><option selected>13px</option><option>14px</option><option>16px</option><option>18px</option><option>20px</option><option>24px</option><option>28px</option></select>'
    +'<button type="button" onclick="editCmd(\'bold\')"><b>B</b></button><button type="button" onclick="editCmd(\'italic\')"><i>I</i></button><button type="button" onclick="editCmd(\'underline\')"><u>U</u></button><button type="button" onclick="editCmd(\'strikeThrough\')"><s>S</s></button>'
@@ -802,15 +802,16 @@ function ctxToolbar(el){
 }
 function editCmd(cmd,val){document.execCommand(cmd,false,val||null);}
 function editSize(d){const sel=window.getSelection();if(!sel.rangeCount)return;const n=sel.anchorNode.parentElement;if(!n)return;const cur=parseFloat(getComputedStyle(n).fontSize)||13;n.style.fontSize=Math.max(9,Math.min(32,cur+d))+"px";}
+const LOCK_T={ps:["🔒 قلف دی — اېډېټ لپاره خلاص کړه","🔓 خلاص دی — اوس هر ځای کلیک او اېډېټ وکړه، بیا قلف کړه"],fa:["🔒 قفل است — برای ویرایش باز کن","🔓 باز است — هر جا کلیک و ویرایش کن، بعد قفل کن"],en:["🔒 Locked — tap to edit","🔓 Unlocked — click anywhere to edit, then lock"]};
 function togglePageLock(id,btn){
   const el=document.getElementById("pv-"+id); if(!el)return;
   const open=el.getAttribute("contenteditable")==="true";
-  if(open){el.setAttribute("contenteditable","false");el.style.outline="";btn.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";const tb=document.getElementById("edit-toolbar");if(tb)tb.remove();}
+  if(open){el.setAttribute("contenteditable","false");el.style.outline="";btn.textContent=LOCK_T[curLang][0];const tb=document.getElementById("edit-toolbar");if(tb)tb.remove();}
   else{
     ["letter","cv","p3"].forEach(x=>{const o=document.getElementById("pv-"+x);const b=document.getElementById("lock-"+x);
-      if(o&&x!==id){o.setAttribute("contenteditable","false");o.style.outline="";if(b)b.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";}});
+      if(o&&x!==id){o.setAttribute("contenteditable","false");o.style.outline="";if(b)b.textContent=LOCK_T[curLang][0];}});
     el.setAttribute("contenteditable","true");el.style.outline="3px dashed #f58c20";el.focus();el.onclick=e=>{ctxToolbar(e.target);};
-    btn.textContent="🔓 خلاص دی — اوس هر ځای کلیک او اېډېټ وکړه، بیا قلف کړه";
+    btn.textContent=LOCK_T[curLang][1];
     if(!document.getElementById("edit-toolbar")){
       const tb=document.createElement("div");tb.id="edit-toolbar";
       tb.style.cssText="display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:8px;border-radius:12px;margin:6px 0;box-shadow:0 4px 14px rgba(0,0,0,.2)";
@@ -1209,7 +1210,7 @@ function cleanSnap(html){
   return d.innerHTML;
 }
 function downloadFile(type){
-  if(!orderApproved){alert("لومړی تادیه تایید شي، بیا CV ډاونلوډ کېږي.");return;}
+  if(!orderApproved){alert({ps:"لومړی تادیه تایید شي، بیا CV ډاونلوډ کېږي.",fa:"اول پرداخت تایید شود، بعد CV دانلود می‌شود.",en:"Payment must be approved first, then the CV downloads."}[curLang]);return;}
   let snap=""; try{snap=localStorage.getItem("easyjoob_cv_"+orderId)||"";}catch(e){}
   if(snap){
     snap=cleanSnap(snap);const docHtml="<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:0}body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}</style></head><body><div style='background:#fff;color:#111;direction:ltr;text-align:left'>"+snap+"</div></body></html>";
