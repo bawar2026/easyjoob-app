@@ -465,7 +465,7 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
     letter_why:{ps:"✨ پورته تڼۍ ووهئ، کاور لېټر به اتومات جوړ شي — یا خپله ولیکئ...",fa:"✨ دکمه بالا را بزنید، کاور لتر اتومات ساخته می‌شود — یا خودتان بنویسید...",en:"✨ Tap the button above to auto-write the cover letter, or write your own..."}};
   document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
     if (CHOICES[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
-      <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
+      <input id="f-${key}" type="text" list="dl-${key}" placeholder="'+({ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"})[curLang]+'">
       <datalist id="dl-${key}">${CHOICES[key].filter(Boolean).map(v=>`<option value="${v}">`).join("")}</datalist></div>`;
     if (CHIPS[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="text">
@@ -787,16 +787,16 @@ function ctxToolbar(el){
    +'<select onchange="if(selEl)selEl.style.fontSize=this.value"><option>11px</option><option>12px</option><option selected>13px</option><option>14px</option><option>16px</option><option>18px</option><option>20px</option><option>24px</option><option>28px</option></select>'
    +'<button type="button" onclick="editCmd(\'bold\')"><b>B</b></button><button type="button" onclick="editCmd(\'italic\')"><i>I</i></button><button type="button" onclick="editCmd(\'underline\')"><u>U</u></button><button type="button" onclick="editCmd(\'strikeThrough\')"><s>S</s></button>'
    +'<button type="button" onclick="editSize(1)">A+</button><button type="button" onclick="editSize(-1)">A-</button>'
-   +'<label style="font-size:12px">${{ps:"رنګ",fa:"رنگ",en:"Color"}[curLang]}<input type="color" onchange="editCmd(\'foreColor\',this.value)"></label>'
-   +'<label style="font-size:12px">${{ps:"نښه",fa:"نشانه",en:"Highlight"}[curLang]}<input type="color" value="#ffff00" onchange="editCmd(\'hiliteColor\',this.value)"></label>'
-   +'<label style="font-size:12px">${{ps:"شالید",fa:"پس‌زمینه",en:"Background"}[curLang]}<input type="color" onchange="if(selEl)selEl.style.background=this.value"></label>'
+   +'<label style="font-size:12px">'+({ps:"رنګ",fa:"رنگ",en:"Color"})[curLang]+'<input type="color" onchange="editCmd(\'foreColor\',this.value)"></label>'
+   +'<label style="font-size:12px">'+({ps:"نښه",fa:"نشانه",en:"Highlight"})[curLang]+'<input type="color" value="#ffff00" onchange="editCmd(\'hiliteColor\',this.value)"></label>'
+   +'<label style="font-size:12px">'+({ps:"شالید",fa:"پس‌زمینه",en:"Background"})[curLang]+'<input type="color" onchange="if(selEl)selEl.style.background=this.value"></label>'
    +'<button type="button" onclick="editCmd(\'justifyLeft\')">⬅</button><button type="button" onclick="editCmd(\'justifyCenter\')">↔</button><button type="button" onclick="editCmd(\'justifyRight\')">➡</button><button type="button" onclick="editCmd(\'justifyFull\')">☰</button>'
-   +'<button type="button" onclick="editCmd(\'insertUnorderedList\')">• ${{ps:"لېست",fa:"لیست",en:"List"}[curLang]}</button><button type="button" onclick="editCmd(\'insertOrderedList\')">1. ${{ps:"لېست",fa:"لیست",en:"List"}[curLang]}</button>'
-   +'<select onchange="if(selEl)selEl.style.lineHeight=this.value"><option value="1.2">${{ps:"کرښه",fa:"خط",en:"Line"}[curLang]} 1.2</option><option value="1.5" selected>${{ps:"کرښه",fa:"خط",en:"Line"}[curLang]} 1.5</option><option value="2">${{ps:"کرښه",fa:"خط",en:"Line"}[curLang]} 2</option></select>'
-   +'<button type="button" onclick="if(selEl)selEl.style.borderRadius=(parseInt(selEl.style.borderRadius)||0)+6+\'px\'">⬜ ${{ps:"ګرد",fa:"گرد",en:"Round"}[curLang]}</button>'
-   +'<button type="button" onclick="if(selEl){const c=selEl.cloneNode(true);selEl.after(c)}">⧉ ${{ps:"کاپي",fa:"کاپی",en:"Copy"}[curLang]}</button>'
-   +'<button type="button" onclick="if(selEl)selEl.remove()">🗑 ${{ps:"ړنګ",fa:"حذف",en:"Delete"}[curLang]}</button>'
-   +'<button type="button" onclick="editCmd(\'removeFormat\')">🧹 ${{ps:"پاک",fa:"پاک",en:"Clear"}[curLang]}</button>'
+   +'<button type="button" onclick="editCmd(\'insertUnorderedList\')">• '+({ps:"لېست",fa:"لیست",en:"List"})[curLang]+'</button><button type="button" onclick="editCmd(\'insertOrderedList\')">1. '+({ps:"لېست",fa:"لیست",en:"List"})[curLang]+'</button>'
+   +'<select onchange="if(selEl)selEl.style.lineHeight=this.value"><option value="1.2">'+({ps:"کرښه",fa:"خط",en:"Line"})[curLang]+' 1.2</option><option value="1.5" selected>'+({ps:"کرښه",fa:"خط",en:"Line"})[curLang]+' 1.5</option><option value="2">'+({ps:"کرښه",fa:"خط",en:"Line"})[curLang]+' 2</option></select>'
+   +'<button type="button" onclick="if(selEl)selEl.style.borderRadius=(parseInt(selEl.style.borderRadius)||0)+6+\'px\'">⬜ '+({ps:"ګرد",fa:"گرد",en:"Round"})[curLang]+'</button>'
+   +'<button type="button" onclick="if(selEl){const c=selEl.cloneNode(true);selEl.after(c)}">⧉ '+({ps:"کاپي",fa:"کاپی",en:"Copy"})[curLang]+'</button>'
+   +'<button type="button" onclick="if(selEl)selEl.remove()">🗑 '+({ps:"ړنګ",fa:"حذف",en:"Delete"})[curLang]+'</button>'
+   +'<button type="button" onclick="editCmd(\'removeFormat\')">🧹 '+({ps:"پاک",fa:"پاک",en:"Clear"})[curLang]+'</button>'
    +'<button type="button" onclick="editCmd(\'undo\')">↩</button><button type="button" onclick="editCmd(\'redo\')">↪</button>';
   tb.querySelectorAll("button").forEach(b=>b.style.cssText="border:0;background:#eef2f8;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer");
 }
@@ -1338,7 +1338,7 @@ async function loadJobs(){
           <b style="font-size:15px;line-height:1.35;cursor:pointer;flex:1" onclick="openJob(latestJobs[${i}].link)">${title}</b>${badge}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin:9px 0">${chip("🏢 "+org)}${chip(j.date?"📅 "+j.date:"")}</div>
-        <button onclick="applyNow(${i})" style="background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13px">${{ps:"اوس اپلای کړه ←",fa:"حالا درخواست بده ←",en:"Apply Now →"}[curLang]}</button>
+        <button onclick="applyNow(${i})" style="background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13px">'+({ps:"اوس اپلای کړه ←",fa:"حالا درخواست بده ←",en:"Apply Now →"})[curLang]+'</button>
       </div>`;}).join("");
   }catch(e){}
 }
@@ -1466,7 +1466,7 @@ const FAQ=[
  [["سلام","hello","hi"],"سلام! زه د Easyjoob مرستیال یم. د CV، قیمت، تادیې یا ثبت نام په اړه پوښتنه وکړه."],
 ];
 function viewSample(n){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:90;background:rgba(4,10,24,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px";
- d.innerHTML='<div oncontextmenu="return false" style="width:min(92vw,420px);aspect-ratio:0.71;border-radius:16px;background:url(design'+[1,2,5,6][n-1]+'.jpg) center/cover;box-shadow:0 24px 60px rgba(0,0,0,.7);-webkit-touch-callout:none;user-select:none"></div><button style="margin-top:16px;background:#f58c20;color:#fff;border:0;border-radius:99px;padding:12px 34px;font-size:16px;font-weight:800">${{ps:"✕ بند کړه",fa:"✕ ببند",en:"✕ Close"}[curLang]}</button>';
+ d.innerHTML='<div oncontextmenu="return false" style="width:min(92vw,420px);aspect-ratio:0.71;border-radius:16px;background:url(design'+[1,2,5,6][n-1]+'.jpg) center/cover;box-shadow:0 24px 60px rgba(0,0,0,.7);-webkit-touch-callout:none;user-select:none"></div><button style="margin-top:16px;background:#f58c20;color:#fff;border:0;border-radius:99px;padding:12px 34px;font-size:16px;font-weight:800">'+({ps:"✕ بند کړه",fa:"✕ ببند",en:"✕ Close"})[curLang]+'</button>';
  d.onclick=function(){d.remove()};document.body.appendChild(d);}
 function toggleAsk(){const p=document.getElementById("askai-panel");const open=p.style.display==="none";p.style.display=open?"flex":"none";document.getElementById("askai-btn").style.display=open?"none":"";
  if(open&&!document.getElementById("askai-msgs").innerHTML)askSay("سلام! 🤖 پوښتنه لرئ؟ د CV، قیمت یا تادیې په اړه وپوښتئ.",false);}
