@@ -416,6 +416,13 @@ function showHelp(){ setNav(false);
   window.scrollTo(0,0);
 }
 
+
+function speakWelcome(){
+  const W={ps:"ښه راغلاست! Easyjoob ته ښه راغلاست. دلته معیاري CV جوړولی شئ او هره ورځ نوې دندې لیدلی شئ.",
+  fa:"خوش آمدید! به Easyjoob خوش آمدید. اینجا CV استندرد ساخته می‌توانید و هر روز وظیفه‌های تازه را دیده می‌توانید.",
+  en:"Welcome! Welcome to Easyjoob. Here you can make a standard CV and see new jobs every day."}[curLang];
+  try{const u=new SpeechSynthesisUtterance(W);u.lang={ps:"ps-AF",fa:"fa-AF",en:"en-US"}[curLang];u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
 function showWelcome(){
   if(localStorage.getItem("easyjoob_welcomed"))return;
   const W={ps:["ښه راغلاست! 👋","Easyjoob ته ښه راغلاست","دلته په اسانه معیاري CV او کاور لېټر جوړولی شئ، هره ورځ نوې دندې لیدلی شئ او د دندې لپاره اپلای کولی شئ.","📄 CV جوړ کړئ — بوټ یا انساني همکار","💼 هره ورځ نوې دندې","🎁 ۳۰ ملګري راولئ، CV وړیا","پیل وکړئ ➡"],
@@ -425,13 +432,19 @@ function showWelcome(){
   d.style.cssText="position:fixed;inset:0;z-index:200;background:rgba(5,15,35,.82);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)";
   d.innerHTML=`<div style="background:linear-gradient(165deg,#123a7d,#0d2148);border:1px solid rgba(245,140,32,.55);border-radius:28px;padding:28px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:welIn .5s ease">
    <style>@keyframes welIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}</style>
-   <img src="logo.jpg" style="width:104px;height:104px;border-radius:50%;border:4px solid #f58c20;box-shadow:0 12px 32px rgba(245,140,32,.5)">
+   <div style="position:relative;display:inline-block">
+    <img src="logo.jpg" style="width:104px;height:104px;border-radius:50%;border:4px solid #f58c20;box-shadow:0 12px 32px rgba(245,140,32,.5);animation:logoTalk 1.1s ease-in-out infinite">
+    <style>@keyframes logoTalk{0%,100%{transform:scale(1)}50%{transform:scale(1.05) rotate(-1.5deg)}}
+    @keyframes bubblePop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}</style>
+    <div id="welcome-bubble" style="position:absolute;top:-14px;inset-inline-end:-58px;background:#fff;color:#123a7d;font-weight:900;font-size:14px;border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(0,0,0,.4);animation:bubblePop .45s .35s both;white-space:nowrap">${W[0]}</div>
+   </div>
+   <button onclick="speakWelcome()" style="display:block;margin:12px auto 0;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:9px 18px;font-weight:800;cursor:pointer">${{ps:"🔊 واورئ",fa:"🔊 بشنوید",en:"🔊 Listen"}[curLang]}</button>
    <h2 style="margin:14px 0 4px;font-size:24px">${W[0]}</h2>
    <div style="color:#ffb03d;font-weight:800;margin-bottom:10px">${W[1]}</div>
    <p style="line-height:1.9;color:#dbe7fa;font-size:15px;margin:0 0 14px">${W[2]}</p>
    <div style="text-align:start;line-height:2.1;font-size:15px;background:rgba(255,255,255,.07);border-radius:16px;padding:10px 16px;margin-bottom:18px">${W[3]}<br>${W[4]}<br>${W[5]}</div>
    <button onclick="localStorage.setItem('easyjoob_welcomed','1');document.getElementById('welcome-overlay').remove()" style="width:100%;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(245,140,32,.5)">${W[6]}</button></div>`;
-  document.body.appendChild(d);
+  document.body.appendChild(d); setTimeout(speakWelcome,600);
 }
 function showHome(){ setNav(true);
   clearInterval(stPoll); clearInterval(stTick);
