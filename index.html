@@ -783,14 +783,21 @@ function ctxToolbar(el){
   const tb=document.getElementById("edit-toolbar"); if(!tb)return;
   const isText=el&&el.textContent&&el.textContent.trim()&&el.children.length<3;
   tb.innerHTML='<span style="font-weight:800;padding:8px">'+(isText?"✏️ لیکنه":"🎨 ډیزاین")+'</span>'
-   +'<button type="button" onclick="editCmd(\'bold\')"><b>B</b></button><button type="button" onclick="editCmd(\'italic\')"><i>I</i></button>'
+   +'<select onchange="editCmd(\'fontName\',this.value)"><option>Arial</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option><option>Tahoma</option></select>'
+   +'<select onchange="if(selEl)selEl.style.fontSize=this.value"><option>11px</option><option>12px</option><option selected>13px</option><option>14px</option><option>16px</option><option>18px</option><option>20px</option><option>24px</option><option>28px</option></select>'
+   +'<button type="button" onclick="editCmd(\'bold\')"><b>B</b></button><button type="button" onclick="editCmd(\'italic\')"><i>I</i></button><button type="button" onclick="editCmd(\'underline\')"><u>U</u></button><button type="button" onclick="editCmd(\'strikeThrough\')"><s>S</s></button>'
    +'<button type="button" onclick="editSize(1)">A+</button><button type="button" onclick="editSize(-1)">A-</button>'
    +'<label style="font-size:12px">رنګ<input type="color" onchange="editCmd(\'foreColor\',this.value)"></label>'
+   +'<label style="font-size:12px">نښه<input type="color" value="#ffff00" onchange="editCmd(\'hiliteColor\',this.value)"></label>'
    +'<label style="font-size:12px">شالید<input type="color" onchange="if(selEl)selEl.style.background=this.value"></label>'
+   +'<button type="button" onclick="editCmd(\'justifyLeft\')">⬅</button><button type="button" onclick="editCmd(\'justifyCenter\')">↔</button><button type="button" onclick="editCmd(\'justifyRight\')">➡</button><button type="button" onclick="editCmd(\'justifyFull\')">☰</button>'
+   +'<button type="button" onclick="editCmd(\'insertUnorderedList\')">• لېست</button><button type="button" onclick="editCmd(\'insertOrderedList\')">1. لېست</button>'
+   +'<select onchange="if(selEl)selEl.style.lineHeight=this.value"><option value="1.2">کرښه 1.2</option><option value="1.5" selected>کرښه 1.5</option><option value="2">کرښه 2</option></select>'
    +'<button type="button" onclick="if(selEl)selEl.style.borderRadius=(parseInt(selEl.style.borderRadius)||0)+6+\'px\'">⬜ ګرد</button>'
    +'<button type="button" onclick="if(selEl){const c=selEl.cloneNode(true);selEl.after(c)}">⧉ کاپي</button>'
    +'<button type="button" onclick="if(selEl)selEl.remove()">🗑 ړنګ</button>'
-   +'<button type="button" onclick="editCmd(\'undo\')">↩</button>';
+   +'<button type="button" onclick="editCmd(\'removeFormat\')">🧹 پاک</button>'
+   +'<button type="button" onclick="editCmd(\'undo\')">↩</button><button type="button" onclick="editCmd(\'redo\')">↪</button>';
   tb.querySelectorAll("button").forEach(b=>b.style.cssText="border:0;background:#eef2f8;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer");
 }
 function editCmd(cmd,val){document.execCommand(cmd,false,val||null);}
