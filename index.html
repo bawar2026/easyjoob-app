@@ -189,7 +189,7 @@
   <button class="back" id="backbtn" onclick="showHome()">⬅</button>
   <h2 id="form-title"></h2>
   <div class="note" id="form-note"></div>
-  <div id="step-bar" style="display:flex;gap:4px;margin:10px 0"></div>
+  <div id="step-bar" style="display:flex;gap:0;margin:14px 0 8px;align-items:flex-start"></div><div id="cv-score" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 14px;margin:8px 0"></div>
   <h3 id="step-title" style="margin:6px 2px"></h3>
   <div class="note" id="step-tip"></div>
   <div id="fields"></div>
@@ -563,8 +563,13 @@ function showStep(){
   const st=STEP_T[curLang];
   document.querySelectorAll("#fields .field").forEach(el=>{
     el.style.display = (+el.dataset.step===curStep) ? "" : "none";});
-  document.getElementById("step-bar").innerHTML=st.names.map((n,i)=>
-    `<button type="button" onclick="goStep(${i+1})" style="flex:1;border:0;border-radius:99px;padding:7px 2px;font-size:11px;font-weight:800;cursor:pointer;background:${i+1===curStep?"#f58c20":(i+1<curStep?"#1d9e62":"rgba(255,255,255,.16)")};color:#fff">${i+1}. ${n}</button>`).join("");
+  document.getElementById("step-bar").innerHTML=st.names.map((n,i)=>{
+    const done=i+1<curStep,cur=i+1===curStep;
+    return `<div style="flex:1;text-align:center;position:relative">
+      ${i>0?`<div style="position:absolute;top:17px;inset-inline-start:-50%;width:100%;height:3px;border-radius:99px;background:${done||cur?"#1d9e62":"rgba(255,255,255,.18)"}"></div>`:""}
+      <button type="button" onclick="goStep(${i+1})" style="position:relative;z-index:1;width:36px;height:36px;border-radius:50%;border:${cur?"3px solid #ffb03d":"2px solid rgba(255,255,255,.35)"};font-size:14px;font-weight:900;cursor:pointer;color:#fff;background:${cur?"linear-gradient(145deg,#f58c20,#ffb03d)":(done?"#1d9e62":"rgba(255,255,255,.14)")};box-shadow:${cur?"0 6px 18px rgba(245,140,32,.55)":"none"};transition:all .35s">${done?"✓":i+1}</button>
+      <div style="font-size:10.5px;font-weight:${cur?900:600};color:${cur?"#ffb03d":(done?"#7be3b0":"#b9cbe8")};margin-top:4px;line-height:1.25">${n}</div></div>`;}).join("");
+  updateScore();
   document.getElementById("step-title").textContent=(curStep)+"/"+st.names.length+" — "+st.names[curStep-1];
   document.getElementById("step-tip").textContent="💡 "+st.tips[curStep-1];
   const prev=document.getElementById("step-prev"),next=document.getElementById("step-next");
@@ -574,6 +579,22 @@ function showStep(){
   document.getElementById("design-btns").style.display=curStep===st.names.length?"":"none";
   document.getElementById("submitbtn").style.display=curStep===st.names.length?"":"none";
 }
+
+function updateScore(){
+  const el=document.getElementById("cv-score"); if(!el)return;
+  const req=["full_name","phone","province","education","experience","skills","languages","computer","target_job"];
+  const opt=["email","father_name","dob","address","school","university","faculty","grad_year","work_detail","achievements","summary","letter_org","letter_position","letter_why"];
+  const v=k=>{const e=document.getElementById("f-"+k);return e?e.value.trim():"";};
+  let got=req.filter(k=>v(k)).length*7 + opt.filter(k=>v(k)).length*2.5;
+  if(document.getElementById("f-photo_data")&&document.getElementById("f-photo_data").value)got+=2;
+  const pct=Math.min(100,Math.round(got));
+  const L={ps:["ستاسو CV بشپړتیا او معیاري کچه","پیل","ښه روان یاست","ډېر ښه","مسلکي او معیاري 🎉"],fa:["کامل بودن و سطح استندرد CV شما","آغاز","خوب پیش می‌روید","بسیار خوب","حرفه‌ای و استندرد 🎉"],en:["Your CV completeness & standard level","Getting started","Good progress","Very good","Professional & standard 🎉"]}[curLang];
+  const msg=pct<35?L[1]:pct<65?L[2]:pct<90?L[3]:L[4];
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13.5px">📊 ${L[0]}</b><b style="font-size:20px;color:${pct>=90?"#7be3b0":"#ffb03d"}">${pct}%</b></div>
+  <div style="height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:7px 0 5px"><div style="height:100%;width:${pct}%;border-radius:99px;background:linear-gradient(90deg,#f58c20,#1d9e62);transition:width .6s"></div></div>
+  <div style="font-size:12.5px;color:#cfe0f7">${msg}</div>`;
+}
+document.addEventListener("input",e=>{if(e.target&&e.target.id&&e.target.id.startsWith("f-"))updateScore();});
 function goStep(n){
   document.getElementById("err").textContent="";
   curStep=Math.max(1,Math.min(STEP_T[curLang].names.length,n));
