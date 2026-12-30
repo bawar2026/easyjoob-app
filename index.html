@@ -747,7 +747,7 @@ function updatePreview(){
   const letter=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;line-height:1.5;text-align:justify;text-justify:inter-word;hyphens:auto">
     <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:20px;font-weight:800;color:${c}">${name}</div><div style="font-size:12px;color:#444">${esc(contact)}</div></div>
     <p style="margin-top:16px">To: <b>${esc(g("letter_org")||"Organization")}</b></p>
-    <p>Subject: Application for <b>${esc(g("letter_position")||g("target_job")||"the position")}</b></p>
+    <p>Subject: Application for&nbsp;<b>${esc(g("letter_position")||g("target_job")||"the position")}</b></p>
     <p style="margin-top:14px">Dear Hiring Manager,</p>
     <p style="margin-top:8px">I am writing to apply for the position of <b>${esc(g("letter_position")||g("target_job")||"—")}</b> at <b>${esc(g("letter_org")||"your organization")}</b>.</p>
     ${g("letter_why")?`<p style="margin-top:8px;white-space:pre-line">${esc(g("letter_why"))}</p>`:`<p style="margin-top:8px;color:#94a3b8">Why you are suitable for this job will appear here…</p>`}
@@ -1132,7 +1132,7 @@ function showOrdersList(){
   document.getElementById("st-note").textContent=orders.length?"":no;
   document.getElementById("st-files").innerHTML=orders.slice(0,3).map((o,i)=>
     `<button class="card" style="width:100%" onclick="showStatus('${o.id}')">
-       <span class="icon">🧾</span><span><b>${ui.stTitle} ${i+1}${o.name?" — "+o.name.replace(/[<>&"]/g,""):""}</b><small>${o.date?new Date(o.date).toLocaleDateString():""}</small></span>
+       <span class="icon">🧾</span><span><b>${ui.stTitle} ${i+1}${o.name?" — "+o.name.replace(/[<>&"]/g,""):""}</b><small>${o.date?new Date(o.date).toLocaleDateString():""} · ${o.id}</small></span>
        <span class="price">›</span></button>`).join("");
   document.getElementById("st-home").textContent=ui.home;
   document.getElementById("edit-btn").style.display="none";
@@ -1255,14 +1255,14 @@ async function checkStatus(){
       document.getElementById("st-note").after(a);
     }
     document.getElementById("st-wait").style.display = (["payment_review","form_received","need_more"].includes(data.status) || (data.status==="approved" && data.tier && data.tier.startsWith("human"))) ? "" : "none";
-    const stage = STAGE[data.status] ?? 1;
+    let stage = STAGE[data.status] ?? 1; if(data.status==="approved"&&!(data.tier&&data.tier.startsWith("human")))stage=4;
     document.getElementById("st-bar").style.width = (stage/4*100) + "%";
     document.getElementById("st-steps").innerHTML = ui.steps.map((label,i) =>
       `<div style="opacity:${i < stage ? 1 : .45}">${i < stage ? "✅" : "⬜"} ${label}</div>`).join("");
     tickTimer();
     orderApproved=(data.status==="approved"||data.status==="delivered");
     const files = data.files || [];
-    if (data.status === "rejected" || (data.status === "delivered" && files.length)) {
+    if (data.status === "rejected" || data.status==="delivered" || (data.status==="approved"&&!(data.tier&&data.tier.startsWith("human")))) {
       clearInterval(stPoll);
       document.getElementById("st-timer").textContent = "";
     }
@@ -1271,13 +1271,14 @@ async function checkStatus(){
       const dl = {ps:{h:"⬇️ ستاسو CV ډاونلوډ کړئ",word:"⬇️ Word ډاونلوډ",pdf:"⬇️ PDF ډاونلوډ",wait:"⏳ لږ انتظار وکړئ، CV مو تیارېږي. چې چمتو شي، همدلته لاندې به ډاونلوډ تڼۍ فعاله شي."},
                   fa:{h:"⬇️ CV خود را دانلود کنید",word:"⬇️ دانلود Word",pdf:"⬇️ دانلود PDF",wait:"⬇️ بدون تأخیر دانلود کنید — اگر دکمه هنوز فعال نیست، لحظه‌ای بعد خودکار فعال می‌شود."},
                   en:{h:"⬇️ Download your CV",word:"⬇️ Download Word",pdf:"⬇️ Download PDF",wait:"⬇️ Download with no delay — if a button is not active yet, it will activate automatically in a moment."}}[curLang];
-      const btn = (type,label) => files.includes(type)
+      const hasSnap=!!(function(){try{return localStorage.getItem("easyjoob_cv_"+orderId)}catch(e){return ""}})();
+      const btn = (type,label) => (files.includes(type)||hasSnap)
         ? `<button class="card hot" style="width:100%" onclick="downloadFile('${type}')"><span class="icon">📄</span><span><b>${label}</b></span><span class="price">⬇</span></button>`
         : `<button class="card" style="width:100%;opacity:.55" disabled><span class="icon">⏳</span><span><b>${label}</b></span></button>`;
       document.getElementById("st-files").innerHTML =
         `<div style="font-weight:800;font-size:17px;margin:16px 0 8px">${dl.h}</div>` +
         btn("docx",dl.word) + btn("pdf",dl.pdf) +
-        (files.length >= 2 ? "" : `<div class="note">${dl.wait}</div>`);
+        (files.length >= 2||hasSnap ? "" : `<div class="note">${dl.wait}</div>`);
     } else {
       document.getElementById("st-files").innerHTML = files.map(type =>
         `<button class="card hot" onclick="downloadFile('${type}')">
@@ -1350,8 +1351,8 @@ function render(lang){
        <span class="price">›</span></button>`;
 }
 document.querySelectorAll(".langs button").forEach(b =>
-  b.onclick = () => render(b.dataset.lang));
-const startLang = new URLSearchParams(location.search).get("lang");
+  b.onclick = () => {try{localStorage.setItem("easyjoob_lang",b.dataset.lang)}catch(e){} render(b.dataset.lang)});
+const startLang = new URLSearchParams(location.search).get("lang") || (function(){try{return localStorage.getItem("easyjoob_lang")}catch(e){return null}})();
 let freeTier = "", freeLink = "";
 const FREE_T = {
  ps:{t:"🎁 وړیا CV",n:"لومړی په خپل لینک کسان راولئ چې چینل سبسکرایب کړي. شمېر چې پوره شي، فورمه به خلاصه شي.",s:"📤 لینک شریک کړئ",c:"🔢 شمېر وګورئ",cnt:"ستاسو شمېر",need:"پکار دي",left:"نور پاتې دي",wait:"لینک جوړېږي، لږ انتظار وکړئ او بیا شمېر وګورئ."},
