@@ -777,15 +777,24 @@ function updatePreview(){
    (page3?lockBtn("p3")+`<div id="pv-p3">${page3}</div>`:"")+restoreBtn+
    `<div style="text-align:center;background:#0b1e42;color:#ffb03d;font-weight:800;font-size:13px;padding:10px">${STEP_T[curLang].lock}</div>`;
 }
+function editCmd(cmd,val){document.execCommand(cmd,false,val||null);}
+function editSize(d){const sel=window.getSelection();if(!sel.rangeCount)return;const n=sel.anchorNode.parentElement;if(!n)return;const cur=parseFloat(getComputedStyle(n).fontSize)||13;n.style.fontSize=Math.max(9,Math.min(32,cur+d))+"px";}
 function togglePageLock(id,btn){
   const el=document.getElementById("pv-"+id); if(!el)return;
   const open=el.getAttribute("contenteditable")==="true";
-  if(open){el.setAttribute("contenteditable","false");el.style.outline="";btn.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";}
+  if(open){el.setAttribute("contenteditable","false");el.style.outline="";btn.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";const tb=document.getElementById("edit-toolbar");if(tb)tb.remove();}
   else{
     ["letter","cv","p3"].forEach(x=>{const o=document.getElementById("pv-"+x);const b=document.getElementById("lock-"+x);
       if(o&&x!==id){o.setAttribute("contenteditable","false");o.style.outline="";if(b)b.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";}});
     el.setAttribute("contenteditable","true");el.style.outline="3px dashed #f58c20";el.focus();
     btn.textContent="🔓 خلاص دی — اوس هر ځای کلیک او اېډېټ وکړه، بیا قلف کړه";
+    if(!document.getElementById("edit-toolbar")){
+      const tb=document.createElement("div");tb.id="edit-toolbar";
+      tb.style.cssText="display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:8px;border-radius:12px;margin:6px 0;box-shadow:0 4px 14px rgba(0,0,0,.2)";
+      tb.innerHTML='<button type="button" onclick="editCmd(\'bold\')"><b>B</b></button><button type="button" onclick="editCmd(\'italic\')"><i>I</i></button><button type="button" onclick="editCmd(\'underline\')"><u>U</u></button><button type="button" onclick="editSize(1)">A+</button><button type="button" onclick="editSize(-1)">A-</button><input type="color" onchange="editCmd(\'foreColor\',this.value)" style="width:38px;height:32px;border:0;background:none"><button type="button" onclick="editCmd(\'justifyLeft\')">⬅</button><button type="button" onclick="editCmd(\'justifyCenter\')">↔</button><button type="button" onclick="editCmd(\'justifyRight\')">➡</button><button type="button" onclick="editCmd(\'undo\')">↩</button>';
+      tb.querySelectorAll("button").forEach(b=>b.style.cssText="border:0;background:#eef2f8;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer");
+      btn.parentElement.after(tb);
+    }
   }
 }
 function syncPhotoThumb(){
