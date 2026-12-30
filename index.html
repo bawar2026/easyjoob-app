@@ -58,7 +58,9 @@
   .field label{display:block;font-size:15.5px;font-weight:700;margin-bottom:6px}
   .field input,.field textarea,.field select{width:100%;padding:13px 14px;border-radius:14px;border:none;
     font-size:16px;font-family:inherit;background:#fff;color:#12264d}
-  .field textarea{min-height:74px;resize:vertical}
+  .field textarea{min-height:86px;resize:vertical;direction:ltr;text-align:left;line-height:1.65;padding:15px 16px}
+  .wf-resp{direction:ltr;text-align:left;line-height:1.65;padding:13px 14px}
+  .field-help{font-size:13px;line-height:1.7;color:#cfe0f7;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;margin:0 0 8px}
   .submit{width:100%;background:#f58c20;color:#fff;border:none;padding:17px;border-radius:16px;
     font-size:19px;font-weight:800;cursor:pointer;margin-top:6px}
   .submit:active{transform:scale(.98)}
@@ -497,17 +499,17 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
     apply_docs:["Tazkira","Diploma","Transcript","CV","Photo","Certificates"]};
   const PLACEHOLDER = {
     summary:{ps:"✨ لاندې تڼۍ ووهئ، لنډیز به اتومات جوړ شي — یا خپله په ۲-۴ جملو کې ولیکئ...",fa:"✨ دکمه پایین را بزنید، خلاصه اتومات ساخته می‌شود — یا خودتان در ۲-۴ جمله بنویسید...",en:"✨ Tap the button below to auto-write the summary, or write 2-4 sentences..."},
-    letter_why:{ps:"✨ پورته تڼۍ ووهئ، کاور لېټر به اتومات جوړ شي — یا خپله ولیکئ...",fa:"✨ دکمه بالا را بزنید، کاور لتر اتومات ساخته می‌شود — یا خودتان بنویسید...",en:"✨ Tap the button above to auto-write the cover letter, or write your own..."}};
+    letter_why:{ps:"✨ پورته تڼۍ ووهئ، کاور لېټر به اتومات جوړ شي — یا خپله ولیکئ...",fa:"✨ دکمه بالا را بزنید، کاور لتر اتومات ساخته می‌شود — یا خودتان بنویسید...",en:"✨ Tap the button above to auto-write the cover letter, or write your own..."},
+    letter_strengths:{ps:"✨ اتومات تڼۍ به یې ډک کړي — یا خپله ولیکئ...",fa:"✨ دکمه اتومات پرش می‌کند — یا خودتان بنویسید...",en:"✨ The auto button fills this — or write your own..."},
+    letter_closing:{ps:"✨ اتومات تڼۍ به یې ډک کړي — یا خپله ولیکئ...",fa:"✨ دکمه اتومات پرش می‌کند — یا خودتان بنویسید...",en:"✨ The auto button fills this — or write your own..."}};
   document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
     if (CHOICES[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
       <datalist id="dl-${key}">${CHOICES[key].filter(Boolean).map(v=>`<option value="${v}">`).join("")}</datalist></div>`;
     if (CHIPS[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="text">
-      <div id="chips-${key}" class="helper-chips" style="display:none">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div></div>`;
-    if (type === "select") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
-      <select id="f-${key}"><option value="">${ui.design0}</option>
-      ${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n=>`<option value="${n}">${ui.sample} ${n}</option>`).join("")}</select></div>`;
+      <div id="chips-${key}" class="job-chips" style="display:flex;flex-wrap:wrap;gap:2px;margin-top:8px">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div></div>`;
+    if (type === "select") return `<input type="hidden" id="f-${key}" value="4">`;
     const chips = HELPER[key] ? `<div class="helper-chips" style="display:none">${HELPER[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addHelper('f-${key}','${v}')">${v}</button>`).join("")}</div>` : "";
     const ph = PLACEHOLDER[key] ? ` placeholder="${PLACEHOLDER[key][curLang]}"` : "";
     if (type === "textarea") return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
@@ -515,6 +517,21 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
     return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="${type}"${ph}${type==="date"?' dir="ltr" onclick="try{this.showPicker()}catch(e){}"':""}>${chips}</div>`;
   }).join("");
+  const FIELD_HELP={
+   experience:{ps:"ℹ️ دا لنډه کرښه ده: یوازې دنده، اداره او څو کاله ولیکئ. تفصیل یې لاندې په جلا بکس کې راځي.",fa:"ℹ️ این خط کوتاه است: فقط وظیفه، اداره و چند سال را بنویسید. جزئیات پایین در بکس جدا می‌آید.",en:"ℹ️ Short line only: job, organization and years. Details go in the separate box below."},
+   work_detail:{ps:"ℹ️ دا تفصیل دی: هره پخوانۍ وظیفه جلا بکس کې ولیکئ — اداره، دنده، نېټې او مسؤلیتونه. که تجربه نه لرئ، بکس تش پرېږدئ.",fa:"ℹ️ این جزئیات است: هر وظیفه قبلی را در بکس جدا بنویسید — اداره، وظیفه، تاریخ و مسئولیت‌ها. اگر تجربه ندارید، بکس را خالی بگذارید.",en:"ℹ️ This is the detail: each past job in its own box — organization, title, dates, responsibilities. No experience? Leave the box empty."},
+   education:{ps:"ℹ️ دا اصلي کرښه ده چې په CV کې ښکاري: درجه، څانګه، پوهنتون/ښوونځی او کال په یوه کرښه کې ولیکئ.",fa:"ℹ️ این خط اصلی است که در CV دیده می‌شود: درجه، رشته، پوهنتون/مکتب و سال را در یک خط بنویسید.",en:"ℹ️ Main line shown on the CV: degree, field, university/school and year in one line."},
+   school:{ps:"ℹ️ اختیاري تفصیل: یوازې که غواړئ ښوونځی هم په CV کې ښکاره شي.",fa:"ℹ️ جزئیات اختیاری: فقط اگر می‌خواهید مکتب هم در CV دیده شود.",en:"ℹ️ Optional detail: only if you also want your school shown on the CV."},
+   university:{ps:"ℹ️ اختیاري تفصیل: که پوهنتون مو لوستی وي نوم یې ولیکئ، که نه یې تش پرېږدئ.",fa:"ℹ️ جزئیات اختیاری: اگر پوهنتون خوانده‌اید نامش را بنویسید، اگر نه خالی بگذارید.",en:"ℹ️ Optional detail: university name if you attended one, otherwise leave empty."},
+   faculty:{ps:"ℹ️ اختیاري: پوهنځی او څانګه، که وي.",fa:"ℹ️ اختیاری: پوهنځی و رشته، اگر باشد.",en:"ℹ️ Optional: faculty and field, if any."},
+   grad_year:{ps:"ℹ️ اختیاري: د فراغت کال، لکه 2022.",fa:"ℹ️ اختیاری: سال فراغت، مثل 2022.",en:"ℹ️ Optional: graduation year, e.g. 2022."},
+   skills:{ps:"ℹ️ یوازې هغه مهارتونه وټاکئ چې رښتیا یې لرئ — لاندې تڼۍ ووهئ یا خپله ولیکئ.",fa:"ℹ️ فقط مهارت‌هایی را انتخاب کنید که واقعاً دارید — دکمه‌های پایین را بزنید یا خودتان بنویسید.",en:"ℹ️ Pick only skills you truly have — tap a chip below or type your own."},
+   languages:{ps:"ℹ️ یوازې هغه ژبې وټاکئ چې رښتیا پرې پوهېږئ.",fa:"ℹ️ فقط زبان‌هایی را انتخاب کنید که واقعاً بلد هستید.",en:"ℹ️ Pick only languages you truly know."},
+   computer:{ps:"ℹ️ یوازې هغه پروګرامونه وټاکئ چې رښتیا یې کارولی شئ. که نشته ولیکئ: نشته.",fa:"ℹ️ فقط پروگرام‌هایی را انتخاب کنید که واقعاً کار کرده می‌توانید. اگر نیست بنویسید: ندارم.",en:"ℹ️ Pick only programs you can truly use. If none, write: none."}};
+  Object.keys(FIELD_HELP).forEach(k=>{const el=document.getElementById("f-"+k);if(!el)return;
+    const lab=el.closest(".field")&&el.closest(".field").querySelector("label");if(!lab)return;
+    const d=document.createElement("div");d.className="field-help";d.textContent=FIELD_HELP[k][curLang];
+    lab.insertAdjacentElement("afterend",d);});
   // AI auto-write buttons (bot/free builder only; human never reaches openForm form)
   const AI_T={ps:{sum:"✨ اتومات شکل لنډیز جوړول",let:"✨ اتومات شکل کاور لېټر جوړول",note:"ستاسو له ډکو معلوماتو به اتومات جوړ شي. وروسته یې خپله بدلولی شئ."},
               fa:{sum:"✨ ساختن خلاصه به شکل اتومات",let:"✨ ساختن کاور لتر به شکل اتومات",note:"از معلومات پرشده شما اتومات ساخته می‌شود. بعداً خودتان تغییر داده می‌توانید."},
@@ -614,11 +631,9 @@ function showStep(){
 
 function updateScore(){
   const el=document.getElementById("cv-score"); if(!el)return;
-  const req=["full_name","phone","province","education","experience","skills","languages","computer","target_job"];
-  const opt=["email","father_name","dob","address","school","university","faculty","grad_year","work_detail","achievements","summary","letter_org","letter_position","letter_why"];
   const v=k=>{const e=document.getElementById("f-"+k);return e?e.value.trim():"";};
-  let got=req.filter(k=>v(k)).length*7 + opt.filter(k=>v(k)).length*2.5;
-  if(document.getElementById("f-photo_data")&&document.getElementById("f-photo_data").value)got+=2;
+  const core=["full_name","phone","province","target_job","education","experience","skills","languages","computer"];
+  let got=core.filter(k=>v(k)).length*8 + (v("summary")?10:0) + (v("letter_why")?8:0) + (v("letter_org")?5:0) + (v("letter_position")?5:0);
   const pct=Math.min(100,Math.round(got));
   const L={ps:["ستاسو CV بشپړتیا او معیاري کچه","پیل","ښه روان یاست","ډېر ښه","مسلکي او معیاري 🎉"],fa:["کامل بودن و سطح استندرد CV شما","آغاز","خوب پیش می‌روید","بسیار خوب","حرفه‌ای و استندرد 🎉"],en:["Your CV completeness & standard level","Getting started","Good progress","Very good","Professional & standard 🎉"]}[curLang];
   const msg=pct<35?L[1]:pct<65?L[2]:pct<90?L[3]:L[4];
@@ -630,8 +645,6 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id&&e.target.id.star
 function goStep(n){
   document.getElementById("err").textContent="";
   curStep=Math.max(1,Math.min(STEP_T[curLang].names.length,n));
-  if(curStep===5)autoFillSummary();
-  if(curStep===6)autoFillLetter();
   showStep(); updatePreview();
   document.getElementById("step-bar").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -662,8 +675,8 @@ function buildDesignBtns(){
   const st=STEP_T[curLang];
   const sel=parseInt((document.getElementById("f-design")||{}).value)||4;
   document.getElementById("design-btns").innerHTML=
-   `<div style="font-weight:800;margin:6px 0">${st.tpl} (16)</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">`+
-   TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"3px solid #f58c20":"2px solid rgba(255,255,255,.35)"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${tplThumb(t)}<span style="display:block;padding:5px 6px;font-size:10.5px;font-weight:800;line-height:1.25">${i+1}. ${t.n}${i+1===sel?" ✅":""}</span></button>`).join("")+
+   `<div style="font-weight:800;margin:6px 0">${st.tpl} (16)</div><div dir="ltr" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">`+
+   TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"3px solid #f58c20":"2px solid rgba(255,255,255,.35)"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${tplThumb(t)}<span style="display:block;padding:5px 6px;font-size:13.5px;font-weight:800;line-height:1.35;padding:8px">${i+1}. ${t.n}${i+1===sel?" ✅":""}</span></button>`).join("")+
    `</div>`+
    `<div style="font-weight:800;margin:12px 0 6px">${st.col}</div><div style="display:flex;gap:8px;flex-wrap:wrap">`+
    SWATCHES.map(c=>{const selC=((document.getElementById("f-design_color")||{}).value||"")===c;return `<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:42px;height:42px;border-radius:50%;border:${selC?"4px solid #ffb03d":"2px solid #fff"};box-shadow:${selC?"0 0 0 3px #fff,0 0 12px #ffb03d":"none"};background:${c};color:#fff;font-size:18px;font-weight:900;cursor:pointer">${selC?"✓":""}</button>`;}).join("")+
@@ -929,7 +942,6 @@ function updateJobChips(){
   ["skills","computer","languages"].forEach(k=>{
     const box=document.getElementById("chips-"+k); if(!box)return;
     box.innerHTML=sug[k].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${k}','${v}')">${v}</button>`).join("");
-    autoSet(document.getElementById("f-"+k),sug[k].join(", "));
   });
 }
 // Helper chips: only the focused/clicked field's chips show; all others stay hidden
@@ -1040,8 +1052,8 @@ function addWorkBlock(){
   d.className="wf-block"; d.style.cssText="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px;margin:8px 0";
   d.innerHTML=`<b style="font-size:14px">💼 ${L[6]} ${n}</b>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
-    <input class="wf-org" list="wf-orgs" placeholder="${L[0]}"><datalist id="wf-orgs"><option>NGO</option><option>Ministry</option><option>School</option><option>Hospital</option><option>Private Company</option></datalist>
-    <input class="wf-title" list="wf-titles" placeholder="${L[1]}"><datalist id="wf-titles"><option>Teacher</option><option>Officer</option><option>Assistant</option><option>Manager</option><option>Guard</option><option>Driver</option></datalist></div>
+    <label style="font-size:12.5px;font-weight:700">${L[0]}<input class="wf-org" list="wf-orgs" placeholder="${L[0]}" style="margin-top:4px"></label><datalist id="wf-orgs"><option>NGO</option><option>Ministry</option><option>School</option><option>Hospital</option><option>Private Company</option></datalist>
+    <label style="font-size:12.5px;font-weight:700">${L[1]}<input class="wf-title" list="wf-titles" placeholder="${L[1]}" style="margin-top:4px"></label><datalist id="wf-titles"><option>Teacher</option><option>Officer</option><option>Assistant</option><option>Manager</option><option>Guard</option><option>Driver</option></datalist></div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
     <label style="font-size:12.5px">${L[2]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-sm" style="flex:1">${wfMonths("01")}</select><select class="wf-sy" style="flex:1">${wfYears()}</select></div></label>
     <label style="font-size:12.5px">${L[3]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-em" style="flex:1">${wfMonths("12")}</select><select class="wf-ey" style="flex:1">${wfYears()}</select></div></label></div>
@@ -1103,7 +1115,7 @@ async function aiSummary(btn){
 async function aiLetter(btn){
   if(!fv("letter_position")&&fv("target_job"))setF("letter_position",fv("target_job"));
   aiBusy(btn,true);
-  const q="Write a cover letter body in English. Reply ONLY in this exact format:\nWHY: <2-3 sentences why suitable>\nSTRENGTHS: <2 sentences experience and skills>\nCLOSING: <1-2 polite closing sentences>\nUse ONLY these facts, invent nothing, no placeholders. Job: "
+  const q="Write a cover letter body in English. Reply ONLY in this exact format:\nWHY: <2-3 sentences why suitable>\nSTRENGTHS: <2 sentences experience and skills>\nCLOSING: <1-2 polite closing sentences>\nUse ONLY these facts, invent nothing, no placeholders. IMPORTANT: the Organization below is the TARGET employer the person is applying TO, NOT a previous employer. Never say the person worked at, has experience at, or was employed by that organization, unless the Experience fact itself says so. Job: "
     +(fv("letter_position")||fv("target_job")).slice(0,50)+". Organization: "+fv("letter_org").slice(0,50)
     +". Experience: "+fv("experience").slice(0,100)+". Education: "+fv("education").slice(0,70)
     +". Skills: "+fv("skills").slice(0,80)+".";
@@ -1113,7 +1125,10 @@ async function aiLetter(btn){
           ms=a.match(/STRENGTHS:\s*([\s\S]*?)(?=\n\s*CLOSING:|$)/i),
           mc=a.match(/CLOSING:\s*([\s\S]*)$/i);
     const t=letterTemplates();
-    setF("letter_why",(m&&m[1].trim())||a);
+    let whyTxt=(m&&m[1].trim())||a; const orgName=fv("letter_org");
+    if(orgName&&fv("experience").toLowerCase().indexOf(orgName.toLowerCase())<0){
+      whyTxt=whyTxt.replace(new RegExp("(experience|worked|working|employed|service) at "+orgName.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"$1");}
+    setF("letter_why",whyTxt);
     setF("letter_strengths",(ms&&ms[1].trim())||t.strengths);
     setF("letter_closing",(mc&&mc[1].trim())||t.closing);
     document.getElementById("err").textContent="";
@@ -1129,7 +1144,7 @@ async function aiLetter(btn){
 let pendingForm = null; let editingOrder="";
 function submitForm(){
   if(curTier.startsWith("human")){pendingForm={};showPay();return;}
-  autoFillSummary(); autoFillLetter(); updatePreview();
+  updatePreview();
   const ui = UI[curLang];
   const f = {};
   document.querySelectorAll("#fields [id^='f-']").forEach(el => {
