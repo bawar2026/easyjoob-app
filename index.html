@@ -777,6 +777,22 @@ function updatePreview(){
    (page3?lockBtn("p3")+`<div id="pv-p3">${page3}</div>`:"")+restoreBtn+
    `<div style="text-align:center;background:#0b1e42;color:#ffb03d;font-weight:800;font-size:13px;padding:10px">${STEP_T[curLang].lock}</div>`;
 }
+let selEl=null;
+function ctxToolbar(el){
+  selEl=el;
+  const tb=document.getElementById("edit-toolbar"); if(!tb)return;
+  const isText=el&&el.textContent&&el.textContent.trim()&&el.children.length<3;
+  tb.innerHTML='<span style="font-weight:800;padding:8px">'+(isText?"✏️ لیکنه":"🎨 ډیزاین")+'</span>'
+   +'<button type="button" onclick="editCmd(\'bold\')"><b>B</b></button><button type="button" onclick="editCmd(\'italic\')"><i>I</i></button>'
+   +'<button type="button" onclick="editSize(1)">A+</button><button type="button" onclick="editSize(-1)">A-</button>'
+   +'<label style="font-size:12px">رنګ<input type="color" onchange="editCmd(\'foreColor\',this.value)"></label>'
+   +'<label style="font-size:12px">شالید<input type="color" onchange="if(selEl)selEl.style.background=this.value"></label>'
+   +'<button type="button" onclick="if(selEl)selEl.style.borderRadius=(parseInt(selEl.style.borderRadius)||0)+6+\'px\'">⬜ ګرد</button>'
+   +'<button type="button" onclick="if(selEl){const c=selEl.cloneNode(true);selEl.after(c)}">⧉ کاپي</button>'
+   +'<button type="button" onclick="if(selEl)selEl.remove()">🗑 ړنګ</button>'
+   +'<button type="button" onclick="editCmd(\'undo\')">↩</button>';
+  tb.querySelectorAll("button").forEach(b=>b.style.cssText="border:0;background:#eef2f8;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer");
+}
 function editCmd(cmd,val){document.execCommand(cmd,false,val||null);}
 function editSize(d){const sel=window.getSelection();if(!sel.rangeCount)return;const n=sel.anchorNode.parentElement;if(!n)return;const cur=parseFloat(getComputedStyle(n).fontSize)||13;n.style.fontSize=Math.max(9,Math.min(32,cur+d))+"px";}
 function togglePageLock(id,btn){
@@ -786,7 +802,7 @@ function togglePageLock(id,btn){
   else{
     ["letter","cv","p3"].forEach(x=>{const o=document.getElementById("pv-"+x);const b=document.getElementById("lock-"+x);
       if(o&&x!==id){o.setAttribute("contenteditable","false");o.style.outline="";if(b)b.textContent="🔒 قلف دی — اېډېټ لپاره خلاص کړه";}});
-    el.setAttribute("contenteditable","true");el.style.outline="3px dashed #f58c20";el.focus();
+    el.setAttribute("contenteditable","true");el.style.outline="3px dashed #f58c20";el.focus();el.onclick=e=>{ctxToolbar(e.target);};
     btn.textContent="🔓 خلاص دی — اوس هر ځای کلیک او اېډېټ وکړه، بیا قلف کړه";
     if(!document.getElementById("edit-toolbar")){
       const tb=document.createElement("div");tb.id="edit-toolbar";
