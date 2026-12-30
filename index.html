@@ -486,12 +486,10 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
               en:{sum:"✨ Auto-write summary",let:"✨ Auto-write cover letter",note:"Auto-written from your filled information. You can edit it after."}}[curLang];
   const aiBtn=(id,fn,label)=>`<button type="button" id="${id}" onclick="${fn}" style="width:100%;margin-top:8px;background:linear-gradient(90deg,#6d28d9,#9333ea);color:#fff;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(109,40,217,.45)">${label}</button><div style="font-size:12px;opacity:.85;margin-top:5px">💡 ${AI_T.note}</div>`;
   const wdEl=document.getElementById("f-work_detail");
-  if(wdEl){const L={ps:["اداره","دنده","پیل نېټه","پای نېټه","➕ دا تجربه ورزیاته کړه"],fa:["اداره","وظیفه","تاریخ شروع","تاریخ پایان","➕ این تجربه را اضافه کن"],en:["Organization","Job title","Start date","End date","➕ Add this experience"]}[curLang];
-  wdEl.insertAdjacentHTML("beforebegin",`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0">
-    <input id="wf-org" list="wf-orgs" placeholder="${L[0]}"><datalist id="wf-orgs"><option>NGO</option><option>Ministry</option><option>School</option><option>Hospital</option><option>Private Company</option></datalist>
-    <input id="wf-title" list="wf-titles" placeholder="${L[1]}"><datalist id="wf-titles"><option>Teacher</option><option>Officer</option><option>Assistant</option><option>Manager</option><option>Guard</option><option>Driver</option></datalist>
-    <input id="wf-start" type="month"><input id="wf-end" type="month"></div>
-    <button type="button" class="aibtn" onclick="addWork()">${L[4]}</button>`);}
+  if(wdEl){window.wfCount=0;
+  wdEl.insertAdjacentHTML("beforebegin",`<div id="wf-blocks"></div>
+    <button type="button" class="aibtn" onclick="addWorkBlock()" style="background:linear-gradient(90deg,#1d9e62,#27c47e)">${{ps:"➕ بله وظیفه ورزیاته کړه",fa:"➕ وظیفه دیگر اضافه کن",en:"➕ Add another job"}[curLang]}</button>`);
+  addWorkBlock();}
   if(wdEl)wdEl.insertAdjacentHTML("afterend",aiBtn("ai-work-btn","aiWork(this)",{ps:"✨ اتومات شکل مسؤلیتونه جوړول",fa:"✨ ساختن مسئولیت‌ها به شکل اتومات",en:"✨ Auto-write responsibilities"}[curLang]));
   const sumEl=document.getElementById("f-summary");
   if(sumEl)sumEl.insertAdjacentHTML("afterend",aiBtn("ai-summary-btn","aiSummary(this)",AI_T.sum));
@@ -998,12 +996,37 @@ function aiNote(){
     fa:"⚠️ متن آماده برایتان ساخته شد — خودتان تغییر دهید.",
     en:"⚠️ A ready text was made for you — please edit it."}[curLang];
 }
-function addWork(){
-  const o=document.getElementById("wf-org").value.trim(),t=document.getElementById("wf-title").value.trim(),
-        a=document.getElementById("wf-start").value,b=document.getElementById("wf-end").value;
-  const line=[t,o,(a||b)?(a+" – "+(b||"Present")):""].filter(Boolean).join(" | ");
-  if(line)setF("work_detail",(fv("work_detail")?fv("work_detail")+"\n":"")+line);
-  updatePreview();
+function wfMonths(sel){const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return M.map((m,i)=>`<option value="${String(i+1).padStart(2,"0")}" ${sel===String(i+1).padStart(2,"0")?"selected":""}>${m}</option>`).join("");}
+function wfYears(){let o="";for(let y=2026;y>=1990;y--)o+=`<option>${y}</option>`;return o;}
+function addWorkBlock(){
+  const box=document.getElementById("wf-blocks"); if(!box)return;
+  const n=++window.wfCount;
+  const L={ps:["اداره","دنده","پیل","پای","اوس هم دلته کار کوم","🗑 دا وظیفه ړنګه کړه","وظیفه"],fa:["اداره","وظیفه","شروع","پایان","حالا هم اینجا کار می‌کنم","🗑 این وظیفه را حذف کن","وظیفه"],en:["Organization","Job title","Start","End","I still work here","🗑 Remove this job","Job"]}[curLang];
+  const d=document.createElement("div");
+  d.className="wf-block"; d.style.cssText="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px;margin:8px 0";
+  d.innerHTML=`<b style="font-size:14px">💼 ${L[6]} ${n}</b>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+    <input class="wf-org" list="wf-orgs" placeholder="${L[0]}"><datalist id="wf-orgs"><option>NGO</option><option>Ministry</option><option>School</option><option>Hospital</option><option>Private Company</option></datalist>
+    <input class="wf-title" list="wf-titles" placeholder="${L[1]}"><datalist id="wf-titles"><option>Teacher</option><option>Officer</option><option>Assistant</option><option>Manager</option><option>Guard</option><option>Driver</option></datalist></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+    <label style="font-size:12.5px">${L[2]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-sm" style="flex:1">${wfMonths("01")}</select><select class="wf-sy" style="flex:1">${wfYears()}</select></div></label>
+    <label style="font-size:12.5px">${L[3]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-em" style="flex:1">${wfMonths("12")}</select><select class="wf-ey" style="flex:1">${wfYears()}</select></div></label></div>
+   <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:8px"><input type="checkbox" class="wf-now" style="width:18px;height:18px"> ${L[4]}</label>
+   <button type="button" onclick="this.closest('.wf-block').remove();syncWork()" style="margin-top:8px;background:#b91c1c;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer">${L[5]}</button>`;
+  box.appendChild(d);
+  d.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",syncWork));
+  d.querySelectorAll("input,select").forEach(e=>e.addEventListener("change",syncWork));
+}
+function syncWork(){
+  const lines=[...document.querySelectorAll(".wf-block")].map(b=>{
+    const o=b.querySelector(".wf-org").value.trim(),t=b.querySelector(".wf-title").value.trim();
+    const a=b.querySelector(".wf-sy").value+"-"+b.querySelector(".wf-sm").value;
+    const end=b.querySelector(".wf-now").checked?"Present":b.querySelector(".wf-ey").value+"-"+b.querySelector(".wf-em").value;
+    return [t,o,(t||o)?a+" – "+end:""].filter(Boolean).join(" | ");
+  }).filter(Boolean);
+  const wd=document.getElementById("f-work_detail");
+  if(wd){const rest=wd.value.split("\n").filter(l=>l.startsWith("•")||l.startsWith("-"));wd.value=[...lines,...rest].join("\n");}
+  updatePreview(); updateScore();
 }
 async function aiWork(btn){
   aiBusy(btn,true);
