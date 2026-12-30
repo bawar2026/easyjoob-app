@@ -418,9 +418,9 @@ function showHelp(){ setNav(false);
 
 
 function speakWelcome(){
-  const W={ps:"ښه راغلاست! Easyjoob ته ښه راغلاست. دلته معیاري CV جوړولی شئ او هره ورځ نوې دندې لیدلی شئ.",
-  fa:"خوش آمدید! به Easyjoob خوش آمدید. اینجا CV استندرد ساخته می‌توانید و هر روز وظیفه‌های تازه را دیده می‌توانید.",
-  en:"Welcome! Welcome to Easyjoob. Here you can make a standard CV and see new jobs every day."}[curLang];
+  const W={ps:"ښه راغلاست! Easyjoob ته ښه راغلاست. دا اپ تاسو سره مرسته کوي چې په اسانه معیاري CV او کاور لېټر جوړ کړئ. بوټ CV یوازې سل افغانۍ دی، او که دېرش ملګري راولئ CV مو وړیا دی. دلته هره ورځ نوې دندې هم لیدلی شئ او د دندې لپاره اپلای کولی شئ. پیل وکړئ!",
+  fa:"خوش آمدید! به Easyjoob خوش آمدید. این اپ به شما کمک می‌کند به آسانی CV و کاور لتر استندرد بسازید. CV بوټ فقط صد افغانی است، و اگر سی دوست بیاورید CV شما رایگان است. اینجا هر روز وظیفه‌های تازه را هم دیده و برای وظیفه درخواست داده می‌توانید. شروع کنید!",
+  en:"Welcome! Welcome to Easyjoob. This app helps you easily make a standard CV and cover letter. A bot CV is only one hundred Afghanis, and if you bring thirty friends your CV is free. Here you can also see new jobs every day and apply for jobs. Get started!"}[curLang];
   try{const u=new SpeechSynthesisUtterance(W);u.lang={ps:"ps-AF",fa:"fa-AF",en:"en-US"}[curLang];u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
 }
 function showWelcome(){
@@ -443,8 +443,8 @@ function showWelcome(){
    <div style="color:#ffb03d;font-weight:800;margin-bottom:10px">${W[1]}</div>
    <p style="line-height:1.9;color:#dbe7fa;font-size:15px;margin:0 0 14px">${W[2]}</p>
    <div style="text-align:start;line-height:2.1;font-size:15px;background:rgba(255,255,255,.07);border-radius:16px;padding:10px 16px;margin-bottom:18px">${W[3]}<br>${W[4]}<br>${W[5]}</div>
-   <button onclick="localStorage.setItem('easyjoob_welcomed','1');document.getElementById('welcome-overlay').remove()" style="width:100%;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(245,140,32,.5)">${W[6]}</button></div>`;
-  document.body.appendChild(d); setTimeout(speakWelcome,600);
+   <button onclick="try{speechSynthesis.cancel()}catch(e){} localStorage.setItem('easyjoob_welcomed','1');document.getElementById('welcome-overlay').remove()" style="width:100%;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(245,140,32,.5)">${W[6]}</button></div>`;
+  document.body.appendChild(d); setTimeout(speakWelcome,400); d.addEventListener('pointerdown',function once(){speakWelcome();d.removeEventListener('pointerdown',once);});
 }
 function showHome(){ setNav(true);
   clearInterval(stPoll); clearInterval(stTick);
