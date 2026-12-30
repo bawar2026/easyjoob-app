@@ -490,7 +490,6 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
   wdEl.insertAdjacentHTML("beforebegin",`<div id="wf-blocks"></div>
     <button type="button" class="aibtn" onclick="addWorkBlock()" style="background:linear-gradient(90deg,#1d9e62,#27c47e)">${{ps:"➕ بله وظیفه ورزیاته کړه",fa:"➕ وظیفه دیگر اضافه کن",en:"➕ Add another job"}[curLang]}</button>`);
   addWorkBlock();}
-  if(wdEl)wdEl.insertAdjacentHTML("afterend",aiBtn("ai-work-btn","aiWork(this)",{ps:"✨ اتومات شکل مسؤلیتونه جوړول",fa:"✨ ساختن مسئولیت‌ها به شکل اتومات",en:"✨ Auto-write responsibilities"}[curLang]));
   const sumEl=document.getElementById("f-summary");
   if(sumEl)sumEl.insertAdjacentHTML("afterend",aiBtn("ai-summary-btn","aiSummary(this)",AI_T.sum));
   const orgEl=document.getElementById("f-letter_org");
@@ -1012,6 +1011,8 @@ function addWorkBlock(){
     <label style="font-size:12.5px">${L[2]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-sm" style="flex:1">${wfMonths("01")}</select><select class="wf-sy" style="flex:1">${wfYears()}</select></div></label>
     <label style="font-size:12.5px">${L[3]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-em" style="flex:1">${wfMonths("12")}</select><select class="wf-ey" style="flex:1">${wfYears()}</select></div></label></div>
    <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:8px"><input type="checkbox" class="wf-now" style="width:18px;height:18px"> ${L[4]}</label>
+   <textarea class="wf-resp" rows="3" placeholder="${{ps:"مسؤلیتونه — هر یو په جلا کرښه کې",fa:"مسئولیت‌ها — هر کدام در یک خط",en:"Responsibilities — one per line"}[curLang]}" style="width:100%;margin-top:8px"></textarea>
+   <button type="button" onclick="aiWorkBlock(this)" style="width:100%;margin-top:6px;background:linear-gradient(90deg,#6d28d9,#9333ea);color:#fff;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer">${{ps:"✨ اتومات شکل مسؤلیتونه جوړول",fa:"✨ ساختن مسئولیت‌ها به شکل اتومات",en:"✨ Auto-write responsibilities"}[curLang]}</button>
    <button type="button" onclick="this.closest('.wf-block').remove();syncWork()" style="margin-top:8px;background:#b91c1c;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer">${L[5]}</button>`;
   box.appendChild(d);
   d.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",syncWork));
@@ -1022,11 +1023,28 @@ function syncWork(){
     const o=b.querySelector(".wf-org").value.trim(),t=b.querySelector(".wf-title").value.trim();
     const a=b.querySelector(".wf-sy").value+"-"+b.querySelector(".wf-sm").value;
     const end=b.querySelector(".wf-now").checked?"Present":b.querySelector(".wf-ey").value+"-"+b.querySelector(".wf-em").value;
-    return [t,o,(t||o)?a+" – "+end:""].filter(Boolean).join(" | ");
+    const head=[t,o,(t||o)?a+" – "+end:""].filter(Boolean).join(" | ");
+    const resp=b.querySelector(".wf-resp").value.split("\n").map(x=>x.replace(/^[•\-\s]+/,"").trim()).filter(Boolean).map(x=>"• "+x);
+    return [head,...resp].filter(Boolean).join("\n");
   }).filter(Boolean);
   const wd=document.getElementById("f-work_detail");
-  if(wd){const rest=wd.value.split("\n").filter(l=>l.startsWith("•")||l.startsWith("-"));wd.value=[...lines,...rest].join("\n");}
+  if(wd)wd.value=lines.join("\n");
   updatePreview(); updateScore();
+}
+
+async function aiWorkBlock(btn){
+  const b=btn.closest(".wf-block");
+  const title=b.querySelector(".wf-title").value.trim()||fv("target_job")||"this job";
+  const org=b.querySelector(".wf-org").value.trim();
+  aiBusy(btn,true);
+  const q="Write exactly 4 CV responsibility bullet lines in English for the job title: "+title+(org?" at "+org:"")+". Each line starts with \u2022, short, specific to this exact job, action verb first, no intro, no numbering, no extra text.";
+  try{let a=await askWrite(q);
+    const lines=a.split("\n").map(x=>x.replace(/^[\d\.\-•\s]+/,"").trim()).filter(x=>x.length>8).slice(0,5).map(x=>"• "+x);
+    if(lines.length)b.querySelector(".wf-resp").value=lines.join("\n");
+  }catch(e){
+    b.querySelector(".wf-resp").value="• Performed daily "+title+" duties accurately and on time\n• Maintained records and prepared regular reports\n• Coordinated with team members and supervisors\n• Followed organization policies and procedures";aiNote();
+  }
+  aiBusy(btn,false);syncWork();
 }
 async function aiWork(btn){
   aiBusy(btn,true);
