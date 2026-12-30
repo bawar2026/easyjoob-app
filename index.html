@@ -1419,7 +1419,7 @@ async function loadJobs(){
           <b style="font-size:15px;line-height:1.35;cursor:pointer;flex:1" onclick="openJob(latestJobs[${i}].link)">${title}</b>${badge}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin:9px 0">${chip("🏢 "+org)}${chip(j.date?"📅 "+j.date:"")}</div>
-        <button onclick="applyNow(${i})" style="background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13px">${{ps:"اوس اپلای کړه ←",fa:"حالا درخواست بده ←",en:"Apply Now →"}[curLang]}</button>
+        <button onclick="applyNow(${i})" style="background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13px">Apply Now →</button>
       </div>`;}).join("");
   }catch(e){}
 }
