@@ -465,7 +465,7 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
     letter_why:{ps:"✨ پورته تڼۍ ووهئ، کاور لېټر به اتومات جوړ شي — یا خپله ولیکئ...",fa:"✨ دکمه بالا را بزنید، کاور لتر اتومات ساخته می‌شود — یا خودتان بنویسید...",en:"✨ Tap the button above to auto-write the cover letter, or write your own..."}};
   document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
     if (CHOICES[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
-      <input id="f-${key}" type="text" list="dl-${key}" placeholder="'+({ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"})[curLang]+'">
+      <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
       <datalist id="dl-${key}">${CHOICES[key].filter(Boolean).map(v=>`<option value="${v}">`).join("")}</datalist></div>`;
     if (CHIPS[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="text">
