@@ -793,7 +793,7 @@ function updatePreview(){
     page=`<div style="min-height:560px;background:#fff;color:#222;font-family:Georgia,serif">
       <div style="display:flex;background:${olive};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
       <div style="flex:1;padding:22px 14px"><div style="font-size:24px;font-weight:800;letter-spacing:1px;text-transform:uppercase">${name}</div><div style="font-size:14px;margin-top:3px">${job}</div></div></div>
-      <div style="display:flex"><div style="flex:0 0 36%;background:${beige};padding:0 14px 18px;margin-top:-64px">${photoBox(104,128,"60px 60px 8px 8px","#fff",`color-mix(in srgb, ${olive} 25%, white)`)}
+      <div style="display:flex;min-height:456px"><div style="flex:0 0 36%;background:${beige};padding:0 14px 18px;margin-top:-64px;align-self:stretch">${photoBox(104,128,"60px 60px 8px 8px","#fff",`color-mix(in srgb, ${olive} 25%, white)`)}
         ${SEC("CONTACT",contactLines,lh)}${SEC("EDUCATION",S.edu,lh)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),lh)}${SEC("LANGUAGE",S.lang,lh)}</div>
       <div style="flex:1;padding:4px 16px 18px">${SEC("ABOUT ME",S.summary,rh)}${SEC("EXPERIENCE",S.exp,rh)}${SEC("MORE",S.extra,rh)}${SEC("REFERENCES",S.refs,rh)}</div></div></div>`;
   }else if(d===2){ // Grey Modern: slate top, oval photo/contact, pill headings
