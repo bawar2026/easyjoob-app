@@ -2020,7 +2020,8 @@ function render(lang){
 document.querySelectorAll(".langs button").forEach(b =>
   b.onclick = () => {try{localStorage.setItem("easyjoob_lang",b.dataset.lang)}catch(e){} render(b.dataset.lang)});
 const startLang = new URLSearchParams(location.search).get("lang") || (function(){try{return localStorage.getItem("easyjoob_lang")}catch(e){return null}})();
-let freeTier = "", freeLink = "";
+let freeTier = "", freeLink = "", freeTries = 0, freeTimer = null;
+function freeUid(){let u=new URLSearchParams(location.search).get("uid")||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.id:"");if(!u&&tg&&tg.initData){try{const x=new URLSearchParams(tg.initData).get("user");if(x)u=JSON.parse(x).id;}catch(e){}}return u;}
 const FREE_T = {
  ps:{t:"🎁 وړیا CV",n:"لومړی په خپل لینک کسان راولئ چې چینل سبسکرایب کړي. شمېر چې پوره شي، فورمه به خلاصه شي.",s:"📤 لینک شریک کړئ",c:"🔢 شمېر وګورئ",cnt:"ستاسو شمېر",need:"پکار دي",left:"نور پاتې دي",wait:"لینک جوړېږي، لږ انتظار وکړئ او بیا شمېر وګورئ."},
  fa:{t:"🎁 CV رایگان",n:"اول با لینک خودتان نفر بیاورید تا چینل را سبسکرایب کنند. شمار که پوره شد، فورمه باز می‌شود.",s:"📤 لینک را شریک کنید",c:"🔢 شمار را ببینید",cnt:"شمار شما",need:"لازم است",left:"دیگر مانده",wait:"لینک ساخته می‌شود، کمی صبر کنید و دوباره شمار را ببینید."},
@@ -2032,7 +2033,7 @@ function openFree(tier){ setNav(false);
   document.getElementById("free-note").textContent = ft.n;
   document.getElementById("free-share").textContent = ft.s;
   document.getElementById("free-check").textContent = ft.c;
-  try{freeLink=localStorage.getItem("easyjoob_link")||"";}catch(e){} document.getElementById("free-link").textContent = freeLink || "…";
+  freeTries=0; if(freeTimer){clearTimeout(freeTimer);freeTimer=null;} try{freeLink=localStorage.getItem("easyjoob_link_"+freeUid())||"";}catch(e){freeLink="";} document.getElementById("free-link").textContent = freeLink || "…";
   document.getElementById("free-err").textContent = "";
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
@@ -2042,17 +2043,18 @@ function openFree(tier){ setNav(false);
 }
 async function checkFree(){
   const ft = FREE_T[curLang], need = freeTier === "free_cv" ? 30 : 50;
-  let uid = new URLSearchParams(location.search).get("uid") || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : "");
-  if(!uid && tg && tg.initData){try{const u=new URLSearchParams(tg.initData).get("user"); if(u) uid=JSON.parse(u).id;}catch(e){}}
+  const uid = freeUid();
+  if(!uid){document.getElementById("free-link").textContent=ft.wait;document.getElementById("free-err").textContent=ft.wait;return;}
   try {
-    const r = await fetch(API + "/count?uid=" + uid);
+    const r = await fetch(API + "/count?uid=" + uid + "&t=" + Date.now());
     const d = await r.json();
-    freeLink = d.link || freeLink || ""; try{if(freeLink)localStorage.setItem("easyjoob_link",freeLink);}catch(e){} if(!freeLink)setTimeout(checkFree,3000);
+    freeLink = d.link || freeLink || ""; try{if(freeLink)localStorage.setItem("easyjoob_link_"+uid,freeLink);}catch(e){}
+    if(!freeLink && freeTries<45 && document.getElementById("freeview").style.display!=="none"){freeTries++;freeTimer=setTimeout(checkFree,2000);}
     document.getElementById("free-link").textContent = freeLink || ft.wait;
     document.getElementById("free-err").textContent =
       "🔢 " + ft.cnt + ": " + d.count + " / " + need + (d.count >= need ? " ✅" : " — " + (need - d.count) + " " + ft.left);
     if (d.count >= need) openForm(freeTier);
-  } catch(e) { document.getElementById("free-err").textContent = ft.wait; }
+  } catch(e) { document.getElementById("free-err").textContent = ft.wait; if(freeTries<45 && document.getElementById("freeview").style.display!=="none"){freeTries++;freeTimer=setTimeout(checkFree,2000);} }
 }
 function shareLink(){
   if (!freeLink) { checkFree(); return; }
