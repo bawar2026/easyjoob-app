@@ -414,7 +414,7 @@ if (tg) {
   try { tg.ready(); } catch(e) {}
   try { tg.expand(); } catch(e) {}
   // Full screen on open (Bot API 8.0+); expand() above is the fallback.
-  try { if (tg.requestFullscreen) tg.requestFullscreen(); } catch(e) {}
+  try { var _plat=(tg.platform||"").toLowerCase(); var _mob=_plat==="android"||_plat==="ios"||_plat==="android_x"||/android|iphone|ipad/i.test(navigator.userAgent); if(_mob && tg.requestFullscreen) tg.requestFullscreen(); } catch(e) {}
   try { if (tg.onEvent) tg.onEvent("fullscreenFailed", function(){ try { tg.expand(); } catch(e) {} }); } catch(e) {}
   try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch(e) {}
 }
