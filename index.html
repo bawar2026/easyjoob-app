@@ -374,7 +374,9 @@
   #packs .price{border-radius:18px}
   @media (prefers-reduced-motion:reduce){.hero,.hero .badge,.hero h1,.hero .sub,.hero .langs,#packs .card,#packs .icon{animation:none}}
 
-  /* v203 top decorative design removed from all pages; plain background, header stays below Telegram controls */
+  /* v204 top decorative design ONLY on home: it lives inside .hero (hidden on every other page),
+     using the same blue/orange gradient as the main header so it blends in, no separate strip/edge */
+  .hero{background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px),radial-gradient(420px 220px at 85% -20%,rgba(255,176,61,.38),transparent 62%),radial-gradient(380px 240px at 8% 115%,rgba(47,125,225,.55),transparent 65%),linear-gradient(155deg,#0a2450 0%,#185ab4 58%,#1d6ad1 100%);background-size:26px 26px,160% 160%,160% 160%,160% 160%;background-position:0 0,0% 50%,0% 50%,0% 50%}
   /* v200 reduce dark gap between header and packages */
   #homeview{padding-top:10px!important}
   #homeview #t-packs{margin-top:4px}
