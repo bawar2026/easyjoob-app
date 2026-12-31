@@ -145,6 +145,17 @@
     <div style="perspective:700px"><div onclick="viewDesignFile('design6.jpg?v=33','Design 4')" oncontextmenu="return false" style="cursor:pointer;position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design6.jpg?v=33) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(-14deg) rotateX(4deg);box-shadow:18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 1.8s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 4</span></div></div>
   </div>
   <h2 id="t-jobs">💼 تازه دندې</h2>
+  <button id="alert-btn" onclick="toggleAlert()" style="width:100%;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:14px;padding:13px;font-size:15.5px;font-weight:800;cursor:pointer;margin:6px 0">🔔 دندو خبرتیا</button>
+  <div id="alert-panel" style="display:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px;margin:8px 0">
+    <div id="alert-note" style="font-size:13.5px;color:#bed7fa;margin-bottom:10px"></div>
+    <input id="alert-keyword" type="text" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px;margin-bottom:8px">
+    <input id="alert-province" type="text" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px;margin-bottom:10px">
+    <div style="display:flex;gap:8px">
+      <button id="alert-save" onclick="saveAlert(true)" style="flex:1;background:#2e9e5b;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;cursor:pointer"></button>
+      <button id="alert-off" onclick="saveAlert(false)" style="flex:1;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:12px;font-weight:800;font-size:15px;cursor:pointer"></button>
+    </div>
+    <div id="alert-status" style="font-size:13.5px;margin-top:10px;color:#ffd9a0"></div>
+  </div>
   <div style="display:flex;gap:8px;margin:10px 0">
     <input id="job-search" type="search" oninput="jobsShown=10;renderJobs()" style="flex:1.4;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px">
     <input id="job-location" type="search" oninput="jobsShown=10;renderJobs()" style="flex:1;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px">
@@ -1747,6 +1758,26 @@ function renderJobs(){
   const more=document.getElementById("jobs-more");
   if(more)more.innerHTML=list.length>jobsShown?`<button onclick="jobsShown+=10;localStorage.setItem('easyjoob_jobs_shown',jobsShown);renderJobs()" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:12px 34px;font-size:15px;font-weight:800;cursor:pointer">${{ps:"نورې وګوره (View More)",fa:"بیشتر ببینید (View More)",en:"View More"}[curLang]} ⬇</button>`:"";
 }
+
+const ALERT_T={ps:{btn:"🔔 دندو خبرتیا",note:"خپله دنده او ولایت وټاکئ، نوی بست راشي بوټ به درته پیغام ولېږي.",kw:"دنده، مثلاً: Nurse",prov:"ولایت، مثلاً: کابل / Kabul",save:"✅ خبرتیا چالان کړه",off:"🔕 خبرتیا بنده کړه",on:"✅ خبرتیا چالان ده",offd:"🔕 خبرتیا بنده شوه",nouid:"لومړی له بوټه اپ خلاص کړئ."},
+fa:{btn:"🔔 اطلاع وظیفه‌ها",note:"وظیفه و ولایت خود را انتخاب کنید، وظیفه تازه بیاید بوټ برایتان پیام می‌فرستد.",kw:"وظیفه، مثلاً: Nurse",prov:"ولایت، مثلاً: کابل / Kabul",save:"✅ اطلاع را روشن کن",off:"🔕 اطلاع را خاموش کن",on:"✅ اطلاع روشن است",offd:"🔕 اطلاع خاموش شد",nouid:"اول اپ را از بوټ باز کنید."},
+en:{btn:"🔔 Job alerts",note:"Pick your job and province — the bot will message you when a new matching job arrives.",kw:"Job, e.g. Nurse",prov:"Province, e.g. Kabul",save:"✅ Turn alerts on",off:"🔕 Turn alerts off",on:"✅ Alerts are on",offd:"🔕 Alerts are off",nouid:"Open the app from the bot first."}};
+function alertUid(){let u=new URLSearchParams(location.search).get("uid")||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.id:"");if(!u&&tg&&tg.initData){try{const x=new URLSearchParams(tg.initData).get("user");if(x)u=JSON.parse(x).id;}catch(e){}}return u;}
+function renderAlertTexts(){const t=ALERT_T[curLang]||ALERT_T.ps;const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ set("alert-btn",t.btn);set("alert-note",t.note);set("alert-save",t.save);set("alert-off",t.off);
+ const k=document.getElementById("alert-keyword"),pr=document.getElementById("alert-province");
+ if(k)k.placeholder=t.kw; if(pr)pr.placeholder=t.prov;}
+async function toggleAlert(){const p=document.getElementById("alert-panel");const open=p.style.display==="none";p.style.display=open?"block":"none";renderAlertTexts();
+ if(open){const uid=alertUid();if(uid){try{const r=await fetch(API+"/alert?uid="+uid);const d=await r.json();
+   if(d.alert){document.getElementById("alert-keyword").value=d.alert.keyword||"";document.getElementById("alert-province").value=d.alert.province||"";
+   document.getElementById("alert-status").textContent=d.alert.enabled?(ALERT_T[curLang]||ALERT_T.ps).on:(ALERT_T[curLang]||ALERT_T.ps).offd;}}catch(e){}}}}
+async function saveAlert(enabled){const t=ALERT_T[curLang]||ALERT_T.ps;const uid=alertUid();const st=document.getElementById("alert-status");
+ if(!uid){st.textContent=t.nouid;return;}
+ try{const r=await fetch(API+"/alert",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({uid,keyword:document.getElementById("alert-keyword").value.trim(),
+   province:document.getElementById("alert-province").value.trim(),lang:curLang,enabled})});
+  const d=await r.json();st.textContent=d.ok?(enabled?t.on:t.offd):"⚠️";}catch(e){st.textContent="⚠️";}}
+
 async function loadJobs(){
   try{
     const r=await fetch(API+"/jobs"); const d=await r.json();
@@ -1769,7 +1800,7 @@ function render(lang){
   var _bg=document.getElementById("burger"); if(_bg){_bg.title={ps:"مینو",fa:"منو",en:"Menu"}[lang];_bg.setAttribute("aria-label",_bg.title);}
   var _js=document.getElementById("job-search"); if(_js)_js.placeholder={ps:"🔍 دنده ولټوئ...",fa:"🔍 وظیفه را جستجو کنید...",en:"🔍 Search jobs..."}[lang];
   var _jl=document.getElementById("job-location"); if(_jl)_jl.placeholder={ps:"📍 ځای",fa:"📍 محل",en:"📍 Location"}[lang];
-  if(typeof renderJobs==="function"&&latestJobs.length)renderJobs();
+  if(typeof renderJobs==="function"&&latestJobs.length)renderJobs(); if(typeof renderAlertTexts==="function")renderAlertTexts();
   const t = T[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
