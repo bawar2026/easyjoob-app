@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Easyjoob — CV</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123a7d">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Easyjoob">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -1890,7 +1896,31 @@ function downloadFile(type){
   if(!orderApproved){alert({ps:"لومړی تادیه تایید شي، بیا CV ډاونلوډ کېږي.",fa:"اول پرداخت تایید شود، بعد CV دانلود می‌شود.",en:"Payment must be approved first, then the CV downloads."}[curLang]);return;}
   let snap=""; try{snap=localStorage.getItem("easyjoob_cv_"+orderId)||"";}catch(e){}
   if(snap){
-    snap=cleanSnap(snap);const docHtml="<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:0}body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}</style></head><body><div style='background:#fff;color:#111;direction:ltr;text-align:left'>"+snap+"</div></body></html>";
+    snap=cleanSnap(snap);const docHtml="<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:0}body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}</style></head><body><div style='background:#fff;color:#111;direction:ltr;text-align:left'>"+snap+"</div>
+<div id="ej-install" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;background:linear-gradient(135deg,#123a7d,#0d2148);border:1.5px solid rgba(245,140,32,.65);border-radius:20px;padding:14px;box-shadow:0 16px 44px rgba(0,0,0,.55);color:#fff;align-items:center;gap:12px">
+ <img src="icon-192.png" style="width:52px;height:52px;border-radius:14px;flex:0 0 52px">
+ <div style="flex:1;min-width:0"><b id="ej-install-t" style="display:block;font-size:16px"></b><small id="ej-install-s" style="opacity:.85"></small></div>
+ <button id="ej-install-btn" style="background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer"></button>
+ <button id="ej-install-x" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:4px">✕</button>
+</div>
+<script>
+(function(){
+ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
+ var L={ps:["اپ په موبایل کې انسټال کړه","له خپلې صفحې یې مستقیم خلاص کړه","انسټال کړه"],fa:["اپ را در موبایل نصب کنید","مستقیم از صفحه خود باز کنید","نصب کنید"],en:["Install the app on your phone","Open it directly from your home screen","Install"]};
+ var deferred=null,box=document.getElementById('ej-install');
+ function lang(){try{return (typeof curLang!=='undefined'&&L[curLang])?curLang:'ps';}catch(e){return 'ps';}}
+ function done(){try{return localStorage.getItem('easyjoob_installed')==='1'||localStorage.getItem('easyjoob_install_dismissed')==='1';}catch(e){return false;}}
+ function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
+ function show(){if(done()||standalone())return;var t=L[lang()];document.getElementById('ej-install-t').textContent=t[0];document.getElementById('ej-install-s').textContent=t[1];document.getElementById('ej-install-btn').textContent=t[2];box.style.display='flex';}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show();});
+ window.addEventListener('appinstalled',function(){try{localStorage.setItem('easyjoob_installed','1');}catch(e){}box.style.display='none';});
+ document.getElementById('ej-install-x').onclick=function(){try{localStorage.setItem('easyjoob_install_dismissed','1');}catch(e){}box.style.display='none';};
+ document.getElementById('ej-install-btn').onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c&&c.outcome==='accepted'){try{localStorage.setItem('easyjoob_installed','1');}catch(e){}}box.style.display='none';deferred=null;});}else{box.style.display='none';}};
+ // iOS / browsers without prompt event: still show guidance banner once
+ setTimeout(function(){if(!deferred)show();},2500);
+})();
+</script>
+</body></html>";
     if(type==="docx"){
       const blob=new Blob(["\ufeff"+docHtml],{type:"application/msword"});
       const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Easyjoob-CV.doc";a.click();return;
