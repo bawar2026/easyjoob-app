@@ -87,7 +87,11 @@
   html{scroll-behavior:smooth}
   button{transition:all .22s ease}
   button:active{transform:scale(.97)}
-  #cv-preview{transition:all .3s ease}
+  #cv-preview{transition:all .3s ease;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+  #cv-preview div,#cv-preview p{overflow-wrap:break-word;word-break:normal}
+  #cv-preview .cv-bul{padding-left:15px;text-indent:-10px;margin:2.5px 0}
+  #cv-preview .cv-job{margin:0 0 11px}
+  #cv-preview .cv-job:last-child{margin-bottom:2px}
   #cv-preview [contenteditable="true"]{transition:outline .2s ease}
   input,textarea,select{transition:all .22s ease}
 
@@ -763,8 +767,45 @@ function updatePreview(){
   const auto3=totalLen>1500&&g("pages")!=="no3";
   window.__compact=g("compact")==="1"&&!auto3;
   const H=(t,style)=>`<div style="${style}">${t}</div>`;
-  const B=(body,style=(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:left")=>body?`<div style="${style}">${esc(body)}</div>`:"";
-  const SEC=(t,body,hStyle,bStyle)=>{if(!body)return "";const isSummary=/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(t);return H(t,hStyle)+B(body,isSummary?(window.__compact?"font-size:11px;line-height:1.38;":"font-size:12.5px;line-height:1.5;")+"white-space:pre-line;word-break:break-word;text-align:left":bStyle);};
+  const FS=window.__compact?11:12.5, LH=window.__compact?1.42:1.6;
+  const base=`font-size:${FS}px;line-height:${LH};text-align:left`;
+  const bul=x=>`<div style="${base};padding-left:15px;text-indent:-10px;margin:2.5px 0">•&nbsp;&nbsp;${esc(x.replace(/^[•\-\s]+/,""))}</div>`;
+  const fmtExp=body=>{
+    const lines=String(body).split("\n").map(x=>x.trim()).filter(Boolean);let out="",open=false;
+    for(const ln of lines){
+      if(/^[•\-]/.test(ln)){out+=bul(ln);continue;}
+      if(open)out+="</div>";open=true;
+      const parts=ln.split("|").map(x=>x.trim()).filter(Boolean);
+      if(parts.length>=2){
+        const date=/\d{4}|present/i.test(parts[parts.length-1])?parts.pop():"";
+        out+=`<div style="margin:0 0 11px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:${FS+0.5}px;font-weight:800;line-height:1.35">${esc(parts[0])}</span>${date?`<span style="font-size:11px;font-weight:700;opacity:.65;white-space:nowrap">${esc(date)}</span>`:""}</div>`
+          +(parts[1]?`<div style="font-size:${FS-0.5}px;font-style:italic;opacity:.8;line-height:1.45;margin:1px 0 3px">${esc(parts.slice(1).join(" — "))}</div>`:"");
+      }else out+=`<div style="margin:0 0 11px"><div style="font-size:${FS+0.5}px;font-weight:800;line-height:1.4">${esc(ln)}</div>`;
+    }
+    if(open)out+="</div>";return out;};
+  const fmtEdu=body=>String(body).split("\n").map(x=>x.trim()).filter(Boolean).map((ln,i)=>
+    i===0?`<div style="font-size:${FS+0.5}px;font-weight:800;line-height:1.4">${esc(ln)}</div>`
+         :`<div style="font-size:${FS-0.5}px;opacity:.82;line-height:1.5">${esc(ln)}</div>`).join("");
+  const fmtList=body=>String(body).split("\n").map(x=>x.trim()).filter(Boolean).map(bul).join("");
+  const fmtContact=body=>String(body).split("\n").map(x=>x.trim()).filter(Boolean).map(ln=>{
+    const ic=/@/.test(ln)?"✉":/^[+\d][\d\s\-()]{5,}$/.test(ln)?"☎":/^Father:/i.test(ln)?"👤":/^DOB:/i.test(ln)?"🎂":"📍";
+    return `<div style="font-size:${FS-0.5}px;line-height:1.55;margin:3px 0;padding-left:19px;text-indent:-19px"><span style="display:inline-block;width:19px;text-indent:0">${ic}</span>${esc(ln)}</div>`;}).join("");
+  const fmtLines=body=>String(body).split("\n").map(x=>x.trim()).filter(Boolean).map(ln=>{
+    if(/^[•\-]/.test(ln))return bul(ln);
+    const m=ln.match(/^([^:]{2,28}):\s*(.+)$/);
+    return m?`<div style="${base};margin:3px 0"><b>${esc(m[1])}:</b> ${esc(m[2])}</div>`
+            :`<div style="${base};margin:3px 0">${esc(ln)}</div>`;}).join("");
+  const fmtBody=(t,body)=>{
+    if(!body)return "";
+    const T=t.toUpperCase();
+    if(/EXPERIENCE/.test(T))return fmtExp(body);
+    if(/EDUCATION/.test(T))return fmtEdu(body);
+    if(/SKILL|LANGUAGE|COMPUTER/.test(T))return fmtList(body);
+    if(/CONTACT/.test(T))return fmtContact(body);
+    if(/SUMMARY|ABOUT|OBJECTIVE|PROFILE/.test(T))return `<div style="${base};line-height:${window.__compact?1.45:1.68}">${esc(body)}</div>`;
+    return fmtLines(body);};
+  const B=(body,style)=>body?`<div style="${style||base}">${esc(body)}</div>`:"";
+  const SEC=(t,body,hStyle)=>body?H(t,hStyle)+`<div style="margin-top:2px">${fmtBody(t,body)}</div>`:"";
   const photoBox=(w,h,radius,border,bg)=>photoSrc
     ?`<img src="${photoSrc}" alt="" style="width:${w}px;height:${h}px;border-radius:${radius};object-fit:cover;border:3px solid ${border};display:block;margin:0 auto">`
     :`<div style="width:${w}px;height:${h}px;border-radius:${radius};background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#666;letter-spacing:1px;margin:0 auto">PHOTO</div>`;
@@ -786,7 +827,7 @@ function updatePreview(){
       <div style="display:flex;background:${slate};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
       <div style="flex:1;padding:24px 14px"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:3px">${job}</div></div></div>
       <div style="display:flex"><div style="flex:0 0 36%;padding:0 14px 18px;margin-top:-70px">
-        <div style="border:2px solid ${slate};border-radius:70px;padding:10px 8px 16px;text-align:center;background:#fff">${photoBox(96,96,"50%","#fff",`color-mix(in srgb, ${slate} 22%, white)`)}${B(contactLines,"font-size:11.5px;line-height:1.8;white-space:pre-line;word-break:break-word;margin-top:8px")}</div>
+        <div style="border:2px solid ${slate};border-radius:70px;padding:10px 8px 16px;text-align:center;background:#fff">${photoBox(96,96,"50%","#fff",`color-mix(in srgb, ${slate} 22%, white)`)}<div style="margin-top:10px;text-align:left">${fmtContact(contactLines)}</div></div>
         ${SEC("EDUCATION",S.edu,pill)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("LANGUAGES",S.lang,pill)}</div>
       <div style="flex:1;padding:4px 16px 18px">${SEC("ABOUT ME",S.summary,pill)}${SEC("EXPERIENCE",S.exp,pill)}${SEC("MORE",S.extra,pill)}${SEC("REFERENCES",S.refs,pill)}</div></div></div>`;
   }else if(d===3){ // Formal Peach: peach page, white header strip, orange bars, white card (matches design3.jpg)
@@ -811,7 +852,7 @@ function updatePreview(){
       <div style="display:flex;gap:12px"><div style="flex:0 0 38%;background:color-mix(in srgb, ${brown} 10%, white);border-radius:16px;padding:16px 12px">${photoBox(104,104,"50%",frame,`color-mix(in srgb, ${brown} 22%, white)`)}
         ${SEC("⌕ CONTACT",contactLines,pill)}${SEC("💡 SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("🌐 LANGUAGE",S.lang,pill)}${SEC("⌕ REFERENCE",S.refs,pill)}</div>
       <div style="flex:1;background:color-mix(in srgb, ${brown} 6%, white);border-radius:4px;padding:16px 14px"><div style="font-size:26px;font-weight:800;color:${brown};text-transform:uppercase;line-height:1.15">${name}</div><div style="font-size:13px;font-weight:700;color:${brown};margin-top:3px">${job}</div>
-        ${B(S.summary,"font-size:12.5px;line-height:1.5;white-space:pre-line;margin-top:6px;text-align:left")}
+        <div style="margin-top:7px">${fmtBody("SUMMARY",S.summary)}</div>
         ${SEC("💼 WORK EXPERIENCE",S.exp,pill)}${SEC("🎓 EDUCATION",S.edu,pill)}${SEC("🏆 ACHIEVEMENTS",S.extra,pill)}</div></div></div>`;
   }else if(d===6){ // Blue Gray: navy top, grey sidebar, icon headings
     const navy=g("design_color")||"#263645";
