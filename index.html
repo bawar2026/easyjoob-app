@@ -672,16 +672,37 @@ function showStep(){
 function updateScore(){
   const el=document.getElementById("cv-score"); if(!el)return;
   const v=k=>{const e=document.getElementById("f-"+k);return e?e.value.trim():"";};
-  const core=["full_name","phone","province","target_job","education","work_detail","skills","languages","computer"];
-  let got=core.filter(k=>v(k)).length*8 + (v("summary")?10:0) + (v("letter_why")?8:0) + (v("letter_org")?5:0) + (v("letter_position")?5:0);
-  const pct=Math.min(100,Math.round(got));
-  const L={ps:["ستاسو CV بشپړتیا او معیاري کچه","پیل","ښه روان یاست","ډېر ښه","مسلکي او معیاري 🎉"],fa:["کامل بودن و سطح استندرد CV شما","آغاز","خوب پیش می‌روید","بسیار خوب","حرفه‌ای و استندرد 🎉"],en:["Your CV completeness & standard level","Getting started","Good progress","Very good","Professional & standard 🎉"]}[curLang];
-  const msg=pct<35?L[1]:pct<65?L[2]:pct<90?L[3]:L[4];
-  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13.5px">📊 ${L[0]}</b><b style="font-size:20px;color:${pct>=90?"#7be3b0":"#ffb03d"}">${pct}%</b></div>
-  <div style="height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:7px 0 5px"><div style="height:100%;width:${pct}%;border-radius:99px;background:linear-gradient(90deg,#f58c20,#1d9e62);transition:width .6s"></div></div>
-  <div style="font-size:12.5px;color:#cfe0f7">${msg}</div>`;
+  const cnt=t=>t.split(/[,\n•;]/).map(x=>x.trim()).filter(Boolean).length;
+  // [weight, step, got(0..1), ps, fa, en]
+  const C=[
+   [10,1,v("full_name")?1:0,"نوم ولیکئ","نام را بنویسید","Add your full name"],
+   [10,1,v("phone")?1:0,"د اړیکې شمېره ولیکئ","شماره تماس را بنویسید","Add your phone number"],
+   [5,1,v("email")?1:0,"ایمیل ورزیات کړئ","ایمیل اضافه کنید","Add your email"],
+   [5,1,v("province")?1:0,"ولایت وټاکئ","ولایت را انتخاب کنید","Choose your province"],
+   [10,1,v("target_job")?1:0,"کومه دنده غواړئ، ولیکئ","وظیفه مورد نظر را بنویسید","Write the job you want"],
+   [8,1,v("photo_data")?1:0,"خپل عکس ورزیات کړئ","عکس خود را اضافه کنید","Add your photo"],
+   [15,2,(v("work_detail")||v("experience"))?(v("work_detail").length>=60?1:.6):0,"کاري تجربه او مسؤلیتونه ولیکئ","تجربه کاری و مسئولیت‌ها را بنویسید","Add work experience & responsibilities"],
+   [10,3,v("education")?1:0,"زده کړې ولیکئ","تحصیلات را بنویسید","Add your education"],
+   [10,4,v("skills")?(cnt(v("skills"))>=3?1:.6):0,"لږ تر لږه ۳ مهارتونه ولیکئ","حداقل ۳ مهارت بنویسید","Add at least 3 skills"],
+   [5,4,v("languages")?1:0,"ژبې ولیکئ","زبان‌ها را بنویسید","Add your languages"],
+   [5,4,v("computer")?1:0,"کمپیوټر مهارتونه ولیکئ","مهارت‌های کمپیوتر را بنویسید","Add computer skills"],
+   [7,5,v("summary")?(v("summary").length>=80?1:.6):0,"لنډیز ولیکئ (۲-۴ جملې)","خلاصه بنویسید (۲-۴ جمله)","Write a summary (2-4 sentences)"]];
+  const pct=Math.min(100,Math.round(C.reduce((a,c)=>a+c[0]*c[2],0)));
+  const li=curLang==="ps"?3:curLang==="fa"?4:5;
+  const L={ps:["ستاسو د CV نمره","کمزورې برخې — دا سمې کړئ:","ټولې برخې بشپړې دي، CV مو معیاري دی 🎉","درجه"],
+           fa:["نمره CV شما","بخش‌های ضعیف — این‌ها را اصلاح کنید:","همه بخش‌ها کامل است، CV شما استندرد است 🎉","درجه"],
+           en:["Your CV score","Weak sections — fix these:","All sections complete, your CV is standard 🎉","Grade"]}[curLang];
+  const grade=pct>=90?"A":pct>=75?"B":pct>=55?"C":pct>=35?"D":"E";
+  const col=pct>=75?"#7be3b0":pct>=55?"#ffb03d":"#ff8a7a";
+  const weak=C.filter(c=>c[2]<1).sort((a,b)=>b[0]*(1-b[2])-a[0]*(1-a[2])).slice(0,5);
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">📊 ${L[0]}</b><b style="font-size:22px;color:${col}">${pct}% <span style="font-size:13px;background:${col};color:#10233f;border-radius:99px;padding:2px 10px">${L[3]} ${grade}</span></b></div>
+  <div style="height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:7px 0 6px"><div style="height:100%;width:${pct}%;border-radius:99px;background:linear-gradient(90deg,#f58c20,#1d9e62);transition:width .6s"></div></div>`+
+  (weak.length?`<div style="font-size:12.5px;font-weight:800;color:#ffb03d;margin:4px 0">⚠️ ${L[1]}</div>`+
+   weak.map(c=>`<button type="button" onclick="goStep(${c[1]})" style="display:block;width:100%;text-align:start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e8f1ff;border-radius:10px;padding:7px 10px;margin:4px 0;font-size:13px;cursor:pointer">• ${c[li]} <span style="color:#ffb03d">➡</span></button>`).join("")
+   :`<div style="font-size:13px;color:#7be3b0;font-weight:800">✅ ${L[2]}</div>`);
 }
 document.addEventListener("input",e=>{if(e.target&&e.target.id&&e.target.id.startsWith("f-"))updateScore();});
+document.addEventListener("change",e=>{if(e.target&&e.target.id&&e.target.id.startsWith("f-"))updateScore();});
 function goStep(n){
   document.getElementById("err").textContent="";
   curStep=Math.max(1,Math.min(STEP_T[curLang].names.length,n));
