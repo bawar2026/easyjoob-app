@@ -751,7 +751,8 @@ function updatePreview(){
   const personal=[g("father_name")?"Father: "+g("father_name"):"",g("dob")?"DOB: "+g("dob"):""].filter(Boolean).join("  •  ");
   const edu=[g("education"),[g("university"),g("faculty"),g("grad_year")].filter(Boolean).join(", "),g("school")].filter(Boolean).join("\n");
   const exp=g("work_detail")||((g("experience")&&!/^No experience$/i.test(g("experience")))?g("experience"):"");
-  const extra=[g("trainings")?"Trainings: "+g("trainings"):"",g("certifications")?"Certificates: "+g("certifications"):"",g("awards")?"Awards: "+g("awards"):"",g("achievements")?"Achievements: "+g("achievements"):"",g("volunteer")?"Volunteer: "+g("volunteer"):""].filter(Boolean).join("\n");
+  const grp=(label,v)=>v?label+":\n"+v.split(/[\n;]+/).map(x=>x.replace(/^[•\-\s]+/,"").trim()).filter(Boolean).map(x=>"• "+x).join("\n"):"";
+  const extra=[grp("Trainings",g("trainings")),grp("Certificates",g("certifications")),grp("Awards",g("awards")),grp("Achievements",g("achievements")),grp("Volunteer",g("volunteer"))].filter(Boolean).join("\n");
   const main=sec("SUMMARY",g("summary"))+sec("EXPERIENCE",exp)+sec("EDUCATION",edu)+sec("SKILLS",[g("skills"),g("computer")].filter(Boolean).join("\n"))+sec("LANGUAGES",g("languages"))+sec("MORE",extra)+sec("REFERENCES",g("references"));
   const name=esc(g("full_name")||"Your Name"), job=esc(g("target_job"));
   const rawPhoto=g("photo_data");
@@ -761,10 +762,11 @@ function updatePreview(){
     :`<div style="width:${size}px;height:${size}px;border-radius:50%;background:${bg};border:2px dashed ${border};display:flex;align-items:center;justify-content:center;font-size:${Math.round(size*0.42)}px;margin:${center?"0 auto 12px":"0 0 12px"}">👤</div>`;
   // Exact template previews: 1-6 replicate the user's formats, 7-16 Canva-style variants
   const bullets=v=>v?v.split(/[,;\n•]+/).map(x=>x.trim()).filter(Boolean).map(x=>"• "+x).join("\n"):"";
-  const S={summary:g("summary"),exp,edu,skills:bullets(g("skills")),computer:bullets(g("computer")),lang:bullets(g("languages")),extra,refs:g("references")};
+  const refsB=g("references")?g("references").split(/[\n;]+/).map(x=>x.replace(/^[•\-\s]+/,"").trim()).filter(Boolean).map(x=>"• "+x).join("\n"):"";
+  const totalLen=[g("summary"),exp,edu,g("skills"),g("computer"),g("languages"),extra,refsB].join("").length;
+  const auto3=(totalLen>1500||g("pages")==="3")&&g("pages")!=="no3";
+  const S={summary:g("summary"),exp,edu,skills:bullets(g("skills")),computer:bullets(g("computer")),lang:bullets(g("languages")),extra:auto3?"":extra,refs:auto3?"":refsB};
   const contactLines=[g("phone"),g("email"),g("province"),g("address"),personal].filter(Boolean).join("\n");
-  const totalLen=[S.summary,S.exp,S.edu,S.skills,S.computer,S.lang,S.extra,S.refs].join("").length;
-  const auto3=totalLen>1500&&g("pages")!=="no3";
   window.__compact=g("compact")==="1"&&!auto3;
   const H=(t,style)=>`<div style="${style}">${t}</div>`;
   const FS=window.__compact?11:12.5, LH=window.__compact?1.42:1.6;
@@ -792,7 +794,8 @@ function updatePreview(){
     return `<div style="font-size:${FS-0.5}px;line-height:1.55;margin:3px 0;padding-left:19px;text-indent:-19px"><span style="display:inline-block;width:19px;text-indent:0">${ic}</span>${esc(ln)}</div>`;}).join("");
   const fmtLines=body=>String(body).split("\n").map(x=>x.trim()).filter(Boolean).map(ln=>{
     if(/^[•\-]/.test(ln))return bul(ln);
-    const m=ln.match(/^([^:]{2,28}):\s*(.+)$/);
+    const m=ln.match(/^([^:]{2,28}):\s*(.*)$/);
+    if(m&&!m[2])return `<div style="${base};margin:8px 0 2px;font-weight:800">${esc(m[1])}:</div>`;
     return m?`<div style="${base};margin:3px 0"><b>${esc(m[1])}:</b> ${esc(m[2])}</div>`
             :`<div style="${base};margin:3px 0">${esc(ln)}</div>`;}).join("");
   const fmtBody=(t,body)=>{
@@ -903,10 +906,13 @@ function updatePreview(){
     const p3head=`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`;
     page3=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 3 <button type="button" onclick="removePage3()" style="background:#b91c1c;color:#fff;border:0;border-radius:99px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;margin-inline-start:8px">🗑 دریمه صفحه لرې کړه</button></div><div style="background:${p3bg};margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden;min-height:560px;color:#222"><div style="${p3inner}">
       <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:22px;font-weight:800;color:${c};text-transform:uppercase">${name}</div><div style="font-size:13px;font-weight:700">${job}</div><div style="font-size:11.5px;color:#555;margin-top:4px">${esc(contact)}</div></div>
-      ${SEC("MORE INFORMATION",S.extra,p3head)}
-      ${SEC("TRAININGS / CERTIFICATES",[g("trainings"),g("certifications")].filter(Boolean).join("\n"),p3head)}
-      ${SEC("ACHIEVEMENTS",[g("achievements"),g("awards"),g("volunteer")].filter(Boolean).join("\n"),p3head)}
-      ${SEC("REFERENCES",S.refs,p3head)}
+      ${SEC("TRAININGS & COURSES",grp("",g("trainings")).replace(/^:\n/,""),p3head)}
+      ${SEC("CERTIFICATES",grp("",g("certifications")).replace(/^:\n/,""),p3head)}
+      ${SEC("AWARDS",grp("",g("awards")).replace(/^:\n/,""),p3head)}
+      ${SEC("ACHIEVEMENTS",grp("",g("achievements")).replace(/^:\n/,""),p3head)}
+      ${SEC("VOLUNTEER ACTIVITIES",grp("",g("volunteer")).replace(/^:\n/,""),p3head)}
+      ${SEC("ADDITIONAL INFORMATION",g("page3_text"),p3head)}
+      ${SEC("REFERENCES",refsB,p3head)}
     </div></div></div>`;
   }
   const restoreBtn=(totalLen>1500&&g("pages")==="no3")?`<div style="text-align:center;padding:10px;background:#fff"><button type="button" onclick="restorePage3()" style="background:#0b2c5c;color:#fff;border:0;border-radius:99px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer">➕ دریمه صفحه بېرته اضافه کړه</button></div>`:"";
@@ -1152,8 +1158,8 @@ function addWorkBlock(){
    <button type="button" onclick="aiWorkBlock(this)" style="width:100%;margin-top:6px;background:linear-gradient(90deg,#6d28d9,#9333ea);color:#fff;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer">${{ps:"✨ اتومات شکل مسؤلیتونه جوړول",fa:"✨ ساختن مسئولیت‌ها به شکل اتومات",en:"✨ Auto-write responsibilities"}[curLang]}</button>
    <button type="button" onclick="this.closest('.wf-block').remove();syncWork()" style="margin-top:8px;background:#b91c1c;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer">${L[5]}</button>`;
   box.appendChild(d);
-  d.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",syncWork));
-  d.querySelectorAll("input,select").forEach(e=>e.addEventListener("change",syncWork));
+  d.querySelectorAll("input,select,textarea").forEach(e=>e.addEventListener("input",syncWork));
+  d.querySelectorAll("input,select,textarea").forEach(e=>e.addEventListener("change",syncWork));
 }
 function syncWork(){
   const lines=[...document.querySelectorAll(".wf-block")].map(b=>{
