@@ -407,13 +407,28 @@
 .ej-menu-item:hover,.ej-menu-item:active{transform:translateY(-1px) scale(1.015);background:linear-gradient(135deg,rgba(245,140,32,.38),rgba(255,176,61,.16));box-shadow:0 8px 20px rgba(245,140,32,.28)}
 .ej-menu-ico{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:13px;background:linear-gradient(145deg,#ff8a1e,#ffb03d);box-shadow:0 6px 14px rgba(245,140,32,.4);font-size:19px}
 .ej-menu-arrow{margin-inline-start:auto;color:#ffb03d;font-size:20px}
+/* v202 notifications button + panel (replaces floating help) */
+#notif-btn{position:fixed;top:10px;inset-inline-end:12px;z-index:62;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:linear-gradient(145deg,#ff8a1e,#ffb03d);color:#fff;font-size:21px;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(245,140,32,.55),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .35s,opacity .35s}
+#notif-btn:active{transform:scale(.92)}
+#notif-btn .ej-bell{display:inline-block;animation:ejBell 3.2s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes ejBell{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(14deg)}82%{transform:rotate(-11deg)}88%{transform:rotate(7deg)}94%{transform:rotate(-4deg)}}
+#notif-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:linear-gradient(145deg,#ff3b30,#d81f26);color:#fff;font-size:11.5px;font-weight:900;display:none;place-items:center;border:2px solid #fff;box-shadow:0 4px 10px rgba(216,31,38,.55)}
+#notif-panel{display:none;position:fixed;top:62px;inset-inline-end:12px;z-index:63;width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:linear-gradient(165deg,#143d82,#0a1c3d);border:1px solid rgba(245,140,32,.55);border-radius:24px;padding:14px;box-shadow:0 18px 48px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
+#notif-panel.ej-notif-in{animation:ejMenuIn .38s cubic-bezier(.2,.9,.3,1.25)}
+.ej-notif-item{display:flex;gap:11px;width:100%;text-align:start;background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);color:#fff;padding:12px;border-radius:17px;margin:8px 0;cursor:pointer;font-size:14.5px;line-height:1.75;opacity:0;animation:ejMenuItem .42s ease forwards;transition:transform .16s,background .16s}
+.ej-notif-item:hover,.ej-notif-item:active{transform:translateY(-1px);background:linear-gradient(135deg,rgba(245,140,32,.36),rgba(255,176,61,.15))}
+.ej-notif-ico{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:14px;background:linear-gradient(145deg,#ff8a1e,#ffb03d);box-shadow:0 6px 14px rgba(245,140,32,.4);font-size:19px}
+body.ej-tg-mobile #notif-btn{top:calc(10px + var(--ej-safe-top))!important}
+body.ej-tg-mobile #notif-panel{top:calc(62px + var(--ej-safe-top))!important}
+@media (prefers-reduced-motion:reduce){#notif-btn .ej-bell{animation:none}}
 </style>
 </head>
 <body oncontextmenu="return false">
 <div id="logo-bar" title="Easyjoob" aria-label="Easyjoob" style="position:fixed;top:10px;inset-inline-start:12px;z-index:50;transition:transform .35s,opacity .35s">
   <img src="logo.jpg" style="width:44px;height:44px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.35)">
 </div>
-<button id="help-btn" onclick="toggleHelp()" style="position:fixed;top:10px;inset-inline-end:12px;z-index:50;border:0;background:none;padding:0;transition:transform .35s,opacity .35s"><img src="help.jpg" alt="مرسته" style="width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35);display:block"></button>
+<button id="notif-btn" onclick="toggleNotif()" title="خبرتیاوې" aria-label="خبرتیاوې"><span class="ej-bell">🔔</span><span id="notif-badge"></span></button>
+<div id="notif-panel"><div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px"><b id="notif-title" style="color:#fff;font-size:17.5px">🔔 خبرتیاوې</b><button onclick="toggleNotif()" style="background:rgba(255,255,255,.12);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer">✕</button></div><div id="notif-list"></div></div>
 <main id="helpview" style="display:none;padding-top:64px">
   <button class="back" onclick="showHome()">⬅</button>
   <h2 id="help-title"></h2>
@@ -574,7 +589,7 @@ let lastScrollY = 0;
 window.addEventListener("scroll", () => {
   const y = window.scrollY;
   const hide = Math.abs(y - lastScrollY) > 2;
-  ["logo-bar","help-btn","burger","burger-menu"].forEach(id => {
+  ["logo-bar","notif-btn","burger","burger-menu"].forEach(id => {
     const el = document.getElementById(id);
     if (el) { el.style.transform = hide ? (id==="bottom-nav" ? "translateY(90px)" : "translateY(-80px)") : ""; el.style.opacity = hide ? "0" : "1"; }
   });
@@ -583,7 +598,7 @@ window.addEventListener("scroll", () => {
   if (hv && hv.style.display !== "none" && y > 120) showHome();
   clearTimeout(window._navT);
   window._navT = setTimeout(() => {
-    ["logo-bar","help-btn","burger","burger-menu"].forEach(id => {
+    ["logo-bar","notif-btn","burger","burger-menu"].forEach(id => {
       const el = document.getElementById(id);
       if (el) { el.style.transform = ""; el.style.opacity = "1"; }
     });
@@ -621,7 +636,7 @@ function ejVisible(id){ var e=document.getElementById(id); if(!e) return false; 
 function ejAtHome(){
   if (!ejVisible("homeview")) return false;
   if (document.getElementById("welcome-overlay") || document.querySelector(".ej-overlay")) return false;
-  if (ejVisible("askai-panel") || ejVisible("burger-menu") || ejVisible("alert-panel")) return false;
+  if (ejVisible("askai-panel") || ejVisible("burger-menu") || ejVisible("alert-panel") || ejVisible("notif-panel")) return false;
   var t=document.getElementById("tab-samples"), h=document.getElementById("tab-how");
   if ((t && t.style.display!=="none") || (h && h.style.display!=="none")) return false;
   return true;
@@ -636,6 +651,7 @@ function ejInternalBack(){
   var ov=document.querySelector(".ej-overlay");
   if (ov) { ov.remove(); ejSyncBack(); return true; }
   if (ejVisible("askai-panel")) { toggleAsk(); ejSyncBack(); return true; }
+  if (ejVisible("notif-panel")) { document.getElementById("notif-panel").style.display="none"; ejSyncBack(); return true; }
   if (ejVisible("burger-menu")) { document.getElementById("burger-menu").style.display="none"; ejSyncBack(); return true; }
   if (ejVisible("alert-panel")) { document.getElementById("alert-panel").style.display="none"; ejSyncBack(); return true; }
   if (ejVisible("formview")) {
@@ -831,8 +847,8 @@ const UI = {
          need_more:"⏳ Your form is saved."}}};
 let curLang = "ps", curTier = null;
 function setNav(show){document.getElementById("bottom-nav").style.display="none";
- ["logo-bar","help-btn","burger","askai-btn","wa-float"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=show?"":"none";});
- if(!show){var m=document.getElementById("burger-menu");if(m)m.style.display="none";var a=document.getElementById("askai-panel");if(a)a.style.display="none";}}
+ ["logo-bar","notif-btn","burger","askai-btn","wa-float"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=show?"":"none";});
+ if(!show){var m=document.getElementById("burger-menu");if(m)m.style.display="none";var a=document.getElementById("askai-panel");if(a)a.style.display="none";var np=document.getElementById("notif-panel");if(np)np.style.display="none";}}
 function toggleBurger(){var m=document.getElementById("burger-menu");var open=m.style.display!=="block";
  if(open){var items=[["packs","📦"],["orders","🧾"],["samples","👀"],["alerts","🔔"],["help","❓"],["about","ℹ️"]];
   var labels={ps:["پکیجونه","ستاسو امر","نمونې","دندو خبرتیا","مرسته","زموږ په اړه"],fa:["پکیج‌ها","سفارش شما","نمونه‌ها","اطلاع وظیفه‌ها","کمک","درباره ما"],en:["Packages","My Order","Samples","Job Alerts","Help","About"]}[curLang];
@@ -2187,6 +2203,59 @@ async function saveAlert(enabled){const t=ALERT_T[curLang]||ALERT_T.ps;const uid
    province:document.getElementById("alert-province").value.trim(),lang:curLang,enabled})});
   const d=await r.json();st.textContent=d.ok?(enabled?t.on:t.offd):"⚠️";}catch(e){st.textContent="⚠️";}}
 
+
+/* v202 notifications: job alerts + order status, unseen badge */
+const NOTIF_T={ps:{title:"🔔 خبرتیاوې",empty:"🔕 اوس خبرتیا نشته",loading:"⏳ خبرتیاوې کتل کېږي...",alertOn:"دندو خبرتیا چالان ده",alertOff:"دندو خبرتیا بنده ده",order:"ستاسو امر"},
+fa:{title:"🔔 اطلاعیه‌ها",empty:"🔕 فعلاً اطلاعیه نیست",loading:"⏳ اطلاعیه‌ها بررسی می‌شود...",alertOn:"اطلاع وظیفه‌ها روشن است",alertOff:"اطلاع وظیفه‌ها خاموش است",order:"سفارش شما"},
+en:{title:"🔔 Notifications",empty:"🔕 No notifications yet",loading:"⏳ Checking notifications...",alertOn:"Job alerts are on",alertOff:"Job alerts are off",order:"Your order"}};
+let notifItems=[];
+function notifEsc(t){return String(t||"").replace(/[<>&"]/g,"");}
+function renderNotifTexts(){const t=NOTIF_T[curLang]||NOTIF_T.ps;const el=document.getElementById("notif-title");if(el)el.textContent=t.title;
+ const p=document.getElementById("notif-panel");if(p&&p.style.display==="block")renderNotifList();}
+function notifSeen(){try{return JSON.parse(localStorage.getItem("easyjoob_notif_seen")||"[]");}catch(e){return[];}}
+function updateNotifBadge(){const seen=notifSeen();const n=notifItems.filter(x=>!seen.includes(x.sig)).length;
+ const b=document.getElementById("notif-badge");if(!b)return;b.textContent=n>9?"9+":n;b.style.display=n?"grid":"none";}
+async function collectNotif(){
+ const items=[];
+ const orders=(typeof myOrders==="function"?myOrders():[]).slice(0,3);
+ await Promise.all(orders.map(async o=>{
+   try{const r=await fetch(API+"/status?id="+encodeURIComponent(o.id));const d=await r.json();
+     if(d&&d.status)items.push({kind:"order",id:o.id,status:d.status,name:o.name||"",sig:"order:"+o.id+":"+d.status});
+   }catch(e){}
+ }));
+ const uid=(typeof alertUid==="function")?alertUid():"";
+ if(uid){try{const r=await fetch(API+"/alert?uid="+encodeURIComponent(uid));const d=await r.json();
+   if(d&&d.alert)items.push({kind:"alert",enabled:!!d.alert.enabled,keyword:d.alert.keyword||"",province:d.alert.province||"",sig:"alert:"+(d.alert.keyword||"")+":"+(d.alert.province||"")+":"+!!d.alert.enabled});
+ }catch(e){}}
+ items.sort((a,b)=>(a.kind==="order"?0:1)-(b.kind==="order"?0:1));
+ notifItems=items;updateNotifBadge();return items;
+}
+async function refreshNotifBadge(){try{await collectNotif();}catch(e){}}
+function renderNotifList(){
+ const t=NOTIF_T[curLang]||NOTIF_T.ps;const list=document.getElementById("notif-list");if(!list)return;
+ if(!notifItems.length){list.innerHTML='<div style="text-align:center;color:#cfe0ff;padding:22px 10px;font-size:15px;line-height:1.9">'+t.empty+'</div>';return;}
+ list.innerHTML=notifItems.map(function(x,i){
+   if(x.kind==="order"){const st=(UI[curLang]&&UI[curLang].st&&UI[curLang].st[x.status])||x.status;
+     return '<button class="ej-notif-item" style="animation-delay:'+(i*55)+'ms" onclick="notifGoOrder(\''+x.id+'\')"><span class="ej-notif-ico">🧾</span><span><b>'+t.order+(x.name?" — "+notifEsc(x.name):"")+'</b><br><span style="color:#dbe9ff">'+notifEsc(st)+'</span></span><span class="ej-menu-arrow">›</span></button>';}
+   return '<button class="ej-notif-item" style="animation-delay:'+(i*55)+'ms" onclick="notifGoAlert()"><span class="ej-notif-ico">🔔</span><span><b>'+(x.enabled?t.alertOn:t.alertOff)+'</b><br><span style="color:#dbe9ff">'+notifEsc([x.keyword,x.province].filter(Boolean).join(" • "))+'</span></span><span class="ej-menu-arrow">›</span></button>';
+ }).join("");
+}
+async function toggleNotif(){
+ const p=document.getElementById("notif-panel");const open=p.style.display!=="block";
+ p.style.display=open?"block":"none";
+ if(typeof ejSyncBack==="function")ejSyncBack();
+ if(!open)return;
+ p.classList.remove("ej-notif-in");void p.offsetWidth;p.classList.add("ej-notif-in");
+ renderNotifTexts();
+ const list=document.getElementById("notif-list");
+ if(!notifItems.length)list.innerHTML='<div style="text-align:center;color:#cfe0ff;padding:22px 10px;font-size:15px">'+(NOTIF_T[curLang]||NOTIF_T.ps).loading+'</div>';
+ await collectNotif();renderNotifList();
+ try{localStorage.setItem("easyjoob_notif_seen",JSON.stringify(notifItems.map(x=>x.sig)));}catch(e){}
+ updateNotifBadge();
+}
+function notifGoOrder(id){document.getElementById("notif-panel").style.display="none";showStatus(id);}
+function notifGoAlert(){document.getElementById("notif-panel").style.display="none";burgerGo("alerts");}
+
 async function loadJobs(){
   try{
     const r=await fetch(API+"/jobs"); const d=await r.json();
@@ -2211,7 +2280,7 @@ function render(lang){
   var _ab=document.getElementById("askai-btn"); if(_ab)_ab.textContent="💬 "+({ps:"څه پوښتنه لرې؟",fa:"چه سؤالی داری؟",en:"Have a question?"}[lang]||"څه پوښتنه لرې؟");
   var _at=document.getElementById("ask-title"); if(_at)_at.textContent={ps:"💬 پوښتنه لرئ؟",fa:"💬 سؤال دارید؟",en:"💬 Have a question?"}[lang];
   var _ai=document.getElementById("askai-in"); if(_ai)_ai.placeholder={ps:"پوښتنه ولیکئ...",fa:"سؤال خود را بنویسید...",en:"Write your question..."}[lang];
-  var _hb=document.getElementById("help-btn"); if(_hb){_hb.title={ps:"مرسته",fa:"کمک",en:"Help"}[lang];_hb.setAttribute("aria-label",_hb.title);var _hi=_hb.querySelector("img");if(_hi)_hi.alt=_hb.title;}
+  var _nb=document.getElementById("notif-btn"); if(_nb){_nb.title={ps:"خبرتیاوې",fa:"اطلاعیه‌ها",en:"Notifications"}[lang];_nb.setAttribute("aria-label",_nb.title);} if(typeof renderNotifTexts==="function")renderNotifTexts();
   var _bg=document.getElementById("burger"); if(_bg){_bg.title={ps:"مینو",fa:"منو",en:"Menu"}[lang];_bg.setAttribute("aria-label",_bg.title);}
   var _js=document.getElementById("job-search"); if(_js)_js.placeholder={ps:"🔍 دنده ولټوئ...",fa:"🔍 وظیفه را جستجو کنید...",en:"🔍 Search jobs..."}[lang];
   var _jl=document.getElementById("job-location"); if(_jl)_jl.placeholder={ps:"📍 ځای",fa:"📍 محل",en:"📍 Location"}[lang];
@@ -2299,7 +2368,7 @@ function shareLink(){
     "&text=" + encodeURIComponent("Easyjoob.com — هره ورځ نوې دندې");
   if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else location.href = url;
 }
-render(T[startLang] ? startLang : "ps"); showWelcome();
+render(T[startLang] ? startLang : "ps"); showWelcome(); if(typeof refreshNotifBadge==="function")refreshNotifBadge();
 </script>
 <style>@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}</style>
 <a id="wa-float" href="https://wa.me/93782969523" target="_blank" style="position:fixed;bottom:20px;inset-inline-end:10px;z-index:70;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(37,211,102,.5);font-size:28px;text-decoration:none">💬</a>
