@@ -115,9 +115,11 @@
   /* v188 package RTL organization */
   #packs .card{align-items:center}
   #packs .pack-text{flex:1 1 auto;min-width:0}
-  #packs .pack-title{unicode-bidi:plaintext;line-height:1.55;overflow-wrap:break-word}
+  #packs .pack-title{display:block;text-align:start;unicode-bidi:isolate;line-height:1.55;overflow-wrap:break-word}
+  .pack-plus{unicode-bidi:isolate;margin:0 .3em;font-weight:900}
+  .pack-title bdi,.pack-sub bdi{unicode-bidi:isolate;direction:ltr}
   #packs .pack-title bdi,#packs .pack-sub bdi{unicode-bidi:isolate;direction:ltr}
-  #packs .pack-sub{unicode-bidi:plaintext;line-height:1.6}
+  #packs .pack-sub{display:block;text-align:start;unicode-bidi:isolate;line-height:1.6}
   #packs .price{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:74px;padding:9px 12px;border-radius:16px;background:linear-gradient(135deg,#f58c20,#ffb03d);line-height:1.15;white-space:nowrap}
   #packs .price.free{background:linear-gradient(135deg,#159a5c,#22c172)}
   #packs .price-num{font-size:20px;font-weight:900;letter-spacing:.2px}
@@ -412,10 +414,17 @@ window.addEventListener("scroll", () => {
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) {
   try { tg.ready(); } catch(e) {}
-  try { tg.expand(); } catch(e) {}
-  // Full screen on open (Bot API 8.0+); expand() above is the fallback.
-  try { var _plat=(tg.platform||"").toLowerCase(); var _mob=_plat==="android"||_plat==="ios"||_plat==="android_x"||/android|iphone|ipad/i.test(navigator.userAgent); if(_mob && tg.requestFullscreen) tg.requestFullscreen(); } catch(e) {}
-  try { if (tg.onEvent) tg.onEvent("fullscreenFailed", function(){ try { tg.expand(); } catch(e) {} }); } catch(e) {}
+  // Full screen + expand ONLY on mobile Telegram (android/ios platform).
+  // NEVER on desktop/web (tdesktop, macos, windows, weba, webk, unknown) — UA is not used.
+  var _plat=String(tg.platform||"").toLowerCase();
+  var _mob=(_plat==="android"||_plat==="ios");
+  if (_mob) {
+    try { tg.expand(); } catch(e) {}
+    try { if (tg.requestFullscreen) tg.requestFullscreen(); } catch(e) {}
+    try { if (tg.onEvent) tg.onEvent("fullscreenFailed", function(){ try { tg.expand(); } catch(e) {} }); } catch(e) {}
+  } else {
+    try { if (tg.exitFullscreen) tg.exitFullscreen(); } catch(e) {}
+  }
   try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch(e) {}
 }
 // ---- Mobile / Telegram back: go back INSIDE the app, exit only from home ----
@@ -499,7 +508,7 @@ ps:{dir:"rtl",title:"مسلکي CV",sub:"Cover Letter • دندې ته ثبت �
     ["📄","paid_cv","په خپله CV جوړه کړی + Cover Letter","په Word او PDF کې","۱۰۰ افغانۍ","hot"],
     ["📄","paid_cv_apply","په خپله CV جوړه کړی + Cover Letter + ثبت نام","CV، لیک او دندې ته ثبت نام","۱۵۰ افغانۍ","hot"],
     ["👨‍💼","human_cv","انساني همکار CV + Cover Letter","همکار درسره مرسته کوي، Word او PDF","۱۵۰ افغانۍ","hot"],
-    ["👨‍💼","human_cv_apply","انساني همکار CV + ثبت نام","همکار CV جوړوي او ثبت نام کوي","۲۵۰ افغانۍ","hot"]],
+    ["👨‍💼","human_cv_apply","انساني همکار CV + Cover Letter + ثبت نام","همکار CV جوړوي او ثبت نام کوي","۲۵۰ افغانۍ","hot"]],
   steps:["۱️⃣ پیکج وټاکه","۲️⃣ پیسې په حساب پې ولېږه او سکرین شاټ بوټ ته ورکړه",
          "۳️⃣ خپل معلومات په فورم کې ولیکه","۴️⃣ CV دې په Word او PDF کې په بوټ کې درلېږل کېږي"],
   pay:"💳 تادیه په <b>حساب پې (HesabPay)</b><br><b>0779611341</b><br>که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه، هغوی یې درلېږي."},
@@ -510,9 +519,9 @@ fa:{dir:"rtl",title:"CV مسلکی",sub:"کاور لتر • ثبت‌نام و�
     ["🎁","free_cv","CV رایگان","با لینک خودت ۳۰ نفر را به کانال بیاور","رایگان","free"],
     ["🎁","free_cv_apply","CV رایگان + ثبت‌نام","با لینک خودت ۵۰ نفر را به کانال بیاور","رایگان","free"],
     ["📄","paid_cv","خودتان CV بسازید + کاور لتر","در Word و PDF","۱۰۰ افغانی","hot"],
-    ["📄","paid_cv_apply","خودتان CV بسازید + ثبت‌نام","CV، نامه و ثبت‌نام","۱۵۰ افغانی","hot"],
+    ["📄","paid_cv_apply","خودتان CV بسازید + کاور لتر + ثبت‌نام","CV، نامه و ثبت‌نام","۱۵۰ افغانی","hot"],
     ["👨‍💼","human_cv","همکار انسانی CV + کاور لتر","در Word و PDF","۱۵۰ افغانی","hot"],
-    ["👨‍💼","human_cv_apply","همکار انسانی CV + ثبت‌نام","CV و ثبت‌نام","۲۵۰ افغانی","hot"]],
+    ["👨‍💼","human_cv_apply","همکار انسانی CV + کاور لتر + ثبت‌نام","CV و ثبت‌نام","۲۵۰ افغانی","hot"]],
   steps:["۱️⃣ پکیج را انتخاب کن","۲️⃣ پول را با حساب‌پی بفرست و اسکرین‌شات را به بوټ بده",
          "۳️⃣ معلوماتت را در فورم بنویس","۴️⃣ CV ات در Word و PDF در بوټ فرستاده می‌شود"],
   pay:"💳 پرداخت با <b>حساب‌پی (HesabPay)</b><br><b>0779611341</b><br>اگر بلد نیستی، پیش نماینده حساب‌پی یا صرافی برو، آنها می‌فرستند."},
@@ -523,9 +532,9 @@ en:{dir:"ltr",title:"Professional CV",sub:"Cover Letter • Job Application",pac
     ["🎁","free_cv","Free CV","Bring 30 people to the channel with your link","FREE","free"],
     ["🎁","free_cv_apply","Free CV + Application","Bring 50 people to the channel with your link","FREE","free"],
     ["📄","paid_cv","Make Your Own CV + Cover Letter","In Word and PDF","100 AFN","hot"],
-    ["📄","paid_cv_apply","Make Your Own CV + Application","CV, letter and application","150 AFN","hot"],
+    ["📄","paid_cv_apply","Make Your Own CV + Cover Letter + Application","CV, letter and application","150 AFN","hot"],
     ["👨‍💼","human_cv","Human CV + Cover Letter","In Word and PDF","150 AFN","hot"],
-    ["👨‍💼","human_cv_apply","Human CV + Application","CV and application","250 AFN","hot"]],
+    ["👨‍💼","human_cv_apply","Human CV + Cover Letter + Application","CV and application","250 AFN","hot"]],
   steps:["1️⃣ Choose a package","2️⃣ Pay by HesabPay and send the screenshot to the bot",
          "3️⃣ Fill in your information in the form","4️⃣ Your CV is sent in Word and PDF in the bot"],
   pay:"💳 Pay by <b>HesabPay</b><br><b>0779611341</b><br>If you don't know how, go to a HesabPay agent or money changer — they will send it."}
@@ -709,7 +718,7 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
   curTier = tier;
   const t = T[curLang], ui = UI[curLang];
   const card = t.cards.find(c => c[1] === tier);
-  document.getElementById("form-title").innerHTML = card[0] + " " + bidiLatin(card[2]) + ' <span class="price">' + priceBadge(card[4]) + '</span>';
+  document.getElementById("form-title").innerHTML = card[0] + ' <span class="pack-title" dir="'+T[curLang].dir+'" style="display:inline">' + packTitle(card[2]) + '</span>' + ' <span class="price">' + priceBadge(card[4]) + '</span>';
   document.getElementById("form-note").textContent = tier.startsWith("paid") ? ui.paid : ui.free;
   document.getElementById("backbtn").textContent = ui.back;
   document.getElementById("submitbtn").textContent = ui.submit;
@@ -1986,6 +1995,7 @@ function viewDesignFile(img,label){var d=document.createElement("div");d.classNa
  d.innerHTML='<div oncontextmenu="return false" style="width:min(92vw,420px);aspect-ratio:0.71;border-radius:16px;background:url('+img+') center/cover;box-shadow:0 24px 60px rgba(0,0,0,.7);-webkit-touch-callout:none;user-select:none"></div><div style="color:#ffb03d;font-weight:800;margin-top:12px">'+label+'</div><button style="margin-top:12px;background:#f58c20;color:#fff;border:0;border-radius:99px;padding:12px 34px;font-size:16px;font-weight:800">'+({ps:"✕ بند کړه",fa:"✕ ببند",en:"✕ Close"})[curLang]+'</button>';
  d.onclick=function(){d.remove()};document.body.appendChild(d);}
 
+function packTitle(t){return String(t).split(' + ').map(function(part){return bidiLatin(part);}).join('<span class="pack-plus">+</span>');}
 function bidiLatin(t){return String(t).replace(/(Cover Letter|Make Your Own CV|Human CV|Free CV|Word|PDF|CV|Letter|HesabPay|WhatsApp|Easyjoob\.com|@Easyjoob2026)/g,'<bdi>$1</bdi>');}
 function priceBadge(price,free){var parts=String(price).trim().split(/\s+/);if(parts.length<2)return '<span class="price-num">'+price+'</span>';return '<span class="price-num">'+parts[0]+'</span><span class="price-cur">'+parts.slice(1).join(' ')+'</span>';}
 
@@ -2022,7 +2032,7 @@ function render(lang){
   document.getElementById("packs").innerHTML = t.cards.map(c =>
     `<button class="card ${c[5]==='hot'?'hot':''}" onclick="${c[1].startsWith('free') ? `openFree('${c[1]}')` : `openForm('${c[1]}')`}">
        <span class="icon">${c[0]}</span>
-       <span class="pack-text"><b class="pack-title">${bidiLatin(c[2])}</b><small class="pack-sub">${bidiLatin(c[3])}</small></span>
+       <span class="pack-text"><b class="pack-title" dir="${t.dir}">${packTitle(c[2])}</b><small class="pack-sub" dir="${t.dir}">${bidiLatin(c[3])}</small></span>
        <span class="price ${c[5]==='free'?'free':''}">${priceBadge(c[4],c[5]==='free')}</span>
      </button>`).join("");
   document.getElementById("samples").innerHTML = [1,2,3,4].map(n =>
