@@ -146,11 +146,12 @@
   </div>
   <h2 id="t-jobs">💼 تازه دندې</h2>
   <div style="display:flex;gap:8px;margin:10px 0">
-    <input id="job-search" type="search" oninput="renderJobs()" style="flex:1.4;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px">
-    <input id="job-location" type="search" oninput="renderJobs()" style="flex:1;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px">
+    <input id="job-search" type="search" oninput="jobsShown=10;renderJobs()" style="flex:1.4;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px">
+    <input id="job-location" type="search" oninput="jobsShown=10;renderJobs()" style="flex:1;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px">
   </div>
   <div id="jobs-count" style="font-size:13.5px;color:#bed7fa;margin:4px 2px 8px"></div>
   <div id="jobs-list"></div>
+  <div id="jobs-more" style="text-align:center;margin:14px 0"></div>
   </section>
   <section id="tab-samples" style="display:none">
   <h2 id="t-samples">👀 نمونې وګوره</h2>
@@ -1711,30 +1712,40 @@ async function checkStatus(){
   } catch(e) {}
 }
 
-let latestJobs=[];
-function jobParts(j){const parts=(j.title||"").split(" — ");return{title:j.jobTitle||parts[0]||"",org:j.org||j.organization||parts.slice(1).join(" — ")||"",location:j.location||j.place||j.city||"",deadline:j.deadline||j.closing_date||j.closing||j.last_date||""};}
+let latestJobs=[]; let jobsShown=10;
+function jobParts(j){const parts=(j.title||"").split(" — ");return{title:j.jobTitle||parts[0]||"",org:j.org||j.organization||parts.slice(1).join(" — ")||"",location:j.location||j.place||j.city||"",deadline:j.closing_date||j.deadline||j.closing||j.last_date||""};}
+function normJob(x){return String(x||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+function jobMatch(hay,q){const h=" "+normJob(hay)+" ";return normJob(q).split(" ").filter(Boolean).every(w=>h.includes(w));}
+function closingISO(v){const t=String(v||"").trim();let m=t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");const d=new Date(t);return isNaN(d)?"":d.toISOString().slice(0,10);}
+function fmtClosing(v){const iso=closingISO(v);if(!iso)return v;const d=new Date(iso+"T12:00:00Z");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});}
+function escJob(x){return String(x||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderJobs(){
-  const q=((document.getElementById("job-search")||{}).value||"").toLowerCase().trim();
-  const loc=((document.getElementById("job-location")||{}).value||"").toLowerCase().trim();
+  const q=((document.getElementById("job-search")||{}).value||"").trim();
+  const loc=((document.getElementById("job-location")||{}).value||"").trim();
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kabul"});
   const list=latestJobs.map((j,i)=>({j,i,p:jobParts(j)})).filter(x=>{
-    const hay=(x.p.title+" "+x.p.org+" "+x.p.location).toLowerCase();
-    return (!q||hay.includes(q))&&(!loc||x.p.location.toLowerCase().includes(loc)||hay.includes(loc));});
+    const iso=closingISO(x.p.deadline);
+    if(iso&&iso<today)return false;
+    const hay=x.p.title+" "+x.p.org+" "+x.p.location;
+    return jobMatch(hay,q)&&jobMatch(x.p.location+" "+hay,loc);});
+  const shown=list.slice(0,jobsShown);
   const cnt=document.getElementById("jobs-count");
-  if(cnt)cnt.textContent={ps:list.length+" دندې",fa:list.length+" وظیفه",en:list.length+" jobs"}[curLang];
-  document.getElementById("jobs-list").innerHTML=list.length?list.map(({j,i,p})=>{
+  if(cnt)cnt.textContent={ps:shown.length+" / "+list.length+" دندې",fa:shown.length+" / "+list.length+" وظیفه",en:shown.length+" / "+list.length+" jobs"}[curLang];
+  document.getElementById("jobs-list").innerHTML=shown.length?shown.map(({j,i,p})=>{
       const isNew=(j.date&&j.date===today)||(!j.date&&i<3);
       const badge=isNew?`<span style="background:#e53935;color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.5px">NEW</span>`:"";
-      const chip=t=>t?`<span style="background:rgba(255,255,255,.14);border-radius:99px;padding:3px 9px;font-size:11px">${t}</span>`:"";
-      const dl=p.deadline?chip({ps:"⏳ وروستۍ نېټه: ",fa:"⏳ آخرین تاریخ: ",en:"⏳ Deadline: "}[curLang]+p.deadline):"";
+      const chip=t=>t?`<span style="background:rgba(255,255,255,.14);border-radius:99px;padding:3px 9px;font-size:11px">${escJob(t)}</span>`:"";
+      const dl=p.deadline?chip("📅 Closing Date: "+fmtClosing(p.deadline)):"";
       return `<div style="background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:13px 14px;margin:10px 0;text-align:left" dir="ltr">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-          <b style="font-size:15px;line-height:1.35;cursor:pointer;flex:1" onclick="openJob(latestJobs[${i}].link)">${p.title}</b>${badge}
+          <b style="font-size:15px;line-height:1.35;cursor:pointer;flex:1" onclick="openJob(latestJobs[${i}].link)">${escJob(p.title)}</b>${badge}
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:9px 0">${chip(p.org?"🏢 "+p.org:"")}${chip(p.location?"📍 "+p.location:"")}${chip(j.date?"📅 "+j.date:"")}${dl}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:9px 0">${chip(p.org?"🏢 "+p.org:"")}${chip(p.location?"📍 "+p.location:"")}${dl}</div>
         <button onclick="applyNow(${i})" style="background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13px">Apply Now →</button>
       </div>`;}).join("")
     :`<div class="note" style="text-align:center">${{ps:"دنده ونه موندل شوه",fa:"وظیفه پیدا نشد",en:"No jobs found"}[curLang]}</div>`;
+  const more=document.getElementById("jobs-more");
+  if(more)more.innerHTML=list.length>jobsShown?`<button onclick="jobsShown+=10;renderJobs()" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:12px 34px;font-size:15px;font-weight:800;cursor:pointer">${{ps:"نورې وګوره (View More)",fa:"بیشتر ببینید (View More)",en:"View More"}[curLang]} ⬇</button>`:"";
 }
 async function loadJobs(){
   try{
