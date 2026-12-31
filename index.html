@@ -686,12 +686,12 @@ function goStep(n){
 }
 // Templates 1-4 = user's own formats, 5-6 = user's Canva designs, 7-16 = Canva-style designs
 const TEMPLATES=[
- {n:"Green Professional",c:"#1a7a4a",l:0,img:"design1.jpg"},
- {n:"Grey Modern",c:"#374151",l:1,img:"design2.jpg"},
- {n:"Formal Blue",c:"#0b2c5c",l:3,img:"design3.jpg"},
- {n:"Application Formal",c:"#b91c1c",l:3,img:"design4.jpg"},
- {n:"Brown Cream",c:"#92400e",l:0,img:"design5.jpg?v=33"},
- {n:"Blue Gray",c:"#1d4ed8",l:1,img:"design6.jpg?v=33"},
+ {n:"Green Professional",c:"#47523f",l:0,img:"design1.jpg"},
+ {n:"Grey Modern",c:"#2f5468",l:1,img:"design2.jpg"},
+ {n:"Formal Peach",c:"#f4a261",l:3,img:"design3.jpg"},
+ {n:"Application Formal",c:"#14509e",l:3,img:"design4.jpg"},
+ {n:"Brown Cream",c:"#4a2418",l:0,img:"design5.jpg?v=33"},
+ {n:"Blue Gray",c:"#263645",l:1,img:"design6.jpg?v=33"},
  {n:"Navy Gold",c:"#0b2c5c",l:2,img:"design7.jpg"},{n:"Teal Sidebar",c:"#0f766e",l:0,img:"design8.jpg"},
  {n:"Pink Modern",c:"#9d174d",l:2,img:"design9.jpg"},{n:"Black Minimal",c:"#111827",l:3,img:"design10.jpg"},
  {n:"Royal Blue",c:"#1d4ed8",l:1,img:"design11.jpg"},{n:"Olive Fresh",c:"#4d7c0f",l:0,img:"design12.jpg"},
@@ -718,7 +718,7 @@ function buildDesignBtns(){
    SWATCHES.map(c=>{const selC=((document.getElementById("f-design_color")||{}).value||"")===c;return `<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:42px;height:42px;border-radius:50%;border:${selC?"4px solid #ffb03d":"2px solid #fff"};box-shadow:${selC?"0 0 0 3px #fff,0 0 12px #ffb03d":"none"};background:${c};color:#fff;font-size:18px;font-weight:900;cursor:pointer">${selC?"✓":""}</button>`;}).join("")+
    `</div>`;
 }
-function pickTemplate(n){document.getElementById("f-design").value=String(n);
+function pickTemplate(n){document.getElementById("f-design").value=String(n);const dc=document.getElementById("f-design_color");if(dc)dc.value="";
   buildDesignBtns(); updatePreview();}
 function pickColor(c){const h=document.getElementById("f-design_color"); if(h)h.value=c; buildDesignBtns(); updatePreview();}
 const P3_T={ps:{add:"➕ دریمه صفحه اضافه کړه",remove:"🗑 دریمه صفحه لرې کړه",label:"دریمې صفحې معلومات (که معلومات زیات وي دلته یې ولیکئ)",ph:"نوره تجربه، کورسونه، سرټیفیکټونه، لاسته راوړنې..."},
@@ -773,7 +773,7 @@ function updatePreview(){
     const olive=g("design_color")||"#47523f", beige=`color-mix(in srgb, ${olive} 20%, white)`;
     const lh="font-weight:800;letter-spacing:1.5px;font-size:13px;margin:18px 0 6px";
     const rh="font-weight:800;letter-spacing:1.5px;font-size:13px;margin:16px 0 6px;border-bottom:1px solid #999;padding-bottom:4px";
-    page=`<div style="min-height:560px;background:#fff;color:#222;font-family:Georgia,serif">
+    page=`<div style="min-height:560px;background:linear-gradient(to right, ${beige} 0 36%, #fff 36% 100%);color:#222">
       <div style="display:flex;background:${olive};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
       <div style="flex:1;padding:22px 14px"><div style="font-size:24px;font-weight:800;letter-spacing:1px;text-transform:uppercase">${name}</div><div style="font-size:14px;margin-top:3px">${job}</div></div></div>
       <div style="display:flex"><div style="flex:0 0 36%;background:${beige};padding:0 14px 18px;margin-top:-64px">${photoBox(104,128,"60px 60px 8px 8px","#fff",`color-mix(in srgb, ${olive} 25%, white)`)}
@@ -789,28 +789,21 @@ function updatePreview(){
         <div style="border:2px solid ${slate};border-radius:70px;padding:10px 8px 16px;text-align:center;background:#fff">${photoBox(96,96,"50%","#fff",`color-mix(in srgb, ${slate} 22%, white)`)}${B(contactLines,"font-size:11.5px;line-height:1.8;white-space:pre-line;word-break:break-word;margin-top:8px")}</div>
         ${SEC("EDUCATION",S.edu,pill)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),pill)}${SEC("LANGUAGES",S.lang,pill)}</div>
       <div style="flex:1;padding:4px 16px 18px">${SEC("ABOUT ME",S.summary,pill)}${SEC("EXPERIENCE",S.exp,pill)}${SEC("MORE",S.extra,pill)}${SEC("REFERENCES",S.refs,pill)}</div></div></div>`;
-  }else if(d===3){ // Formal: peach background, orange bars, white cards
+  }else if(d===3){ // Formal Peach: peach page, white header strip, orange bars, white card (matches design3.jpg)
     const orange=g("design_color")||"#f4a261";
-    const bar=`background:${orange};color:#222;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:6px;padding:5px 10px;margin:0 0 7px`;
-    const card=(t,body)=>body?`<div style="background:#fff;border-radius:10px;padding:10px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.08)">${H(t,bar)}${B(body)}</div>`:"";
-    page=`<div style="min-height:560px;background:color-mix(in srgb, ${orange} 22%, white);color:#222;padding:16px 12px">
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div style="flex:0 0 34%">${photoBox(104,104,"50%","#fff",`color-mix(in srgb, ${orange} 25%, white)`)}</div>
-      <div style="flex:1;text-align:center"><div style="font-size:24px;font-weight:800;text-transform:uppercase">${name}</div><div style="height:2px;background:#888;margin:8px 10%"></div><div style="font-size:13px">${job}</div></div></div>
-      <div style="display:flex;gap:12px"><div style="flex:0 0 36%">${card("CONTACT",contactLines)}${card("OBJECTIVE",S.summary)}${card("SKILLS",[S.skills,S.computer,S.lang].filter(Boolean).join("\n"))}</div>
-      <div style="flex:1">${card("EDUCATION",S.edu)}${card("WORK EXPERIENCE",S.exp)}${card("MORE",S.extra)}${card("REFERENCES",S.refs)}</div></div></div>`;
-  }else if(d===4){ // Application Formal: light-blue sidebar, dark-blue bars
+    const bar=`background:${orange};color:#222;font-weight:800;letter-spacing:1px;font-size:12px;padding:5px 10px;margin:14px -14px 7px`;
+    page=`<div style="min-height:560px;background:color-mix(in srgb, ${orange} 28%, white);color:#222;padding:14px 12px">
+      <div style="background:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:12px"><div style="flex:0 0 64px">${photoBox(60,60,"50%",orange,"#fff")}</div>
+      <div style="flex:1;text-align:center"><div style="font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase">${name}</div><div style="font-size:12px;color:#555;margin-top:2px">${job}</div></div><div style="flex:0 0 64px"></div></div>
+      <div style="background:#fff;padding:6px 14px 16px">${SEC("CONTACT",contactLines,bar)}${SEC("PROFILE",S.summary,bar)}${SEC("WORK EXPERIENCE",S.exp,bar)}${SEC("EDUCATION",S.edu,bar)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),bar)}${SEC("LANGUAGES",S.lang,bar)}${SEC("MORE",S.extra,bar)}${SEC("REFERENCES",S.refs,bar)}</div></div>`;
+  }else if(d===4){ // Application Formal: navy top bar, blue name, single column (matches design4.jpg)
     const blue=g("design_color")||"#14509e";
-    const bar=`background:${blue};color:#fff;font-weight:800;font-size:13px;padding:5px 10px;margin:14px -12px 7px`;
-    page=`<div style="min-height:560px;background:#fff;color:#222;display:flex">
-      <div style="flex:0 0 34%;background:color-mix(in srgb, ${blue} 30%, white);padding:14px 12px 18px">${photoBox(100,100,"50%","#fff",`color-mix(in srgb, ${blue} 20%, white)`)}
-        ${SEC("Contact",contactLines,bar)}${SEC("personal INFO",personal,bar)}${SEC("Education",S.edu,bar)}${SEC("Language",S.lang,bar)}${SEC("Computer skills",S.computer,bar)}</div>
-      <div style="flex:1;padding:18px 16px"><div style="font-size:25px;font-weight:800;color:${blue};text-transform:uppercase">${name}</div>
-        <div style="font-size:14px;font-weight:800;color:${blue};text-transform:uppercase;margin:4px 0 12px">${job}</div>
-        ${SEC("PROFESSIONAL PROFILE",S.summary,`font-weight:800;color:${blue};font-size:14px;margin:10px 0 5px`)}
-        ${SEC("Professional Experience",S.exp,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`)}
-        ${SEC("More",S.extra,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`)}
-        ${SEC("References",S.refs,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`)}
-        ${S.skills?SEC("Skills",S.skills,`font-weight:800;color:${blue};font-size:14px;margin:14px 0 5px`):""}</div></div>`;
+    const h=`font-weight:800;color:${blue};font-size:13px;letter-spacing:1px;border-bottom:1.5px solid ${blue};padding-bottom:3px;margin:16px 0 6px`;
+    page=`<div style="min-height:560px;background:#fff;color:#222">
+      <div style="background:${blue};color:#fff;text-align:center;font-weight:800;letter-spacing:3px;font-size:13px;padding:9px">CURRICULUM VITAE</div>
+      <div style="padding:16px 18px"><div style="display:flex;gap:14px;align-items:center"><div style="flex:0 0 84px">${photoBox(80,80,"50%",blue,"#eef4fb")}</div>
+      <div><div style="font-size:24px;font-weight:800;color:${blue};letter-spacing:1px;text-transform:uppercase">${name}</div><div style="font-size:13px;font-weight:700;margin-top:2px">${job}</div><div style="font-size:11.5px;color:#444;margin-top:4px;white-space:pre-line">${esc(contactLines)}</div></div></div>
+      ${SEC("PROFESSIONAL PROFILE",S.summary,h)}${SEC("PROFESSIONAL EXPERIENCE",S.exp,h)}${SEC("EDUCATION",S.edu,h)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),h)}${SEC("LANGUAGES",S.lang,h)}${SEC("PERSONAL INFORMATION",personal,h)}${SEC("MORE",S.extra,h)}${SEC("REFERENCES",S.refs,h)}</div></div>`;
   }else if(d===5){ // Brown Cream: brown frame, cream columns, dark-brown pills
     const brown=g("design_color")||"#4a2418", frame=`color-mix(in srgb, ${brown} 55%, white)`;
     const pill=`background:${brown};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`;
@@ -835,8 +828,11 @@ function updatePreview(){
     const hStyle=variant===0?`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`
       :variant===1?`font-weight:800;letter-spacing:1.5px;font-size:13px;color:${c};border-bottom:2px solid ${c};padding-bottom:4px;margin:16px 0 6px`
       :`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;padding:6px 10px;margin:16px 0 7px`;
-    const left=SEC("CONTACT",contactLines,hStyle)+SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),hStyle)+SEC("LANGUAGES",S.lang,hStyle)+SEC("REFERENCES",S.refs,hStyle);
-    const right=SEC("PROFILE",S.summary,hStyle)+SEC("EXPERIENCE",S.exp,hStyle)+SEC("EDUCATION",S.edu,hStyle)+SEC("MORE",S.extra,hStyle);
+    const sideH=`font-weight:800;letter-spacing:1.5px;font-size:12px;color:#fff;border-bottom:2px solid #fff;padding-bottom:4px;margin:16px 0 6px`;
+    const barH=`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;padding:6px 10px;margin:16px 0 7px`;
+    const leftH=layout===0?sideH:hStyle, rightH=layout===0?barH:hStyle;
+    const left=SEC("CONTACT",contactLines,leftH)+SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),leftH)+SEC("LANGUAGES",S.lang,leftH)+SEC("REFERENCES",S.refs,leftH);
+    const right=SEC("PROFILE",S.summary,rightH)+SEC("EXPERIENCE",S.exp,rightH)+SEC("EDUCATION",S.edu,rightH)+SEC("MORE",S.extra,rightH);
     if(layout===0){
       page=`<div style="min-height:560px;background:#fff;color:#222;display:flex"><div style="flex:0 0 36%;background:${c};color:#fff;padding:18px 14px">${photoBox(100,100,"50%","#fff","rgba(255,255,255,.25)")}<div style="font-size:20px;font-weight:800;text-transform:uppercase;margin-top:12px">${name}</div><div style="font-size:13px;margin:3px 0 8px">${job}</div>${left}</div><div style="flex:1;padding:6px 16px 18px">${right}</div></div>`;
     }else if(layout===1){
@@ -844,7 +840,7 @@ function updatePreview(){
     }else if(layout===2){
       page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px"><div style="text-align:center">${photoBox(104,104,"50%",c,`color-mix(in srgb, ${c} 25%, white)`)}<div style="font-size:25px;font-weight:800;color:${c};text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;letter-spacing:2px;text-transform:uppercase">${job}</div><div style="height:3px;background:${c};width:60%;margin:12px auto 0"></div></div>${right}${left}</div>`;
     }else{
-      page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px;border-top:12px solid ${c}">${photoBox(96,96,"50%",c,`color-mix(in srgb, ${c} 25%, white)`)}<div style="font-size:24px;font-weight:800;text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;font-weight:800;color:${c};text-transform:uppercase">${job}</div>${right}${left}</div>`;
+      page=`<div style="min-height:560px;background:#fff;color:#222;padding:20px 18px"><div style="width:96px">${photoBox(96,96,"50%",c,`color-mix(in srgb, ${c} 25%, white)`)}</div><div style="font-size:24px;font-weight:800;text-transform:uppercase;margin-top:10px">${name}</div><div style="font-size:13px;font-weight:800;color:${c};text-transform:uppercase">${job}</div>${right}${left}</div>`;
     }
   }
   const letter=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;line-height:1.5;text-align:justify;text-justify:inter-word;hyphens:auto">
