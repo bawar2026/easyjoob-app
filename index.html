@@ -172,6 +172,34 @@
   #pay-box.pair-human .price{background:linear-gradient(135deg,#5e35b1,#7c4dff 55%,#b388ff)!important;box-shadow:0 12px 26px rgba(124,77,255,.55)}
   #pay-box.pair-self .price{background:linear-gradient(135deg,#ff7a00,#f58c20 45%,#ffb03d 80%,#ffd166)!important;box-shadow:0 12px 26px rgba(245,140,32,.55)}
   @media (prefers-reduced-motion:reduce){#packs .price,#packs .card::after,#form-title .price,#pay-box .price,#pay-title::before,#free-title::before{animation:none}}
+
+  /* v193 payment QR + screenshot beautify */
+  #qr-card{position:relative;overflow:hidden;text-align:center;margin:14px 0;padding:20px 16px 16px;border-radius:26px;background:linear-gradient(150deg,rgba(24,90,180,.38),rgba(13,42,92,.72));border:1.5px solid rgba(255,176,61,.75);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+  #qr-card::before{content:"";position:absolute;inset:-45% auto -45% -25%;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:builderShine 4.2s ease-in-out infinite;pointer-events:none}
+  #qr-card.pair-human{background:linear-gradient(150deg,rgba(109,61,240,.42),rgba(36,16,79,.78));border-color:rgba(179,136,255,.85)}
+  .qr-frame{position:relative;display:inline-block;background:#fff;padding:12px;border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.42),0 0 0 4px rgba(245,140,32,.28)}
+  .qr-frame::before,.qr-frame::after{content:"";position:absolute;width:30px;height:30px;border:4px solid #f58c20;pointer-events:none}
+  .qr-frame::before{top:-7px;inset-inline-start:-7px;border-inline-end:0;border-bottom:0;border-start-start-radius:14px}
+  .qr-frame::after{bottom:-7px;inset-inline-end:-7px;border-inline-start:0;border-top:0;border-end-end-radius:14px}
+  #qr-card.pair-human .qr-frame{box-shadow:0 14px 32px rgba(0,0,0,.42),0 0 0 4px rgba(124,77,255,.35)}
+  #qr-card.pair-human .qr-frame::before,#qr-card.pair-human .qr-frame::after{border-color:#9d6bff}
+  .qr-frame img{display:block;width:230px;max-width:72vw;border-radius:14px}
+  #qr-scan{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px auto 2px;max-width:420px;padding:12px 16px;border-radius:999px;background:linear-gradient(135deg,#ff7a00,#f58c20 45%,#ffb03d);color:#fff;font-size:16.5px;font-weight:900;line-height:1.6;box-shadow:0 12px 26px rgba(245,140,32,.5),inset 0 1px 0 rgba(255,255,255,.6);text-shadow:0 2px 7px rgba(122,52,0,.4);animation:qrPulse 2.8s ease-in-out infinite}
+  #qr-card.pair-human #qr-scan{background:linear-gradient(135deg,#5e35b1,#7c4dff 55%,#b388ff);box-shadow:0 12px 26px rgba(124,77,255,.52),inset 0 1px 0 rgba(255,255,255,.55)}
+  @keyframes qrPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.025);filter:brightness(1.1)}}
+  #shot-card{margin-top:16px;padding:18px 16px;border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1.5px dashed rgba(255,176,61,.8);box-shadow:0 14px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22);text-align:center;transition:border-color .25s,background .25s}
+  #shot-card.pair-human{border-color:rgba(179,136,255,.85)}
+  #shot-card.done{border-style:solid;border-color:rgba(53,196,127,.9);background:linear-gradient(150deg,rgba(21,154,92,.22),rgba(255,255,255,.04))}
+  #shot-label{display:block;font-size:17px;font-weight:900;margin-bottom:6px;color:#fff}
+  #shot-hint{display:block;font-size:13.5px;font-weight:700;line-height:1.7;color:#cfe0f7;margin-bottom:14px}
+  #shot-card.done #shot-hint{color:#7dffb8}
+  .shot-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:min(320px,100%);padding:15px 22px;border-radius:18px;background:linear-gradient(135deg,#185ab4,#2f7de1);border:1.5px solid rgba(255,255,255,.5);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 12px 26px rgba(24,90,180,.5),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s,box-shadow .2s}
+  .shot-btn:active{transform:scale(.97)}
+  #shot-card.pair-human .shot-btn{background:linear-gradient(135deg,#6d3df0,#9d6bff);box-shadow:0 12px 26px rgba(109,61,240,.52),inset 0 1px 0 rgba(255,255,255,.5)}
+  #shot-card.done .shot-btn{background:linear-gradient(135deg,#0f8a50,#22c172);box-shadow:0 12px 26px rgba(29,158,98,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+  #shot{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  #shot-preview{display:none;width:100%;max-height:420px;object-fit:contain;background:#fff;border-radius:18px;margin-top:16px;border:2px solid rgba(53,196,127,.75);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  @media (prefers-reduced-motion:reduce){#qr-card::before,#qr-scan{animation:none}}
   .bidi-ltr{unicode-bidi:isolate;direction:ltr;display:inline-block}
   /* v185 responsive: all mobiles 320px to large */
   html,body{width:100%;max-width:100%;overflow-x:clip}
@@ -343,12 +371,13 @@
   <h2 id="pay-title"></h2>
   <div class="note" id="pay-note"></div>
   <a href="https://wa.me/93782969523" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;font-weight:800;font-size:16px;border-radius:16px;padding:13px;margin:12px 0;text-decoration:none;box-shadow:0 8px 20px rgba(37,211,102,.4)"><svg width="26" height="26" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 29l7.3-1.9c1.2.7 2.6 1 4.1 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.3 0-2.6-.4-3.8-1l-.3-.2-2.8.7.8-2.7-.2-.3c-.7-1.2-1.1-2.5-1.1-3.9 0-4.1 3.3-7.4 7.4-7.4s7.4 3.3 7.4 7.4-3.3 7.4-7.4 7.4zm4-5.5c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-2.3-1.1-3.8-3.2-4-3.4-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.1-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg> WhatsApp: 0782969523</a>
-  <div style="text-align:center"><img src="qr.jpg" alt="HesabPay QR"
-    style="width:230px;max-width:80%;border-radius:18px;background:#fff;padding:8px"></div>
+  <div id="qr-card"><span class="qr-frame"><img src="qr.jpg" alt="HesabPay QR"></span>
+    <div id="qr-scan"></div></div>
   <div class="pay" id="pay-box"></div>
-  <div class="field" style="margin-top:16px"><label id="shot-label"></label>
-    <input id="shot" type="file" accept="image/*"></div>
-  <img id="shot-preview" style="display:none;width:100%;border-radius:16px;margin-bottom:12px">
+  <div id="shot-card"><label id="shot-label"></label><span id="shot-hint"></span>
+    <label class="shot-btn" for="shot" id="shot-btn"></label>
+    <input id="shot" type="file" accept="image/*">
+    <img id="shot-preview" alt=""></div>
   <button class="submit" id="pay-submit" onclick="submitOrder()"></button>
   <p class="err" id="pay-err"></p>
 </main>
@@ -634,7 +663,7 @@ const UI = {
      free:"فورمه ډکه کړه. که دې شمېر پوره وي، CV به دې جوړ شي؛ که نه وي، بوټ به دې لینک او شمېر در وښيي.",
      err:"نوم او د تلیفون سمه شمېره ولیکه، او ستوري (*) لرونکي ځایونه ډک کړه.",
      sent:"✅ فورمه ولېږل شوه! بوټ ته لاړ شه.",
-     payTitle:"💳 تادیه", shot:"د تادیې سکرین شاټ وټاکه *", sendOrder:"✅ امر ولېږه",
+     payTitle:"💳 تادیه", shot:"📸 د تادیې سکرین شاټ *", qrScan:"📷 دا کوډ په خپل حساب‌پی کې سکن کړی", shotBtn:"📎 سکرین شاټ وټاکه", shotHint:"د تادیې سکرین شاټ دلته واچوه، بیا «امر ولېږه» ووهه", shotDone:"✅ سکرین شاټ وټاکل شو — اوس «امر ولېږه» ووهه", sendOrder:"✅ امر ولېږه",
      payNote:"پیسې په حساب پې دې شمېرې ته ولېږه، بیا سکرین شاټ دلته واچوه او امر ولېږه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه. که په بلې وسیلې پیسې لېږې، په واټساپ اړیکه ونیسه: 0782969523",
      needShot:"لومړی د تادیې سکرین شاټ وټاکه.", sending:"لېږل کېږي...",
      stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
@@ -652,7 +681,7 @@ const UI = {
      free:"فورم را پر کن. اگر شمارت کامل باشد CV ساخته می‌شود؛ اگر نه، بوټ لینک و شمارت را نشان می‌دهد.",
      err:"نام و شماره تلفن درست را بنویس و جاهای ستاره‌دار (*) را پر کن.",
      sent:"✅ فورم فرستاده شد! به بوټ برو.",
-     payTitle:"💳 پرداخت", shot:"اسکرین‌شات پرداخت را انتخاب کن *", sendOrder:"✅ سفارش را بفرست",
+     payTitle:"💳 پرداخت", shot:"📸 اسکرین‌شات پرداخت *", qrScan:"📷 این کد را در حساب‌پی خود اسکن کنید", shotBtn:"📎 اسکرین‌شات را انتخاب کن", shotHint:"اسکرین‌شات پرداخت را اینجا بگذار، بعد «سفارش را بفرست» را بزن", shotDone:"✅ اسکرین‌شات انتخاب شد — حالا «سفارش را بفرست» را بزن", sendOrder:"✅ سفارش را بفرست",
      payNote:"پول را با حساب‌پی به این شماره بفرست، بعد اسکرین‌شات را اینجا بگذار و سفارش را بفرست. اگر بلد نیستی، پیش نماینده حساب‌پی یا صرافی برو. اگر با وسیله دیگری پول می‌فرستی، در واتساپ تماس بگیر: 0782969523",
      needShot:"اول اسکرین‌شات پرداخت را انتخاب کن.", sending:"فرستاده می‌شود...",
      stTitle:"🧾 سفارش شما", refresh:"🔄 حالت را ببین", home:"⬅ صفحه اول",
@@ -670,7 +699,7 @@ const UI = {
      free:"Fill the form. If your count is complete your CV will be made; otherwise the bot shows your link and count.",
      err:"Write your name and a correct phone number, and fill the starred (*) fields.",
      sent:"✅ Form sent! Go to the bot.",
-     payTitle:"💳 Payment", shot:"Choose the payment screenshot *", sendOrder:"✅ Send the order",
+     payTitle:"💳 Payment", shot:"📸 Payment screenshot *", qrScan:"📷 Scan this code in your HesabPay app", shotBtn:"📎 Choose screenshot", shotHint:"Add the payment screenshot here, then tap \u201cSend the order\u201d", shotDone:"✅ Screenshot chosen — now tap \u201cSend the order\u201d", sendOrder:"✅ Send the order",
      payNote:"Send the money by HesabPay to this number, then add the screenshot here and send the order. If you don't know how, go to a HesabPay agent or money changer. If you pay by another method, contact on WhatsApp: 0782969523",
      needShot:"First choose the payment screenshot.", sending:"Sending...",
      stTitle:"🧾 Your order", refresh:"🔄 Check status", home:"⬅ Home",
@@ -1569,7 +1598,13 @@ function showPay(){ setNav(false);
   document.getElementById("pay-note").textContent = ui.payNote;
   document.getElementById("pay-box").innerHTML =
     "💳 <b class=\"bidi-ltr\">HesabPay</b><br><b class=\"bidi-ltr\">0779611341</b><br><span class=\"price\" style=\"display:inline-flex;flex-direction:column;align-items:center;padding:8px 22px;border-radius:16px;background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;line-height:1.15\"><span style=\"font-size:24px;font-weight:900\">" + (curLang==="en"?AMOUNT[curTier]:({100:"۱۰۰",150:"۱۵۰",250:"۲۵۰"}[AMOUNT[curTier]]||AMOUNT[curTier])) + "</span><span style=\"font-size:12px;font-weight:800\">" + ({ps:"افغانۍ",fa:"افغانی",en:"AFN"}[curLang]) + "</span></span>";
+  document.getElementById("qr-card").className=pairClass(curTier);
+  document.getElementById("qr-scan").textContent = ui.qrScan;
+  document.getElementById("shot-card").className=pairClass(curTier);
   document.getElementById("shot-label").textContent = ui.shot;
+  document.getElementById("shot-hint").textContent = ui.shotHint;
+  document.getElementById("shot-btn").textContent = ui.shotBtn;
+  if(document.getElementById("shot").files[0]){document.getElementById("shot-card").classList.add("done");document.getElementById("shot-hint").textContent=ui.shotDone;}
   document.getElementById("pay-submit").textContent = ui.sendOrder;
   document.getElementById("pay-err").textContent = "";
   document.getElementById("formview").style.display = "none";
@@ -1582,7 +1617,9 @@ document.addEventListener("change", e => {
   if (e.target.id !== "shot" || !e.target.files[0]) return;
   const img = document.getElementById("shot-preview");
   img.src = URL.createObjectURL(e.target.files[0]);
-  img.style.display = "";
+  img.style.display = "block";
+  const card=document.getElementById("shot-card"); if(card)card.classList.add("done");
+  const hint=document.getElementById("shot-hint"); if(hint)hint.textContent=UI[curLang].shotDone;
 });
 function readShot(){
   return new Promise(resolve => {
