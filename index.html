@@ -200,6 +200,30 @@
   #shot{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
   #shot-preview{display:none;width:100%;max-height:420px;object-fit:contain;background:#fff;border-radius:18px;margin-top:16px;border:2px solid rgba(53,196,127,.75);box-shadow:0 14px 30px rgba(0,0,0,.4)}
   @media (prefers-reduced-motion:reduce){#qr-card::before,#qr-scan{animation:none}}
+  /* v194 payment page color = selected package pair color (self blue-orange / human purple / free green) */
+  #payview.pair-self #pay-title{background:linear-gradient(135deg,#123a7d,#185ab4 55%,#0d2a5c);border-color:rgba(255,176,61,.8)}
+  #payview.pair-self #pay-note{border-color:rgba(255,176,61,.55);background:rgba(24,90,180,.16)}
+  #payview.pair-self #pay-box{background:rgba(245,140,32,.14);border-color:rgba(245,140,32,.55)}
+  #payview.pair-self #shot-card{border-color:rgba(255,176,61,.8)}
+  #payview.pair-self .shot-btn{background:linear-gradient(135deg,#185ab4,#2f7de1);box-shadow:0 12px 26px rgba(24,90,180,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+  #payview.pair-self #pay-submit{background:linear-gradient(135deg,#ff7a00,#f58c20 45%,#ffb03d);box-shadow:0 12px 26px rgba(245,140,32,.5)}
+  #payview.pair-self #pay-back{border-color:rgba(255,176,61,.7);background:rgba(245,140,32,.18)}
+  #payview.pair-human #pay-note{border-color:rgba(179,136,255,.6);background:rgba(109,61,240,.16)}
+  #payview.pair-human #pay-box{background:rgba(124,77,255,.16);border-color:rgba(179,136,255,.6)}
+  #payview.pair-human #pay-submit{background:linear-gradient(135deg,#5e35b1,#7c4dff 55%,#b388ff);box-shadow:0 12px 26px rgba(124,77,255,.52)}
+  #payview.pair-human #pay-back{border-color:rgba(179,136,255,.75);background:rgba(109,61,240,.2)}
+  #payview.pair-free #pay-note{border-color:rgba(53,196,127,.6);background:rgba(21,154,92,.16)}
+  #payview.pair-free #qr-card{background:linear-gradient(150deg,rgba(21,154,92,.4),rgba(11,92,56,.78));border-color:rgba(53,196,127,.85)}
+  #payview.pair-free .qr-frame{box-shadow:0 14px 32px rgba(0,0,0,.42),0 0 0 4px rgba(53,196,127,.35)}
+  #payview.pair-free .qr-frame::before,#payview.pair-free .qr-frame::after{border-color:#35c47f}
+  #payview.pair-free #qr-scan{background:linear-gradient(135deg,#0f8a50,#1d9e62 55%,#35c47f);box-shadow:0 12px 26px rgba(29,158,98,.52),inset 0 1px 0 rgba(255,255,255,.55)}
+  #payview.pair-free #pay-box{background:rgba(29,158,98,.16);border-color:rgba(53,196,127,.6)}
+  #payview.pair-free #pay-box .price{background:linear-gradient(135deg,#0f8a50,#1d9e62 55%,#35c47f)!important;box-shadow:0 12px 26px rgba(29,158,98,.55)}
+  #payview.pair-free #shot-card{border-color:rgba(53,196,127,.85)}
+  #payview.pair-free .shot-btn{background:linear-gradient(135deg,#0f8a50,#22c172);box-shadow:0 12px 26px rgba(29,158,98,.52),inset 0 1px 0 rgba(255,255,255,.5)}
+  #payview.pair-free #pay-submit{background:linear-gradient(135deg,#0f8a50,#1d9e62 55%,#35c47f);box-shadow:0 12px 26px rgba(29,158,98,.52)}
+  #payview.pair-free #pay-back{border-color:rgba(53,196,127,.75);background:rgba(21,154,92,.2)}
+  #payview #shot-card.done .shot-btn{background:linear-gradient(135deg,#0f8a50,#22c172);box-shadow:0 12px 26px rgba(29,158,98,.5),inset 0 1px 0 rgba(255,255,255,.5)}
   .bidi-ltr{unicode-bidi:isolate;direction:ltr;display:inline-block}
   /* v185 responsive: all mobiles 320px to large */
   html,body{width:100%;max-width:100%;overflow-x:clip}
@@ -1594,6 +1618,7 @@ const API = "https://easyjoob-app-api.easyjoob2026.workers.dev";
 const AMOUNT = {paid_cv:100, paid_cv_apply:150, human_cv:150, human_cv_apply:250};
 function showPay(){ setNav(false);
   const ui = UI[curLang];
+  document.getElementById("payview").className=pairClass(curTier);
   document.getElementById("pay-title").className=pairClass(curTier); document.getElementById("pay-box").className="pay "+pairClass(curTier); document.getElementById("pay-title").textContent = ui.payTitle;
   document.getElementById("pay-note").textContent = ui.payNote;
   document.getElementById("pay-box").innerHTML =
