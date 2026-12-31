@@ -686,12 +686,12 @@ function goStep(n){
 }
 // Templates 1-4 = user's own formats, 5-6 = user's Canva designs, 7-16 = Canva-style designs
 const TEMPLATES=[
- {n:"Green Professional",c:"#47523f",l:0,img:"design1.jpg"},
- {n:"Grey Modern",c:"#2f5468",l:1,img:"design2.jpg"},
- {n:"Formal Peach",c:"#f4a261",l:3,img:"design3.jpg"},
- {n:"Application Formal",c:"#14509e",l:3,img:"design4.jpg"},
- {n:"Brown Cream",c:"#4a2418",l:0,img:"design5.jpg?v=33"},
- {n:"Blue Gray",c:"#263645",l:1,img:"design6.jpg?v=33"},
+ {n:"Green Professional",c:"#1a7a4a",l:0,img:"design1.jpg"},
+ {n:"Grey Modern",c:"#374151",l:1,img:"design2.jpg"},
+ {n:"Formal Blue",c:"#0b2c5c",l:3,img:"design3.jpg"},
+ {n:"Application Formal",c:"#b91c1c",l:3,img:"design4.jpg"},
+ {n:"Brown Cream",c:"#92400e",l:0,img:"design5.jpg?v=33"},
+ {n:"Blue Gray",c:"#1d4ed8",l:1,img:"design6.jpg?v=33"},
  {n:"Navy Gold",c:"#0b2c5c",l:2,img:"design7.jpg"},{n:"Teal Sidebar",c:"#0f766e",l:0,img:"design8.jpg"},
  {n:"Pink Modern",c:"#9d174d",l:2,img:"design9.jpg"},{n:"Black Minimal",c:"#111827",l:3,img:"design10.jpg"},
  {n:"Royal Blue",c:"#1d4ed8",l:1,img:"design11.jpg"},{n:"Olive Fresh",c:"#4d7c0f",l:0,img:"design12.jpg"},
@@ -699,41 +699,24 @@ const TEMPLATES=[
  {n:"Orange Modern",c:"#ea580c",l:1,img:"design15.jpg"},{n:"Dark Elegant",c:"#000000",l:2,img:"design16.jpg"}];
 const TPL_COLS=TEMPLATES.map(t=>t.c);
 const SWATCHES=["#47523f","#2f5468","#263645","#5b7a8c","#7a8b6f","#8c6a5b","#6b7f9e","#4f6f6a","#7d5a6e","#5a5a5a","#8a7a5b","#3e5c76"];
-function tplThumb(t,i){
-  return `<span id="thumb-${i+1}" style="display:block;aspect-ratio:0.71;overflow:hidden;background:#fff;position:relative"></span>`;
-}
-function fillThumbs(){
-  const dEl=document.getElementById("f-design"); if(!dEl)return;
-  const cur=dEl.value;
-  const sample={full_name:"Ahmad Karimi",target_job:"Teacher",phone:"+93 700 000 000",email:"ahmad@email.com",province:"Kabul",
-    summary:"Experienced and dedicated professional with strong communication skills and a proven record of quality work.",
-    work_detail:"Teacher — Kabul School (2020–2024)\n• Taught classes and prepared lessons\n• Helped students improve results",
-    education:"Bachelor Degree, Kabul University, 2020",skills:"Teaching, Communication, Teamwork",computer:"Word, Excel, Internet",
-    languages:"Pashto, Dari, English",references:"Available on request"};
-  const saved={};
-  Object.keys(sample).forEach(k=>{const e=document.getElementById("f-"+k);if(e){saved[k]=e.value;if(!e.value)e.value=sample[k];}});
-  for(let n=1;n<=16;n++){
-    const th=document.getElementById("thumb-"+n); if(!th)continue;
-    dEl.value=String(n); updatePreview();
-    const pv=document.getElementById("pv-cv");
-    const pageHtml=pv&&pv.firstElementChild&&pv.firstElementChild.children[1]?pv.firstElementChild.children[1].innerHTML:"";
-    const w=th.clientWidth||170, scale=w/540;
-    th.innerHTML=`<div style="width:540px;transform:scale(${scale});transform-origin:top left;pointer-events:none">${pageHtml}</div>`;
-  }
-  Object.keys(saved).forEach(k=>{const e=document.getElementById("f-"+k);if(e)e.value=saved[k];});
-  dEl.value=cur||"4"; updatePreview();
+function tplThumb(t){
+  if(t.img)return `<span style="display:block;aspect-ratio:0.71;background:url(${t.img}) center/cover"></span>`;
+  const lines=`<span style="display:block;height:34px;margin:6px;background:repeating-linear-gradient(#d7dee9 0 3px,transparent 3px 8px)"></span>`;
+  if(t.l===0)return `<span style="display:flex;aspect-ratio:0.71"><span style="flex:0 0 36%;background:${t.c}"></span><span style="flex:1">${lines}</span></span>`;
+  if(t.l===1)return `<span style="display:block;aspect-ratio:0.71"><span style="display:block;height:34%;background:${t.c}"></span>${lines}</span>`;
+  if(t.l===2)return `<span style="display:block;aspect-ratio:0.71;text-align:center;padding-top:8px"><span style="display:block;width:26px;height:26px;border-radius:50%;background:${t.c};margin:0 auto"></span>${lines}</span>`;
+  return `<span style="display:block;aspect-ratio:0.71;border-top:8px solid ${t.c}">${lines}</span>`;
 }
 function buildDesignBtns(){
   const st=STEP_T[curLang];
   const sel=parseInt((document.getElementById("f-design")||{}).value)||4;
   document.getElementById("design-btns").innerHTML=
    `<div style="font-weight:800;margin:6px 0">${st.tpl} (16)</div><div dir="ltr" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">`+
-   TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"4px solid #f58c20":"2px solid rgba(255,255,255,.35)"};box-shadow:${i+1===sel?"0 0 0 3px #fff,0 10px 26px rgba(245,140,32,.55)":"none"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${i+1===sel?`<span style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:#1d9e62;color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4)">✓</span>`:""}${tplThumb(t,i)}<span style="display:block;font-size:13.5px;font-weight:800;line-height:1.35;padding:8px">${i+1}. ${t.n}${i+1===sel?" ✓":""}</span></button>`).join("")+
+   TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"4px solid #f58c20":"2px solid rgba(255,255,255,.35)"};box-shadow:${i+1===sel?"0 0 0 3px #fff,0 10px 26px rgba(245,140,32,.55)":"none"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${i+1===sel?`<span style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:#1d9e62;color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4)">✓</span>`:""}${tplThumb(t)}<span style="display:block;font-size:13.5px;font-weight:800;line-height:1.35;padding:8px">${i+1}. ${t.n}${i+1===sel?" ✓":""}</span></button>`).join("")+
    `</div>`+
    `<div style="font-weight:800;margin:12px 0 6px">${st.col}</div><div style="display:flex;gap:8px;flex-wrap:wrap">`+
    SWATCHES.map(c=>{const selC=((document.getElementById("f-design_color")||{}).value||"")===c;return `<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:42px;height:42px;border-radius:50%;border:${selC?"4px solid #ffb03d":"2px solid #fff"};box-shadow:${selC?"0 0 0 3px #fff,0 0 12px #ffb03d":"none"};background:${c};color:#fff;font-size:18px;font-weight:900;cursor:pointer">${selC?"✓":""}</button>`;}).join("")+
    `</div>`;
-  requestAnimationFrame(fillThumbs);
 }
 function pickTemplate(n){document.getElementById("f-design").value=String(n);
   buildDesignBtns(); updatePreview();}
@@ -793,7 +776,7 @@ function updatePreview(){
     page=`<div style="min-height:560px;background:#fff;color:#222;font-family:Georgia,serif">
       <div style="display:flex;background:${olive};color:#fff;min-height:104px"><div style="flex:0 0 36%"></div>
       <div style="flex:1;padding:22px 14px"><div style="font-size:24px;font-weight:800;letter-spacing:1px;text-transform:uppercase">${name}</div><div style="font-size:14px;margin-top:3px">${job}</div></div></div>
-      <div style="display:flex;min-height:456px"><div style="flex:0 0 36%;background:${beige};padding:0 14px 18px;margin-top:-64px;align-self:stretch">${photoBox(104,128,"60px 60px 8px 8px","#fff",`color-mix(in srgb, ${olive} 25%, white)`)}
+      <div style="display:flex"><div style="flex:0 0 36%;background:${beige};padding:0 14px 18px;margin-top:-64px">${photoBox(104,128,"60px 60px 8px 8px","#fff",`color-mix(in srgb, ${olive} 25%, white)`)}
         ${SEC("CONTACT",contactLines,lh)}${SEC("EDUCATION",S.edu,lh)}${SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),lh)}${SEC("LANGUAGE",S.lang,lh)}</div>
       <div style="flex:1;padding:4px 16px 18px">${SEC("ABOUT ME",S.summary,rh)}${SEC("EXPERIENCE",S.exp,rh)}${SEC("MORE",S.extra,rh)}${SEC("REFERENCES",S.refs,rh)}</div></div></div>`;
   }else if(d===2){ // Grey Modern: slate top, oval photo/contact, pill headings
@@ -852,8 +835,7 @@ function updatePreview(){
     const hStyle=variant===0?`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;border-radius:99px;padding:6px 12px;margin:16px 0 7px`
       :variant===1?`font-weight:800;letter-spacing:1.5px;font-size:13px;color:${c};border-bottom:2px solid ${c};padding-bottom:4px;margin:16px 0 6px`
       :`background:${c};color:#fff;font-weight:800;letter-spacing:1px;font-size:12px;padding:6px 10px;margin:16px 0 7px`;
-    const leftH=layout===0?"font-weight:800;letter-spacing:1.5px;font-size:13px;color:#fff;border-bottom:2px solid #fff;padding-bottom:4px;margin:16px 0 6px":hStyle;
-    const left=SEC("CONTACT",contactLines,leftH)+SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),leftH)+SEC("LANGUAGES",S.lang,leftH)+SEC("REFERENCES",S.refs,leftH);
+    const left=SEC("CONTACT",contactLines,hStyle)+SEC("SKILLS",[S.skills,S.computer].filter(Boolean).join("\n"),hStyle)+SEC("LANGUAGES",S.lang,hStyle)+SEC("REFERENCES",S.refs,hStyle);
     const right=SEC("PROFILE",S.summary,hStyle)+SEC("EXPERIENCE",S.exp,hStyle)+SEC("EDUCATION",S.edu,hStyle)+SEC("MORE",S.extra,hStyle);
     if(layout===0){
       page=`<div style="min-height:560px;background:#fff;color:#222;display:flex"><div style="flex:0 0 36%;background:${c};color:#fff;padding:18px 14px">${photoBox(100,100,"50%","#fff","rgba(255,255,255,.25)")}<div style="font-size:20px;font-weight:800;text-transform:uppercase;margin-top:12px">${name}</div><div style="font-size:13px;margin:3px 0 8px">${job}</div>${left}</div><div style="flex:1;padding:6px 16px 18px">${right}</div></div>`;
