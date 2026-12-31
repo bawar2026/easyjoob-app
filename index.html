@@ -109,7 +109,7 @@
 </style>
 </head>
 <body oncontextmenu="return false">
-<div id="logo-bar" style="position:fixed;top:10px;inset-inline-start:12px;z-index:50;transition:transform .35s,opacity .35s">
+<div id="logo-bar" title="Easyjoob" aria-label="Easyjoob" style="position:fixed;top:10px;inset-inline-start:12px;z-index:50;transition:transform .35s,opacity .35s">
   <img src="logo.jpg" style="width:44px;height:44px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.35)">
 </div>
 <button id="help-btn" onclick="toggleHelp()" style="position:fixed;top:10px;inset-inline-end:12px;z-index:50;border:0;background:none;padding:0;transition:transform .35s,opacity .35s"><img src="help.jpg" alt="مرسته" style="width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35);display:block"></button>
@@ -135,12 +135,17 @@
   <h2 id="t-designs">🎨 ډیزاینونه</h2>
   <style>@keyframes float3d{0%,100%{translate:0 0}50%{translate:0 -7px}}</style>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 4px">
-    <div style="perspective:700px"><div oncontextmenu="return false" style="position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design1.jpg) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(14deg) rotateX(4deg);box-shadow:-18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 0s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 1</span></div></div>
-    <div style="perspective:700px"><div oncontextmenu="return false" style="position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design2.jpg) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(-14deg) rotateX(4deg);box-shadow:18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 0.6s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 2</span></div></div>
-    <div style="perspective:700px"><div oncontextmenu="return false" style="position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design5.jpg?v=33) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(14deg) rotateX(4deg);box-shadow:-18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 1.2s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 3</span></div></div>
-    <div style="perspective:700px"><div oncontextmenu="return false" style="position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design6.jpg?v=33) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(-14deg) rotateX(4deg);box-shadow:18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 1.8s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 4</span></div></div>
+    <div style="perspective:700px"><div onclick="viewDesignFile('design1.jpg','Design 1')" oncontextmenu="return false" style="cursor:pointer;position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design1.jpg) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(14deg) rotateX(4deg);box-shadow:-18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 0s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 1</span></div></div>
+    <div style="perspective:700px"><div onclick="viewDesignFile('design2.jpg','Design 2')" oncontextmenu="return false" style="cursor:pointer;position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design2.jpg) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(-14deg) rotateX(4deg);box-shadow:18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 0.6s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 2</span></div></div>
+    <div style="perspective:700px"><div onclick="viewDesignFile('design5.jpg?v=33','Design 3')" oncontextmenu="return false" style="cursor:pointer;position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design5.jpg?v=33) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(14deg) rotateX(4deg);box-shadow:-18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 1.2s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 3</span></div></div>
+    <div style="perspective:700px"><div onclick="viewDesignFile('design6.jpg?v=33','Design 4')" oncontextmenu="return false" style="cursor:pointer;position:relative;aspect-ratio:0.71;border-radius:14px;background:url(design6.jpg?v=33) center/cover;-webkit-touch-callout:none;user-select:none;transform:rotateY(-14deg) rotateX(4deg);box-shadow:18px 22px 34px rgba(0,0,0,.55);animation:float3d 4s ease-in-out 1.8s infinite"><span style="position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,18,38,.85);color:#ffb03d;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px">Design 4</span></div></div>
   </div>
   <h2 id="t-jobs">💼 تازه دندې</h2>
+  <div style="display:flex;gap:8px;margin:10px 0">
+    <input id="job-search" type="search" oninput="renderJobs()" style="flex:1.4;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px">
+    <input id="job-location" type="search" oninput="renderJobs()" style="flex:1;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px">
+  </div>
+  <div id="jobs-count" style="font-size:13.5px;color:#bed7fa;margin:4px 2px 8px"></div>
   <div id="jobs-list"></div>
   </section>
   <section id="tab-samples" style="display:none">
@@ -193,6 +198,35 @@
     <button class="submit" id="edit-send" onclick="sendEdit()"></button>
     <p class="err" id="edit-err"></p>
   </div>
+  <div id="reg-box" style="display:none;margin-top:14px">
+    <div class="field"><label id="reg-link-label"></label>
+      <input id="reg-link" type="url" dir="ltr" placeholder="https://..."></div>
+    <div class="field"><label id="reg-photo-label"></label>
+      <input id="reg-photo" type="file" accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
+    <div class="field"><label id="reg-text-label"></label>
+      <textarea id="reg-text" rows="4"></textarea></div>
+    <div class="field"><label id="reg-job-label"></label>
+      <select id="reg-job" onchange="regPickJob()"></select></div>
+    <div class="field"><label id="reg-title-label"></label>
+      <input id="reg-title" type="text"></div>
+    <div class="field"><label id="reg-org-label"></label>
+      <input id="reg-org" type="text"></div>
+    <button class="submit" id="reg-send" onclick="sendRegister()"></button>
+    <p class="err" id="reg-err"></p>
+  </div>
+  <button class="submit" id="reg-btn" style="display:none;margin-top:14px;background:linear-gradient(135deg,#1d9e62,#25b574);box-shadow:0 8px 20px rgba(29,158,98,.4)" onclick="toggleRegister()"></button>
+  <p id="reg-wait" style="display:none;text-align:center;font-size:13.5px;color:#bed7fa;margin-top:8px"></p>
+  <div id="miss-box" style="display:none;margin-top:14px;background:rgba(245,140,32,.12);border:1px solid rgba(245,140,32,.5);border-radius:18px;padding:16px">
+    <h3 id="miss-title" style="margin-bottom:6px"></h3>
+    <p id="miss-note" style="font-size:14px;color:#bed7fa;line-height:1.8;margin-bottom:10px"></p>
+    <div id="miss-fields"></div>
+    <div class="field"><label id="miss-doc-label"></label>
+      <input id="miss-doc" type="file" multiple accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
+    <div class="field"><label id="miss-extra-label"></label>
+      <textarea id="miss-extra" rows="3"></textarea></div>
+    <button class="submit" id="miss-send" onclick="sendMissing()"></button>
+    <p class="err" id="miss-err"></p>
+  </div>
   <button class="back" style="margin-top:14px" id="edit-btn" onclick="reEdit()"></button>
   <button class="submit" id="st-refresh" onclick="checkStatus()"></button>
   <button class="back" style="margin-top:14px" id="st-home" onclick="showHome()"></button>
@@ -215,7 +249,7 @@
   <button class="submit" id="submitbtn" onclick="submitForm()"></button>
   <p class="err" id="err"></p>
 </main>
-<button id="burger" onclick="toggleBurger()" style="transition:transform .35s,opacity .35s;position:fixed;top:66px;inset-inline-start:12px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:#f58c20;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.35)">☰</button><div id="burger-menu" style="display:none;position:fixed;top:118px;inset-inline-start:12px;z-index:61;background:linear-gradient(160deg,#123a7d,#0d2148);border:1px solid rgba(245,140,32,.5);border-radius:20px;padding:12px;min-width:220px;box-shadow:0 12px 40px rgba(0,0,0,.55)"></div><nav id="bottom-nav" style="display:none;transition:transform .35s,opacity .35s;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
+<button id="burger" aria-label="Menu" title="Menu" onclick="toggleBurger()" style="transition:transform .35s,opacity .35s;position:fixed;top:66px;inset-inline-start:12px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:#f58c20;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.35)">☰</button><div id="burger-menu" style="display:none;position:fixed;top:118px;inset-inline-start:12px;z-index:61;background:linear-gradient(160deg,#123a7d,#0d2148);border:1px solid rgba(245,140,32,.5);border-radius:20px;padding:12px;min-width:220px;box-shadow:0 12px 40px rgba(0,0,0,.55)"></div><nav id="bottom-nav" style="display:none;transition:transform .35s,opacity .35s;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(8,18,38,.97);border-top:1px solid rgba(255,255,255,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
   <button data-tab="packs" onclick="showTab('packs')" style="flex:1;background:none;border:0;color:#ffb03d;font-size:13px;font-weight:700">📦<br><span id="nav-packs">پکیجونه</span></button>
   <button data-tab="samples" onclick="showTab('samples')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">👀<br><span id="nav-samples">نمونې</span></button>
   <button data-tab="how" onclick="showTab('how')" style="flex:1;background:none;border:0;color:#fff;font-size:13px;font-weight:700">✅<br><span id="nav-how">څنګه کار کوي</span></button>
@@ -251,8 +285,8 @@ ps:{dir:"rtl",title:"مسلکي CV",sub:"Cover Letter • دندې ته ثبت �
   cards:[
     ["🎁","free_cv","وړیا CV","په خپل لینک ۳۰ نفره راوله چې چینل سبسکرایب کړي","وړیا","free"],
     ["🎁","free_cv_apply","وړیا CV + ثبت نام","په خپل لینک ۵۰ نفره راوله چې چینل سبسکرایب کړي","وړیا","free"],
-    ["🤖","paid_cv","په خپله CV جوړه کړی + Cover Letter","په Word او PDF کې","۱۰۰ افغانۍ","hot"],
-    ["🤖","paid_cv_apply","په خپله CV جوړه کړی + Letter + ثبت نام","CV، لیک او دندې ته ثبت نام","۱۵۰ افغانۍ","hot"],
+    ["📄","paid_cv","په خپله CV جوړه کړی + Cover Letter","په Word او PDF کې","۱۰۰ افغانۍ","hot"],
+    ["📄","paid_cv_apply","په خپله CV جوړه کړی + Letter + ثبت نام","CV، لیک او دندې ته ثبت نام","۱۵۰ افغانۍ","hot"],
     ["👨‍💼","human_cv","انساني همکار CV + Cover Letter","همکار درسره مرسته کوي، Word او PDF","۱۵۰ افغانۍ","hot"],
     ["👨‍💼","human_cv_apply","انساني همکار CV + ثبت نام","همکار CV جوړوي او ثبت نام کوي","۲۵۰ افغانۍ","hot"]],
   steps:["۱️⃣ پیکج وټاکه","۲️⃣ پیسې په حساب پې ولېږه او سکرین شاټ بوټ ته ورکړه",
@@ -264,8 +298,8 @@ fa:{dir:"rtl",title:"CV مسلکی",sub:"کاور لتر • ثبت‌نام و�
   cards:[
     ["🎁","free_cv","CV رایگان","با لینک خودت ۳۰ نفر را به کانال بیاور","رایگان","free"],
     ["🎁","free_cv_apply","CV رایگان + ثبت‌نام","با لینک خودت ۵۰ نفر را به کانال بیاور","رایگان","free"],
-    ["🤖","paid_cv","ربات CV + کاور لتر","در Word و PDF","۱۰۰ افغانی","hot"],
-    ["🤖","paid_cv_apply","ربات CV + ثبت‌نام","CV، نامه و ثبت‌نام","۱۵۰ افغانی","hot"],
+    ["📄","paid_cv","خودتان CV بسازید + کاور لتر","در Word و PDF","۱۰۰ افغانی","hot"],
+    ["📄","paid_cv_apply","خودتان CV بسازید + ثبت‌نام","CV، نامه و ثبت‌نام","۱۵۰ افغانی","hot"],
     ["👨‍💼","human_cv","همکار انسانی CV","در Word و PDF","۱۵۰ افغانی","hot"],
     ["👨‍💼","human_cv_apply","همکار انسانی CV + ثبت‌نام","CV و ثبت‌نام","۲۵۰ افغانی","hot"]],
   steps:["۱️⃣ پکیج را انتخاب کن","۲️⃣ پول را با حساب‌پی بفرست و اسکرین‌شات را به ربات بده",
@@ -277,8 +311,8 @@ en:{dir:"ltr",title:"Professional CV",sub:"Cover Letter • Job Application",pac
   cards:[
     ["🎁","free_cv","Free CV","Bring 30 people to the channel with your link","FREE","free"],
     ["🎁","free_cv_apply","Free CV + Application","Bring 50 people to the channel with your link","FREE","free"],
-    ["🤖","paid_cv","Make Your Own CV + Cover Letter","In Word and PDF","100 AFN","hot"],
-    ["🤖","paid_cv_apply","Make Your Own CV + Application","CV, letter and application","150 AFN","hot"],
+    ["📄","paid_cv","Make Your Own CV + Cover Letter","In Word and PDF","100 AFN","hot"],
+    ["📄","paid_cv_apply","Make Your Own CV + Application","CV, letter and application","150 AFN","hot"],
     ["👨‍💼","human_cv","Human CV + Cover Letter","In Word and PDF","150 AFN","hot"],
     ["👨‍💼","human_cv_apply","Human CV + Application","CV and application","250 AFN","hot"]],
   steps:["1️⃣ Choose a package","2️⃣ Pay by HesabPay and send the screenshot to the bot",
@@ -313,7 +347,7 @@ const FIELDS = [
  ["university","text",{ps:"د پوهنتون نوم (که مو لوستی وي)",fa:"نام پوهنتون (اگر خوانده‌اید)",en:"University name (if any)"}],
  ["faculty","text",{ps:"پوهنځی او څانګه",fa:"پوهنځی و رشته",en:"Faculty & field"}],
  ["grad_year","text",{ps:"د فراغت کال",fa:"سال فراغت",en:"Graduation year"}],
- ["work_detail","textarea",{ps:"💼 کاري تجربه تفصیل (اداره، دنده، پیل/پای نېټه، مسؤلیتونه)",fa:"💼 جزئیات تجربه (اداره، وظیفه، تاریخ شروع/پایان، مسئولیت‌ها)",en:"💼 Experience detail (org, title, dates, responsibilities)"}],
+ ["work_detail","textarea",{ps:"💼 کاري تجربه — هره وظیفه جلا بکس کې ولیکئ (که نشته، تش یې پرېږدئ)",fa:"💼 تجربه کاری — هر وظیفه در بکس جدا (اگر ندارید خالی بگذارید)",en:"💼 Work experience — one box per job (leave empty if none)"}],
  ["achievements","textarea",{ps:"لاسته راوړنې",fa:"دستاوردها",en:"Achievements"}],
  ["volunteer","textarea",{ps:"رضاکارانه فعالیتونه",fa:"فعالیت‌های رضاکارانه",en:"Volunteer activities"}],
  ["references","textarea",{ps:"معرفین (نوم او د اړیکې شمېره، که وي)",fa:"معرف‌ها (نام و شماره، اگر باشد)",en:"References (name & phone, if any)"}],
@@ -399,7 +433,8 @@ function burgerGo(t){document.getElementById("burger-menu").style.display="none"
 function showAbout(){setNav(false);document.getElementById("homeview").style.display="none";document.querySelector(".hero").style.display="none";
  var hv=document.getElementById("helpview");hv.style.display="block";
  document.getElementById("help-title").textContent={ps:"ℹ️ زموږ په اړه",fa:"ℹ️ درباره ما",en:"ℹ️ About"}[curLang];
- document.getElementById("help-body").textContent={ps:"Easyjoob.com د افغانستان د کار موندنې پلیټفارم دی. هره ورځ نوې دندې په ټیلیګرام چینل @Easyjoob2026 کې خپروو. په دې اپ کې مسلکي CV، کاور لېټر او دندې ته ثبت نام په اسانه ډول امر کولای شئ. واټساپ: 0782969523",fa:"Easyjoob.com پلتفرم کاریابی افغانستان است. هر روز وظایف جدید را در چینل تلگرام @Easyjoob2026 نشر می‌کنیم. در این اپ CV مسلکی، کاور لتر و ثبت‌نام وظیفه را آسان سفارش دهید. واتساپ: 0782969523",en:"Easyjoob.com is an Afghan job platform. We post new jobs daily on Telegram @Easyjoob2026. In this app you can easily order a professional CV, cover letter and job application. WhatsApp: 0782969523"}[curLang];
+ var _ab2={ps:"Easyjoob.com د افغانستان د کار موندنې پلیټفارم دی. هره ورځ نوې دندې په ټیلیګرام چینل @Easyjoob2026 کې خپروو. په دې اپ کې مسلکي CV، کاور لېټر او دندې ته ثبت نام په اسانه ډول امر کولای شئ. واټساپ: 0782969523",fa:"Easyjoob.com پلتفرم کاریابی افغانستان است. هر روز وظایف جدید را در چینل تلگرام @Easyjoob2026 نشر می‌کنیم. در این اپ CV مسلکی، کاور لتر و ثبت‌نام وظیفه را آسان سفارش دهید. واتساپ: 0782969523",en:"Easyjoob.com is an Afghan job platform. We post new jobs daily on Telegram @Easyjoob2026. In this app you can easily order a professional CV, cover letter and job application. WhatsApp: 0782969523"}[curLang];
+ document.getElementById("help-body").innerHTML=_ab2.replace("@Easyjoob2026",'<a href="https://t.me/Easyjoob2026" target="_blank" style="color:#ffb03d;font-weight:800">@Easyjoob2026</a>').replace("0782969523",'<a href="https://wa.me/93782969523" target="_blank" style="color:#ffb03d;font-weight:800">0782969523</a>');
  window.scrollTo(0,0);}
 function showTab(tab){ setNav(true);
   ["packs","samples","how"].forEach(t => {
@@ -432,9 +467,9 @@ function showHelp(){ setNav(false);
 
 function showWelcome(){
   if(localStorage.getItem("easyjoob_welcomed"))return;
-  const W={ps:["ښه راغلاست! 👋","Easyjoob ته ښه راغلاست","دلته په اسانه معیاري CV او کاور لېټر جوړولی شئ، هره ورځ نوې دندې لیدلی شئ او د دندې لپاره اپلای کولی شئ.","📄 CV جوړ کړئ — بوټ یا انساني همکار","💼 هره ورځ نوې دندې","🎁 ۳۰ ملګري راولئ، CV وړیا","پیل وکړئ ➡"],
-  fa:["خوش آمدید! 👋","به Easyjoob خوش آمدید","اینجا به آسانی CV و کاور لتر استندرد ساخته می‌توانید، هر روز وظیفه‌های تازه را دیده و برای وظیفه درخواست داده می‌توانید.","📄 CV بسازید — بوټ یا همکار انسانی","💼 هر روز وظیفه‌های تازه","🎁 ۳۰ دوست بیاورید، CV رایگان","شروع کنید ➡"],
-  en:["Welcome! 👋","Welcome to Easyjoob","Here you can easily make a standard CV and cover letter, see new jobs every day, and apply for jobs.","📄 Make your CV — bot or human colleague","💼 New jobs every day","🎁 Bring 30 friends, free CV","Get started ➡"]}[curLang];
+  const W={ps:["ښه راغلاست! 👋","Easyjoob ته ښه راغلاست","دلته په اسانه معیاري CV او کاور لېټر جوړولی شئ، هره ورځ نوې دندې لیدلی شئ او د دندې لپاره اپلای کولی شئ.","📄 CV جوړ کړئ — په خپله یا انساني همکار","💼 هره ورځ نوې دندې","🎁 ۳۰ ملګري راولئ، CV وړیا","پیل وکړئ ➡"],
+  fa:["خوش آمدید! 👋","به Easyjoob خوش آمدید","اینجا به آسانی CV و کاور لتر استندرد ساخته می‌توانید، هر روز وظیفه‌های تازه را دیده و برای وظیفه درخواست داده می‌توانید.","📄 CV بسازید — خودتان یا همکار انسانی","💼 هر روز وظیفه‌های تازه","🎁 ۳۰ دوست بیاورید، CV رایگان","شروع کنید ➡"],
+  en:["Welcome! 👋","Welcome to Easyjoob","Here you can easily make a standard CV and cover letter, see new jobs every day, and apply for jobs.","📄 Make your CV — yourself or a human colleague","💼 New jobs every day","🎁 Bring 30 friends, free CV","Get started ➡"]}[curLang];
   const d=document.createElement("div"); d.id="welcome-overlay";
   d.style.cssText="position:fixed;inset:0;z-index:200;background:rgba(5,15,35,.82);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)";
   d.innerHTML=`<div style="background:linear-gradient(165deg,#123a7d,#0d2148);border:1px solid rgba(245,140,32,.55);border-radius:28px;padding:28px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:welIn .5s ease">
@@ -503,12 +538,14 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
     letter_strengths:{ps:"✨ اتومات تڼۍ به یې ډک کړي — یا خپله ولیکئ...",fa:"✨ دکمه اتومات پرش می‌کند — یا خودتان بنویسید...",en:"✨ The auto button fills this — or write your own..."},
     letter_closing:{ps:"✨ اتومات تڼۍ به یې ډک کړي — یا خپله ولیکئ...",fa:"✨ دکمه اتومات پرش می‌کند — یا خودتان بنویسید...",en:"✨ The auto button fills this — or write your own..."}};
   document.getElementById("fields").innerHTML = fields.map(([key,type,label]) => {
+    if (key==="experience") return `<input type="hidden" id="f-experience" value="">`;
+    if (key==="work_detail") return `<div class="field" data-step="2"><label>${label[curLang]}</label><textarea id="f-work_detail" style="display:none"></textarea></div>`;
     if (CHOICES[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="text" list="dl-${key}" placeholder="${{ps:"✍️ ولیکئ یا له لست څخه وټاکئ",fa:"✍️ بنویسید یا از فهرست انتخاب کنید",en:"✍️ Type or pick from list"}[curLang]}">
       <datalist id="dl-${key}">${CHOICES[key].filter(Boolean).map(v=>`<option value="${v}">`).join("")}</datalist></div>`;
     if (CHIPS[key]) return `<div class="field" data-step="${STEP_OF[key]||5}"><label>${label[curLang]}</label>
       <input id="f-${key}" type="text">
-      <div id="chips-${key}" class="job-chips" style="display:flex;flex-wrap:wrap;gap:2px;margin-top:8px">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div></div>`;
+      <div id="chips-${key}" class="job-chips helper-chips" style="display:none;flex-wrap:wrap;gap:2px;margin-top:8px">${CHIPS[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addChip('f-${key}','${v}')">${v}</button>`).join("")}</div></div>`;
     if (type === "select") return `<input type="hidden" id="f-${key}" value="4">`;
     const chips = HELPER[key] ? `<div class="helper-chips" style="display:none">${HELPER[key].map(v=>`<button type="button" class="sample" style="margin:3px" onclick="addHelper('f-${key}','${v}')">${v}</button>`).join("")}</div>` : "";
     const ph = PLACEHOLDER[key] ? ` placeholder="${PLACEHOLDER[key][curLang]}"` : "";
@@ -518,7 +555,6 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
       <input id="f-${key}" type="${type}"${ph}${type==="date"?' dir="ltr" onclick="try{this.showPicker()}catch(e){}"':""}>${chips}</div>`;
   }).join("");
   const FIELD_HELP={
-   experience:{ps:"ℹ️ دا لنډه کرښه ده: یوازې دنده، اداره او څو کاله ولیکئ. تفصیل یې لاندې په جلا بکس کې راځي.",fa:"ℹ️ این خط کوتاه است: فقط وظیفه، اداره و چند سال را بنویسید. جزئیات پایین در بکس جدا می‌آید.",en:"ℹ️ Short line only: job, organization and years. Details go in the separate box below."},
    work_detail:{ps:"ℹ️ دا تفصیل دی: هره پخوانۍ وظیفه جلا بکس کې ولیکئ — اداره، دنده، نېټې او مسؤلیتونه. که تجربه نه لرئ، بکس تش پرېږدئ.",fa:"ℹ️ این جزئیات است: هر وظیفه قبلی را در بکس جدا بنویسید — اداره، وظیفه، تاریخ و مسئولیت‌ها. اگر تجربه ندارید، بکس را خالی بگذارید.",en:"ℹ️ This is the detail: each past job in its own box — organization, title, dates, responsibilities. No experience? Leave the box empty."},
    education:{ps:"ℹ️ دا اصلي کرښه ده چې په CV کې ښکاري: درجه، څانګه، پوهنتون/ښوونځی او کال په یوه کرښه کې ولیکئ.",fa:"ℹ️ این خط اصلی است که در CV دیده می‌شود: درجه، رشته، پوهنتون/مکتب و سال را در یک خط بنویسید.",en:"ℹ️ Main line shown on the CV: degree, field, university/school and year in one line."},
    school:{ps:"ℹ️ اختیاري تفصیل: یوازې که غواړئ ښوونځی هم په CV کې ښکاره شي.",fa:"ℹ️ جزئیات اختیاری: فقط اگر می‌خواهید مکتب هم در CV دیده شود.",en:"ℹ️ Optional detail: only if you also want your school shown on the CV."},
@@ -564,13 +600,13 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
    </div>`);
   if (window.selectedJob) {
     const tj = document.getElementById("f-target_job");
-    if (tj && !tj.value) tj.value = window.selectedJob.title;
+    if (tj && !tj.value) tj.value = window.selectedJob.jobTitle || (window.selectedJob.title||"").split(" — ")[0];
     const aj = document.getElementById("f-apply_job");
     if (aj && !aj.value) aj.value = window.selectedJob.title + "\n" + window.selectedJob.link;
     const lo = document.getElementById("f-letter_org");
-    if (lo && !lo.value) lo.value = window.selectedJob.title;
+    if (lo && !lo.value) lo.value = window.selectedJob.org || ((window.selectedJob.title||"").split(" — ").slice(1).join(" — "));
     const lp = document.getElementById("f-letter_position");
-    if (lp && !lp.value) lp.value = window.selectedJob.title;
+    if (lp && !lp.value) lp.value = window.selectedJob.jobTitle || (window.selectedJob.title||"").split(" — ")[0];
   }
   document.getElementById("homeview").style.display = "none";
   document.querySelector(".hero").style.display = "none";
@@ -632,7 +668,7 @@ function showStep(){
 function updateScore(){
   const el=document.getElementById("cv-score"); if(!el)return;
   const v=k=>{const e=document.getElementById("f-"+k);return e?e.value.trim():"";};
-  const core=["full_name","phone","province","target_job","education","experience","skills","languages","computer"];
+  const core=["full_name","phone","province","target_job","education","work_detail","skills","languages","computer"];
   let got=core.filter(k=>v(k)).length*8 + (v("summary")?10:0) + (v("letter_why")?8:0) + (v("letter_org")?5:0) + (v("letter_position")?5:0);
   const pct=Math.min(100,Math.round(got));
   const L={ps:["ستاسو CV بشپړتیا او معیاري کچه","پیل","ښه روان یاست","ډېر ښه","مسلکي او معیاري 🎉"],fa:["کامل بودن و سطح استندرد CV شما","آغاز","خوب پیش می‌روید","بسیار خوب","حرفه‌ای و استندرد 🎉"],en:["Your CV completeness & standard level","Getting started","Good progress","Very good","Professional & standard 🎉"]}[curLang];
@@ -676,7 +712,7 @@ function buildDesignBtns(){
   const sel=parseInt((document.getElementById("f-design")||{}).value)||4;
   document.getElementById("design-btns").innerHTML=
    `<div style="font-weight:800;margin:6px 0">${st.tpl} (16)</div><div dir="ltr" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">`+
-   TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"3px solid #f58c20":"2px solid rgba(255,255,255,.35)"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${tplThumb(t)}<span style="display:block;padding:5px 6px;font-size:13.5px;font-weight:800;line-height:1.35;padding:8px">${i+1}. ${t.n}${i+1===sel?" ✅":""}</span></button>`).join("")+
+   TEMPLATES.map((t,i)=>`<button type="button" onclick="pickTemplate(${i+1})" style="position:relative;border:${i+1===sel?"4px solid #f58c20":"2px solid rgba(255,255,255,.35)"};box-shadow:${i+1===sel?"0 0 0 3px #fff,0 10px 26px rgba(245,140,32,.55)":"none"};border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;cursor:pointer;text-align:left">${i+1===sel?`<span style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:#1d9e62;color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4)">✓</span>`:""}${tplThumb(t)}<span style="display:block;font-size:13.5px;font-weight:800;line-height:1.35;padding:8px">${i+1}. ${t.n}${i+1===sel?" ✓":""}</span></button>`).join("")+
    `</div>`+
    `<div style="font-weight:800;margin:12px 0 6px">${st.col}</div><div style="display:flex;gap:8px;flex-wrap:wrap">`+
    SWATCHES.map(c=>{const selC=((document.getElementById("f-design_color")||{}).value||"")===c;return `<button type="button" aria-label="${c}" onclick="pickColor('${c}')" style="width:42px;height:42px;border-radius:50%;border:${selC?"4px solid #ffb03d":"2px solid #fff"};box-shadow:${selC?"0 0 0 3px #fff,0 0 12px #ffb03d":"none"};background:${c};color:#fff;font-size:18px;font-weight:900;cursor:pointer">${selC?"✓":""}</button>`;}).join("")+
@@ -699,6 +735,7 @@ function syncPage3(el){const h=document.getElementById("f-page3_text"); if(h)h.v
 function removePage3(){const h=document.getElementById("f-pages");if(h)h.value="no3";const c=document.getElementById("f-compact");if(c)c.value="1";updatePreview();}
 function restorePage3(){const h=document.getElementById("f-pages");if(h)h.value="";const c=document.getElementById("f-compact");if(c)c.value="";updatePreview();}
 function esc(v){return (v||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function boldText(v){return esc(v).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");}
 function updatePreview(){
   const g=k=>{const e=document.getElementById("f-"+k);return e?String(e.value).trim():""};
   const d=parseInt(g("design"))||4;
@@ -709,7 +746,7 @@ function updatePreview(){
   const contact=[g("phone"),g("email"),g("province"),g("address")].filter(Boolean).join("  •  ");
   const personal=[g("father_name")?"Father: "+g("father_name"):"",g("dob")?"DOB: "+g("dob"):""].filter(Boolean).join("  •  ");
   const edu=[g("education"),[g("university"),g("faculty"),g("grad_year")].filter(Boolean).join(", "),g("school")].filter(Boolean).join("\n");
-  const exp=[g("experience"),g("work_detail")].filter(Boolean).join("\n");
+  const exp=g("work_detail")||((g("experience")&&!/^No experience$/i.test(g("experience")))?g("experience"):"");
   const extra=[g("trainings")?"Trainings: "+g("trainings"):"",g("certifications")?"Certificates: "+g("certifications"):"",g("awards")?"Awards: "+g("awards"):"",g("achievements")?"Achievements: "+g("achievements"):"",g("volunteer")?"Volunteer: "+g("volunteer"):""].filter(Boolean).join("\n");
   const main=sec("SUMMARY",g("summary"))+sec("EXPERIENCE",exp)+sec("EDUCATION",edu)+sec("SKILLS",[g("skills"),g("computer")].filter(Boolean).join("\n"))+sec("LANGUAGES",g("languages"))+sec("MORE",extra)+sec("REFERENCES",g("references"));
   const name=esc(g("full_name")||"Your Name"), job=esc(g("target_job"));
@@ -812,13 +849,13 @@ function updatePreview(){
   }
   const letter=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">✉️ COVER / MOTIVATION LETTER — PAGE 1</div><div style="background:#fff;margin:8px;padding:26px 22px;min-height:520px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;line-height:1.5;text-align:justify;text-justify:inter-word;hyphens:auto">
     <div style="border-bottom:3px solid ${c};padding-bottom:10px"><div style="font-size:20px;font-weight:800;color:${c}">${name}</div><div style="font-size:12px;color:#444">${esc(contact)}</div></div>
-    <p style="margin-top:16px">To: <b>${esc(g("letter_org")||"Organization")}</b></p>
+    <p style="margin-top:16px">To:&nbsp;<b>${esc(g("letter_org")||"Organization")}</b></p>
     <p>Subject: Application for&nbsp;<b>${esc(g("letter_position")||g("target_job")||"the position")}</b></p>
-    <p style="margin-top:14px">Dear Hiring Manager,</p>
+    <p style="margin-top:14px">Dear&nbsp;Hiring&nbsp;Manager,</p>
     <p style="margin-top:8px">I am writing to apply for the position of <b>${esc(g("letter_position")||g("target_job")||"—")}</b> at <b>${esc(g("letter_org")||"your organization")}</b>.</p>
-    ${g("letter_why")?`<p style="margin-top:8px;white-space:pre-line">${esc(g("letter_why"))}</p>`:`<p style="margin-top:8px;color:#94a3b8">Why you are suitable for this job will appear here…</p>`}
-    ${g("letter_strengths")?`<p style="margin-top:8px;white-space:pre-line">${esc(g("letter_strengths"))}</p>`:""}
-    <p style="margin-top:8px;white-space:pre-line">${esc(g("letter_closing")||"Thank you for your time and consideration. I would welcome the opportunity for an interview.")}</p>
+    ${g("letter_why")?`<p style="margin-top:8px;white-space:pre-line">${boldText(g("letter_why"))}</p>`:`<p style="margin-top:8px;color:#94a3b8">Why you are suitable for this job will appear here…</p>`}
+    ${g("letter_strengths")?`<p style="margin-top:8px;white-space:pre-line">${boldText(g("letter_strengths"))}</p>`:""}
+    <p style="margin-top:8px;white-space:pre-line">${boldText(g("letter_closing")||"Thank you for your time and consideration. I would welcome the opportunity for an interview.")}</p>
     <p style="margin-top:18px">Sincerely,<br><b>${name}</b><br>${esc(g("phone"))}${g("email")?"<br>"+esc(g("email")):""}</p>
   </div></div>`;
   const cvPage=`<div dir="ltr" style="border-top:10px solid #0b1e42;background:#f8fafc;padding:8px 0 0"><div style="text-align:center;font-weight:800;color:#0b1e42;font-size:12px;letter-spacing:1px;padding:6px">📄 CV — PAGE 2</div><div style="background:#fff;margin:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden">${page}</div></div>`;
@@ -946,11 +983,11 @@ function updateJobChips(){
 }
 // Helper chips: only the focused/clicked field's chips show; all others stay hidden
 function wireHelperChips(){
-  const boxes=[...document.querySelectorAll("#fields .helper-chips")];
+  const boxes=[...document.querySelectorAll("#fields .helper-chips")]; boxes.forEach(b=>{if(b.classList.contains("job-chips"))b.style.display="none";});
   boxes.forEach(box=>{
     box.style.display="none";
     const field=box.closest(".field"); if(!field)return;
-    const show=()=>{boxes.forEach(b=>b.style.display=(b===box)?"":"none");};
+    const show=()=>{boxes.forEach(b=>b.style.display=(b===box)?(b.classList.contains("job-chips")?"flex":""):"none");};
     field.querySelectorAll("input:not([type=hidden]):not([type=file]),textarea,select").forEach(el=>{
       el.addEventListener("focus",show);
       el.addEventListener("click",show);
@@ -1003,19 +1040,35 @@ function autoSet(el,v){
   el.dispatchEvent(new Event("input",{bubbles:true}));
 }
 function autoFillSummary(){autoSet(document.getElementById("f-summary"),summaryTemplate());}
+function boldItems(v,max){return (v||"").split(/[,\n•]+/).map(x=>x.trim()).filter(Boolean).slice(0,max||4).map(x=>"**"+x+"**").join(", ");}
 function letterTemplates(){
-  const job=fv("letter_position")||fv("target_job"),org=fv("letter_org"),
-        exp=fv("experience"),edu=fv("education"),sk=fv("skills"),
-        comp=fv("computer"),lang=fv("languages");
-  const why=`I am very interested in ${job?"the position of "+job:"this position"}${org?" at "+org:""} and I believe I am a suitable candidate for it.`
-    +(exp&&!noExp(exp)?" "+endDot(`My experience includes: ${exp.replace(/\s+/g," ").slice(0,160)}`):"")
-    +(edu?" "+endDot(`My education is: ${edu.replace(/\s+/g," ").slice(0,70)}`):"")
+  const name=fv("full_name"),job=fv("letter_position")||fv("target_job"),org=fv("letter_org"),
+        exp=fv("experience"),work=fv("work_detail"),
+        edu=[fv("education"),[fv("university"),fv("faculty"),fv("grad_year")].filter(Boolean).join(", "),fv("school")].filter(Boolean).join(", "),
+        sk=fv("skills"),comp=fv("computer"),lang=fv("languages");
+  const why=(name?"My name is **"+name+"** and I":"I")
+    +` am very interested in ${job?"the position of **"+job+"**":"this position"}${org?" at **"+org+"**":""} and I believe I am a suitable candidate for it.`
+    +(exp&&!noExp(exp)?" "+endDot(`My experience includes: **${exp.replace(/\s+/g," ").slice(0,160)}**`):"")
+    +((!exp||noExp(exp))&&work?" "+endDot(`My experience includes: **${work.split("\n")[0].replace(/\s+/g," ").slice(0,120)}**`):"")
+    +(edu?" "+endDot(`My education is: **${edu.replace(/\s+/g," ").slice(0,110)}**`):"")
     +" I am hardworking, responsible and able to work well in a team.";
-  const strengths=[sk?"My skills include: "+sk:"",comp&&!noExp(comp)?"Computer skills: "+comp:"",
-                   lang?"Languages: "+lang:""].filter(Boolean).map(endDot).join(" ")
+  const strengths=[sk?"My key skills include: "+boldItems(sk,5):"",comp&&!noExp(comp)?"Computer skills: "+boldItems(comp,4):"",
+                   lang?"Languages: "+boldItems(lang,4):""].filter(Boolean).map(endDot).join(" ")
     ||"I am a fast learner, honest and punctual, and able to work under pressure.";
-  const closing="Thank you for your time and consideration. I would welcome the opportunity for an interview and I am ready to start work immediately.";
+  const closing="Thank you for your time and consideration. I would welcome the opportunity for an interview"+(job?" for the **"+job+"** position":"")+" and I am ready to start work immediately.";
   return {why, strengths, closing};
+}
+function boldKnown(txt){
+  if(!txt)return txt;
+  let out=txt;
+  const vals=[fv("letter_position")||fv("target_job"),fv("letter_org"),fv("full_name")].filter(Boolean);
+  (fv("skills")||"").split(/[,\n•]+/).map(x=>x.trim()).filter(x=>x.length>2).slice(0,5).forEach(x=>vals.push(x));
+  vals.forEach(v=>{
+    const re=new RegExp("(^|[^*])("+v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?!\\*)","gi");
+    out=out.replace(re,(m,a,b)=>a+"**"+b+"**");
+  });
+  out=out.replace(/(^|[^*])(\d+\+?\s*(?:years?|yrs?)(?:\s+of)?\s+experience)(?!\*)/gi,"$1**$2**");
+  return out.replace(/\*\*\*\*/g,"**");
 }
 function autoFillLetter(){
   if(!fv("letter_position")&&fv("target_job"))setF("letter_position",fv("target_job"));
@@ -1042,8 +1095,8 @@ function aiNote(){
     fa:"⚠️ متن آماده برایتان ساخته شد — خودتان تغییر دهید.",
     en:"⚠️ A ready text was made for you — please edit it."}[curLang];
 }
-function wfMonths(sel){const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return M.map((m,i)=>`<option value="${String(i+1).padStart(2,"0")}" ${sel===String(i+1).padStart(2,"0")?"selected":""}>${m}</option>`).join("");}
-function wfYears(){let o="";for(let y=2026;y>=1990;y--)o+=`<option>${y}</option>`;return o;}
+function wfMonths(sel){const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return `<option value="">—</option>`+M.map((m,i)=>`<option value="${String(i+1).padStart(2,"0")}">${m}</option>`).join("");}
+function wfYears(){let o=`<option value="">—</option>`;for(let y=new Date().getFullYear();y>=1990;y--)o+=`<option>${y}</option>`;return o;}
 function addWorkBlock(){
   const box=document.getElementById("wf-blocks"); if(!box)return;
   const n=++window.wfCount;
@@ -1055,8 +1108,8 @@ function addWorkBlock(){
     <label style="font-size:12.5px;font-weight:700">${L[0]}<input class="wf-org" list="wf-orgs" placeholder="${L[0]}" style="margin-top:4px"></label><datalist id="wf-orgs"><option>NGO</option><option>Ministry</option><option>School</option><option>Hospital</option><option>Private Company</option></datalist>
     <label style="font-size:12.5px;font-weight:700">${L[1]}<input class="wf-title" list="wf-titles" placeholder="${L[1]}" style="margin-top:4px"></label><datalist id="wf-titles"><option>Teacher</option><option>Officer</option><option>Assistant</option><option>Manager</option><option>Guard</option><option>Driver</option></datalist></div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
-    <label style="font-size:12.5px">${L[2]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-sm" style="flex:1">${wfMonths("01")}</select><select class="wf-sy" style="flex:1">${wfYears()}</select></div></label>
-    <label style="font-size:12.5px">${L[3]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-em" style="flex:1">${wfMonths("12")}</select><select class="wf-ey" style="flex:1">${wfYears()}</select></div></label></div>
+    <label style="font-size:12.5px">${L[2]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-sm" style="flex:1">${wfMonths()}</select><select class="wf-sy" style="flex:1">${wfYears()}</select></div></label>
+    <label style="font-size:12.5px">${L[3]}<div style="display:flex;gap:6px;margin-top:4px"><select class="wf-em" style="flex:1">${wfMonths()}</select><select class="wf-ey" style="flex:1">${wfYears()}</select></div></label></div>
    <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:8px"><input type="checkbox" class="wf-now" style="width:18px;height:18px"> ${L[4]}</label>
    <textarea class="wf-resp" rows="3" placeholder="${{ps:"مسؤلیتونه — هر یو په جلا کرښه کې",fa:"مسئولیت‌ها — هر کدام در یک خط",en:"Responsibilities — one per line"}[curLang]}" style="width:100%;margin-top:8px"></textarea>
    <button type="button" onclick="aiWorkBlock(this)" style="width:100%;margin-top:6px;background:linear-gradient(90deg,#6d28d9,#9333ea);color:#fff;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer">${{ps:"✨ اتومات شکل مسؤلیتونه جوړول",fa:"✨ ساختن مسئولیت‌ها به شکل اتومات",en:"✨ Auto-write responsibilities"}[curLang]}</button>
@@ -1068,14 +1121,18 @@ function addWorkBlock(){
 function syncWork(){
   const lines=[...document.querySelectorAll(".wf-block")].map(b=>{
     const o=b.querySelector(".wf-org").value.trim(),t=b.querySelector(".wf-title").value.trim();
-    const a=b.querySelector(".wf-sy").value+"-"+b.querySelector(".wf-sm").value;
-    const end=b.querySelector(".wf-now").checked?"Present":b.querySelector(".wf-ey").value+"-"+b.querySelector(".wf-em").value;
-    const head=[t,o,(t||o)?a+" – "+end:""].filter(Boolean).join(" | ");
+    const sy=b.querySelector(".wf-sy").value,sm=b.querySelector(".wf-sm").value,ey=b.querySelector(".wf-ey").value,em=b.querySelector(".wf-em").value;
+    const a=(sy&&sm)?sy+"-"+sm:(sy||"");
+    const end=b.querySelector(".wf-now").checked?"Present":((ey&&em)?ey+"-"+em:(ey||""));
+    const dates=a?(end?a+" – "+end:a):(end?"– "+end:"");
+    const head=[t,o,dates].filter(Boolean).join(" | ");
     const resp=b.querySelector(".wf-resp").value.split("\n").map(x=>x.replace(/^[•\-\s]+/,"").trim()).filter(Boolean).map(x=>"• "+x);
     return [head,...resp].filter(Boolean).join("\n");
   }).filter(Boolean);
   const wd=document.getElementById("f-work_detail");
   if(wd)wd.value=lines.join("\n");
+  const ex=document.getElementById("f-experience");
+  if(ex)ex.value=lines.length?lines.map(l=>l.split("\n")[0]).join("; "):"No experience";
   updatePreview(); updateScore();
 }
 
@@ -1115,10 +1172,12 @@ async function aiSummary(btn){
 async function aiLetter(btn){
   if(!fv("letter_position")&&fv("target_job"))setF("letter_position",fv("target_job"));
   aiBusy(btn,true);
-  const q="Write a cover letter body in English. Reply ONLY in this exact format:\nWHY: <2-3 sentences why suitable>\nSTRENGTHS: <2 sentences experience and skills>\nCLOSING: <1-2 polite closing sentences>\nUse ONLY these facts, invent nothing, no placeholders. IMPORTANT: the Organization below is the TARGET employer the person is applying TO, NOT a previous employer. Never say the person worked at, has experience at, or was employed by that organization, unless the Experience fact itself says so. Job: "
-    +(fv("letter_position")||fv("target_job")).slice(0,50)+". Organization: "+fv("letter_org").slice(0,50)
-    +". Experience: "+fv("experience").slice(0,100)+". Education: "+fv("education").slice(0,70)
-    +". Skills: "+fv("skills").slice(0,80)+".";
+  const eduF=[fv("education"),fv("university"),fv("faculty"),fv("grad_year")].filter(Boolean).join(", ");
+  const expF=[fv("experience"),fv("work_detail").split("\n")[0]].filter(Boolean).join("; ");
+  const q="English cover letter from CV facts. Reply ONLY:\nWHY: <2-3 sentences>\nSTRENGTHS: <2 sentences>\nCLOSING: <1-2 sentences>\nONLY facts, invent nothing. Org=TARGET employer, not past employer. Wrap ONLY key points in **...**: job, org, years experience, key skills, education.\nName: "+fv("full_name").slice(0,20)
+    +" Job: "+(fv("letter_position")||fv("target_job")).slice(0,25)+" Org: "+fv("letter_org").slice(0,25)
+    +" Exp: "+expF.slice(0,45)+" Edu: "+eduF.slice(0,40)
+    +" Skills: "+[fv("skills"),fv("computer"),fv("languages")].filter(Boolean).join("; ").slice(0,45);
   try{
     const a=await askWrite(q);
     const m=a.match(/WHY:\s*([\s\S]*?)(?=\n\s*STRENGTHS:|$)/i),
@@ -1128,9 +1187,9 @@ async function aiLetter(btn){
     let whyTxt=(m&&m[1].trim())||a; const orgName=fv("letter_org");
     if(orgName&&fv("experience").toLowerCase().indexOf(orgName.toLowerCase())<0){
       whyTxt=whyTxt.replace(new RegExp("(experience|worked|working|employed|service) at "+orgName.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"$1");}
-    setF("letter_why",whyTxt);
-    setF("letter_strengths",(ms&&ms[1].trim())||t.strengths);
-    setF("letter_closing",(mc&&mc[1].trim())||t.closing);
+    setF("letter_why",boldKnown(whyTxt));
+    setF("letter_strengths",boldKnown((ms&&ms[1].trim())||t.strengths));
+    setF("letter_closing",boldKnown((mc&&mc[1].trim())||t.closing));
     document.getElementById("err").textContent="";
   }catch(e){
     const t=letterTemplates();
@@ -1144,6 +1203,7 @@ async function aiLetter(btn){
 let pendingForm = null; let editingOrder="";
 function submitForm(){
   if(curTier.startsWith("human")){pendingForm={};showPay();return;}
+  if(typeof syncWork==="function"&&document.querySelector(".wf-block"))syncWork();
   updatePreview();
   const ui = UI[curLang];
   const f = {};
@@ -1281,6 +1341,7 @@ function showOrdersList(){
        <span class="price">›</span></button>`).join("");
   document.getElementById("st-home").textContent=ui.home;
   document.getElementById("edit-btn").style.display="none";
+  document.getElementById("reg-btn").style.display="none";document.getElementById("reg-box").style.display="none";document.getElementById("reg-wait").style.display="none";document.getElementById("miss-box").style.display="none";regActive=false;
   document.getElementById("st-refresh").style.display="none";
   document.getElementById("del-btn").style.display="none";
   document.getElementById("st-steps").innerHTML="";document.getElementById("st-timer").textContent="";
@@ -1303,6 +1364,11 @@ function showStatus(id){ setNav(false);
   document.getElementById("edit-send").textContent = ui.editSend;
   document.getElementById("edit-box").style.display = "none";
   document.getElementById("edit-err").textContent = "";
+  regLocalize();
+  document.getElementById("reg-box").style.display = "none";
+  document.getElementById("reg-err").textContent = "";
+  const _ord=myOrders().find(x=>x.id===id);
+  updateRegGate(_ord?_ord.tier:"", null);
   ["formview","payview"].forEach(v => document.getElementById(v).style.display = "none");
   document.getElementById("homeview").style.display = "none";
   document.getElementById("statusview").style.display = "";
@@ -1382,6 +1448,149 @@ async function sendEdit(){
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&orderId)checkStatus();});
 window.addEventListener("focus",()=>{if(orderId)checkStatus();});
+function isApplyTier(t){return ["paid_cv_apply","human_cv_apply","free_apply","free_cv_apply"].includes(t||"");}
+function regTexts(){return {ps:{btn:"📝 ثبت نام وکړه",link:"🔗 د بست لینک ولیکئ *",photo:"📎 یا فایل واچوئ: عکس / PDF / Word",pasted:"✍️ یا د اعلان لیکنه دلته پېسټ کړئ",job:"یا دنده وټاکئ (له تازه دندو)",manual:"— یا پخپله ولیکئ —",title:"د دندې نوم *",org:"اداره",send:"✅ ثبت نام غوښتنه ولېږه",done:"✅ ستاسو بست کتل کېږي، د ثبت نام طریقې مطابق به کار وشي، که اسناد پکار شو خبر درکوو.",need:"لومړی دنده وټاکئ یا د دندې نوم ولیکئ.",needLink:"لومړی د بست لینک، فایل (عکس/PDF/Word) یا لیکنه واچوئ.",missTitle:"📋 نور معلومات پکار دي",missNote:"ستاسو CV موږ سره شته، تکراري شیان نه غواړو. یوازې هغه شیان راکړئ چې په CV کې نشته او دې دندې ته پکار دي:",missDoc:"📎 اسناد واچوئ (ډیپلوم، تذکره، سرټیفیکېټ — عکس/PDF/Word)",missExtra:"✍️ نور معلومات / د فورم پوښتنو ځوابونه",missSend:"✅ معلومات ولېږه",missDone:"✅ معلومات مو ورسېدل، مننه. ثبت نام به د اعلان مطابق وشي.",fail:"ونه لېږل شوه، بیا هڅه وکړئ.",wait:"⏳ لږ صبر وکړئ، تادیه مو تاییدېږي",waitCv:"⏳ لږ صبر وکړئ، CV مو تیارېږي"},
+ fa:{btn:"📝 ثبت‌نام کن",link:"🔗 لینک وظیفه را بنویس *",photo:"📎 یا فایل بگذار: عکس / PDF / Word",pasted:"✍️ یا متن اعلان را اینجا پیست کن",job:"یا وظیفه را انتخاب کن (از وظیفه‌های تازه)",manual:"— یا خودت بنویس —",title:"نام وظیفه *",org:"اداره",send:"✅ درخواست ثبت‌نام را بفرست",done:"✅ وظیفه شما بررسی می‌شود، مطابق طریقه ثبت‌نام کار می‌شود، اگر اسناد لازم شد خبر می‌دهیم.",need:"اول وظیفه را انتخاب کن یا نام وظیفه را بنویس.",needLink:"اول لینک، فایل (عکس/PDF/Word) یا متن اعلان را بگذار.",missTitle:"📋 معلومات بیشتر لازم است",missNote:"CV شما نزد ما است، چیزهای تکراری نمی‌خواهیم. فقط چیزهایی را بدهید که در CV نیست و برای این وظیفه لازم است:",missDoc:"📎 اسناد بگذارید (دیپلوم، تذکره، سرتیفیکیت — عکس/PDF/Word)",missExtra:"✍️ معلومات دیگر / جواب پرسش‌های فورم",missSend:"✅ معلومات را بفرست",missDone:"✅ معلومات شما رسید، تشکر. ثبت‌نام مطابق اعلان انجام می‌شود.",fail:"فرستاده نشد، دوباره کوشش کن.",wait:"⏳ کمی صبر کنید، پرداخت شما در حال تأیید است",waitCv:"⏳ کمی صبر کنید، CV شما آماده می‌شود"},
+ en:{btn:"📝 Register / Apply",link:"🔗 Paste the job link *",photo:"📎 Or add a file: photo / PDF / Word",pasted:"✍️ Or paste the announcement text here",job:"Or choose a job (from latest jobs)",manual:"— or write it yourself —",title:"Job title *",org:"Organization",send:"✅ Send registration request",done:"✅ Your job is being checked; we will act according to its application method and let you know if documents are needed.",need:"First choose a job or write the job title.",needLink:"First add the job link, a file (photo/PDF/Word), or the announcement text.",missTitle:"📋 More information needed",missNote:"We already have your CV, so we do not ask for repeats. Please give only what is not in your CV and is needed for this job:",missDoc:"📎 Add documents (diploma, tazkira, certificates — photo/PDF/Word)",missExtra:"✍️ Extra information / answers to form questions",missSend:"✅ Send information",missDone:"✅ Your information was received, thank you. Registration will be done as the announcement requires.",fail:"Could not send, please try again.",wait:"⏳ Please wait a little, your payment is being approved",waitCv:"⏳ Please wait a little, your CV is being prepared"}}[curLang];}
+let regActive=false, regWaitKind="wait";
+function updateRegGate(tier,status){
+  const btn=document.getElementById("reg-btn"), wait=document.getElementById("reg-wait");
+  if(!btn||!wait)return;
+  if(!isApplyTier(tier)){regActive=false;btn.style.display="none";wait.style.display="none";document.getElementById("reg-box").style.display="none";const mb=document.getElementById("miss-box");if(mb)mb.style.display="none";return;}
+  const isFree=tier.startsWith("free"), isHuman=tier.startsWith("human");
+  // Active only when CV is ready/shown: paid+free on approved/delivered, human on delivered (CV prepared).
+  regActive = isHuman ? (status==="delivered") : (status==="approved"||status==="delivered");
+  btn.style.display="";
+  btn.disabled=!regActive;
+  btn.style.background=regActive?"linear-gradient(135deg,#1d9e62,#25b574)":"linear-gradient(135deg,#5a6c8c,#7a8aa8)";
+  btn.style.boxShadow=regActive?"0 8px 20px rgba(29,158,98,.4)":"none";
+  btn.style.opacity=regActive?"1":".65";
+  btn.style.cursor=regActive?"pointer":"not-allowed";
+  if(regActive||status==="rejected"){wait.style.display="none";}
+  else{
+    regWaitKind=(isFree||(isHuman&&status==="approved"))?"waitCv":"wait";
+    wait.textContent=regTexts()[regWaitKind];
+    wait.style.display="";
+    document.getElementById("reg-box").style.display="none";
+  }
+}
+function regLocalize(){const t=regTexts();const b=document.getElementById("reg-btn");if(!b)return;
+  b.textContent=t.btn;
+  const w=document.getElementById("reg-wait"); if(w&&w.style.display!=="none")w.textContent=t[regWaitKind];
+  document.getElementById("reg-link-label").textContent=t.link;
+  document.getElementById("reg-photo-label").textContent=t.photo;
+  document.getElementById("reg-text-label").textContent=t.pasted;
+  const mt=document.getElementById("miss-title"); if(mt){mt.textContent=t.missTitle;document.getElementById("miss-note").textContent=t.missNote;document.getElementById("miss-doc-label").textContent=t.missDoc;document.getElementById("miss-extra-label").textContent=t.missExtra;document.getElementById("miss-send").textContent=t.missSend;}
+  document.getElementById("reg-job-label").textContent=t.job;
+  document.getElementById("reg-title-label").textContent=t.title;
+  document.getElementById("reg-org-label").textContent=t.org;
+  document.getElementById("reg-send").textContent=t.send;}
+async function toggleRegister(){
+  if(!regActive)return;
+  const box=document.getElementById("reg-box");
+  const open=box.style.display==="none";
+  box.style.display=open?"":"none";
+  if(!open)return;
+  regLocalize();
+  if(!latestJobs.length){try{const r=await fetch(API+"/jobs");const d=await r.json();latestJobs=d.jobs||[];}catch(e){}}
+  const sel=document.getElementById("reg-job");
+  sel.innerHTML='<option value="">'+regTexts().manual+'</option>'+latestJobs.map((j,i)=>{
+    const parts=(j.title||"").split(" — ");
+    return '<option value="'+i+'">'+(j.title||"").replace(/[<>&"]/g,"")+'</option>';}).join("");
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function regPickJob(){
+  const sel=document.getElementById("reg-job");
+  if(sel.value==="")return;
+  const j=latestJobs[+sel.value];if(!j)return;
+  const parts=(j.title||"").split(" — ");
+  document.getElementById("reg-title").value=parts[0]||"";
+  document.getElementById("reg-org").value=parts.slice(1).join(" — ")||"";
+  if(j.link)document.getElementById("reg-link").value=j.link;
+}
+async function sendRegister(){
+  if(!regActive)return;
+  const t=regTexts();
+  const title=document.getElementById("reg-title").value.trim();
+  const org=document.getElementById("reg-org").value.trim();
+  const sel=document.getElementById("reg-job");
+  const job=(sel.value!==""&&latestJobs[+sel.value])?latestJobs[+sel.value]:null;
+  const link=document.getElementById("reg-link").value.trim()||((job&&job.link)||"");
+  const photoEl=document.getElementById("reg-photo");
+  const photo=(photoEl&&photoEl.files&&photoEl.files[0])?photoEl.files[0]:null;
+  const pasted=document.getElementById("reg-text").value.trim();
+  if(!link&&!photo&&!pasted){document.getElementById("reg-err").textContent=t.needLink;document.getElementById("reg-link").focus();return;}
+  if(!title&&!photo&&!pasted){document.getElementById("reg-err").textContent=t.need;return;}
+  const btn=document.getElementById("reg-send");btn.disabled=true;
+  const text="📝 ثبت نام غوښتنه (Registration request): "+(title||"(title from announcement photo)")+(org?" — "+org:"")
+    +(link?" | لینک: "+link:"")
+    +(photo?" | فایل: "+photo.name+" ("+Math.round(photo.size/1024)+" KB)":"")
+    +(pasted?"\n✍️ د اعلان لیکنه: "+pasted.slice(0,1500):"")
+    +"\n⚠️ د اعلان مطابق د ثبت نام طریقه وګوره: یوازې ایمیل / ځانګړی فورم / CTG ډوله مکمله ډاټا اپلوډ؛ یوازې CV یا CV+اسناد؛ فایل PDF/Word؛ Subject او نور شرطونه — بیا همغسې کار وکړه، که اسناد پکار وي مشتري ته خبر ورکړه.";
+  try{
+    const r=await fetch(API+"/edit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({id:orderId,text:text})});
+    const data=await r.json();
+    if(data.ok){
+      clearInterval(stPoll);
+      document.getElementById("reg-err").textContent=t.done;
+      document.getElementById("reg-title").value="";document.getElementById("reg-org").value="";sel.value="";
+      document.getElementById("reg-link").value="";if(photoEl)photoEl.value="";document.getElementById("reg-text").value="";renderMissing(null);
+      try{localStorage.setItem("easyjoob_reg_"+orderId,JSON.stringify({title:title,org:org,link:link,photo:photo?photo.name:"",pasted:pasted.slice(0,500),date:Date.now()}));}catch(e){}
+    }else document.getElementById("reg-err").textContent=t.fail;
+  }catch(e){document.getElementById("reg-err").textContent=t.fail;}
+  btn.disabled=false;
+}
+let lastMissSig="";
+function parseMissing(data){
+  if(!data)return [];
+  if(Array.isArray(data.missing))return data.missing.map(x=>String(x).trim()).filter(Boolean);
+  const src=[data.msg||"",data.need||"",data.note||""].join("\n");
+  const out=[];
+  src.split("\n").forEach(line=>{
+    const m=line.match(/(?:NEED|پکار|لازم)\s*[:：]\s*(.+)/i);
+    if(m)m[1].split(/[;؛|]/).forEach(x=>{x=x.trim();if(x)out.push(x);});
+  });
+  return out;
+}
+function renderMissing(data){
+  const box=document.getElementById("miss-box"); if(!box)return;
+  const items=parseMissing(data);
+  let submitted=false; try{submitted=!!localStorage.getItem("easyjoob_reg_"+orderId);}catch(e){}
+  const show=regActive&&(items.length>0||submitted);
+  box.style.display=show?"":"none";
+  if(!show){lastMissSig="";return;}
+  const sig=curLang+"|"+items.join("|");
+  if(sig===lastMissSig)return; lastMissSig=sig;
+  regLocalize();
+  document.getElementById("miss-fields").innerHTML=items.map((it,i)=>
+    '<div class="field"><label>'+it.replace(/[<>&"]/g,"")+' *</label><input class="miss-item" data-label="'+it.replace(/[<>&"]/g,"")+'" type="text"></div>').join("");
+}
+async function sendMissing(){
+  if(!regActive)return;
+  const t=regTexts();
+  const vals=[...document.querySelectorAll(".miss-item")].map(el=>el.dataset.label+": "+el.value.trim()).filter(x=>!x.endsWith(": "));
+  const docEl=document.getElementById("miss-doc");
+  const docs=(docEl&&docEl.files)?[...docEl.files]:[];
+  const extra=document.getElementById("miss-extra").value.trim();
+  if(!vals.length&&!docs.length&&!extra){document.getElementById("miss-err").textContent=t.missNote;return;}
+  const btn=document.getElementById("miss-send");btn.disabled=true;
+  const text="📋 د ثبت نام لپاره نور معلومات (Missing items for registration):"
+    +(vals.length?"\n"+vals.join("\n"):"")
+    +(docs.length?"\n📎 اسناد: "+docs.map(f=>f.name+" ("+Math.round(f.size/1024)+" KB)").join(", "):"")
+    +(extra?"\n✍️ "+extra.slice(0,1500):"")
+    +"\n⚠️ CV له مخکې شته، تکراري مه غواړه. د اعلان شرطونو مطابق ثبت نام وکړه (ایمیل/فورم/CTG، CV یوازې یا CV+اسناد، PDF/Word).";
+  try{
+    const r=await fetch(API+"/edit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({id:orderId,text:text})});
+    const data=await r.json();
+    if(data.ok){clearInterval(stPoll);document.getElementById("miss-err").textContent=t.missDone;
+      document.getElementById("miss-extra").value="";if(docEl)docEl.value="";
+      document.querySelectorAll(".miss-item").forEach(el=>el.value="");}
+    else document.getElementById("miss-err").textContent=t.fail;
+  }catch(e){document.getElementById("miss-err").textContent=t.fail;}
+  btn.disabled=false;
+}
 async function checkStatus(){
   const ui = UI[curLang];
   try {
@@ -1395,6 +1604,9 @@ async function checkStatus(){
     if (data.msg) text += "\n" + data.msg;
     if (data.tier && data.tier.includes("apply")) text += "\n" + ({ps:"📌 ثبت نام: صبر وکړئ، موږ به ستاسو CV او لېټر د ایمیل یا فورم له لارې ولېږو او ثبوت به درته راولېږو. که څه پاتې وي، په واټساپ اړیکه ونیسئ: 0782969523",fa:"📌 ثبت‌نام: صبر کنید، CV و نامه شما را با ایمیل یا فورم می‌فرستیم و ثبوت را برای تان می‌فرستیم. اگر چیزی ماند، در واتساپ تماس بگیرید: 0782969523",en:"📌 Application: please wait, we will send your CV and letter by email or form and send you the proof. If anything remains, contact on WhatsApp: 0782969523"}[curLang]);
     document.getElementById("st-note").textContent = text;
+    regLocalize();
+    updateRegGate(data.tier, data.status);
+    renderMissing(data);
     if(data.tier && data.tier.startsWith("human") && data.status==="approved" && !document.getElementById("gform-btn")){
       const a=document.createElement("a"); a.id="gform-btn"; a.href="https://docs.google.com/forms/d/e/1FAIpQLSfPX7L-u4cAhR4IGVjI0HpNq3Jx2bVaroP5J9siOVoY5KZkpA/viewform"; a.target="_blank"; a.textContent="📝 ګوګل فورم ډک کړه"; a.style.cssText="display:block;text-align:center;background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;font-weight:800;border-radius:16px;padding:14px;margin:12px 0;text-decoration:none";
       document.getElementById("st-note").after(a);
@@ -1434,32 +1646,53 @@ async function checkStatus(){
 }
 
 let latestJobs=[];
+function jobParts(j){const parts=(j.title||"").split(" — ");return{title:j.jobTitle||parts[0]||"",org:j.org||j.organization||parts.slice(1).join(" — ")||"",location:j.location||j.place||j.city||"",deadline:j.deadline||j.closing_date||j.closing||j.last_date||""};}
+function renderJobs(){
+  const q=((document.getElementById("job-search")||{}).value||"").toLowerCase().trim();
+  const loc=((document.getElementById("job-location")||{}).value||"").toLowerCase().trim();
+  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kabul"});
+  const list=latestJobs.map((j,i)=>({j,i,p:jobParts(j)})).filter(x=>{
+    const hay=(x.p.title+" "+x.p.org+" "+x.p.location).toLowerCase();
+    return (!q||hay.includes(q))&&(!loc||x.p.location.toLowerCase().includes(loc)||hay.includes(loc));});
+  const cnt=document.getElementById("jobs-count");
+  if(cnt)cnt.textContent={ps:list.length+" دندې",fa:list.length+" وظیفه",en:list.length+" jobs"}[curLang];
+  document.getElementById("jobs-list").innerHTML=list.length?list.map(({j,i,p})=>{
+      const isNew=(j.date&&j.date===today)||(!j.date&&i<3);
+      const badge=isNew?`<span style="background:#e53935;color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.5px">NEW</span>`:"";
+      const chip=t=>t?`<span style="background:rgba(255,255,255,.14);border-radius:99px;padding:3px 9px;font-size:11px">${t}</span>`:"";
+      const dl=p.deadline?chip({ps:"⏳ وروستۍ نېټه: ",fa:"⏳ آخرین تاریخ: ",en:"⏳ Deadline: "}[curLang]+p.deadline):"";
+      return `<div style="background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:13px 14px;margin:10px 0;text-align:left" dir="ltr">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <b style="font-size:15px;line-height:1.35;cursor:pointer;flex:1" onclick="openJob(latestJobs[${i}].link)">${p.title}</b>${badge}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:9px 0">${chip(p.org?"🏢 "+p.org:"")}${chip(p.location?"📍 "+p.location:"")}${chip(j.date?"📅 "+j.date:"")}${dl}</div>
+        <button onclick="applyNow(${i})" style="background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13px">Apply Now →</button>
+      </div>`;}).join("")
+    :`<div class="note" style="text-align:center">${{ps:"دنده ونه موندل شوه",fa:"وظیفه پیدا نشد",en:"No jobs found"}[curLang]}</div>`;
+}
 async function loadJobs(){
   try{
     const r=await fetch(API+"/jobs"); const d=await r.json();
     latestJobs=d.jobs||[];
-    const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kabul"});
-    document.getElementById("jobs-list").innerHTML=latestJobs.map((j,i)=>{
-      const isNew=(j.date&&j.date===today)||(!j.date&&i<3);
-      const parts=(j.title||"").split(" — ");
-      const title=parts[0], org=parts.slice(1).join(" — ");
-      const badge=isNew?`<span style="background:#e53935;color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.5px">NEW</span>`:"";
-      const chip=t=>t?`<span style="background:rgba(255,255,255,.14);border-radius:99px;padding:3px 9px;font-size:11px">${t}</span>`:"";
-      return `<div style="background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:13px 14px;margin:10px 0;text-align:left" dir="ltr">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-          <b style="font-size:15px;line-height:1.35;cursor:pointer;flex:1" onclick="openJob(latestJobs[${i}].link)">${title}</b>${badge}
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:9px 0">${chip("🏢 "+org)}${chip(j.date?"📅 "+j.date:"")}</div>
-        <button onclick="applyNow(${i})" style="background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13px">Apply Now →</button>
-      </div>`;}).join("");
+    renderJobs();
   }catch(e){}
 }
-function applyNow(i){ window.selectedJob=latestJobs[i]||null; openForm("paid_cv"); }
+function applyNow(i){ const j=latestJobs[i]||null; if(j){const p=jobParts(j); window.selectedJob=Object.assign({},j,{jobTitle:p.title,org:p.org,location:p.location,deadline:p.deadline});} else window.selectedJob=null; openForm("paid_cv"); }
 function openJob(link){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(link); else window.open(link,"_blank"); }
+function viewDesignFile(img,label){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:90;background:rgba(4,10,24,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px";
+ d.innerHTML='<div oncontextmenu="return false" style="width:min(92vw,420px);aspect-ratio:0.71;border-radius:16px;background:url('+img+') center/cover;box-shadow:0 24px 60px rgba(0,0,0,.7);-webkit-touch-callout:none;user-select:none"></div><div style="color:#ffb03d;font-weight:800;margin-top:12px">'+label+'</div><button style="margin-top:12px;background:#f58c20;color:#fff;border:0;border-radius:99px;padding:12px 34px;font-size:16px;font-weight:800">'+({ps:"✕ بند کړه",fa:"✕ ببند",en:"✕ Close"})[curLang]+'</button>';
+ d.onclick=function(){d.remove()};document.body.appendChild(d);}
 
 function render(lang){
   curLang = lang;
-  var _ab=document.getElementById("askai-btn"); if(_ab)_ab.textContent="🤖 "+({ps:"څه پوښتنه لرې؟",fa:"چه سؤالی داری؟",en:"Have a question?"}[lang]||"څه پوښتنه لرې؟");
+  var _ab=document.getElementById("askai-btn"); if(_ab)_ab.textContent="💬 "+({ps:"څه پوښتنه لرې؟",fa:"چه سؤالی داری؟",en:"Have a question?"}[lang]||"څه پوښتنه لرې؟");
+  var _at=document.getElementById("ask-title"); if(_at)_at.textContent={ps:"💬 پوښتنه لرئ؟",fa:"💬 سؤال دارید؟",en:"💬 Have a question?"}[lang];
+  var _ai=document.getElementById("askai-in"); if(_ai)_ai.placeholder={ps:"پوښتنه ولیکئ...",fa:"سؤال خود را بنویسید...",en:"Write your question..."}[lang];
+  var _hb=document.getElementById("help-btn"); if(_hb){_hb.title={ps:"مرسته",fa:"کمک",en:"Help"}[lang];_hb.setAttribute("aria-label",_hb.title);var _hi=_hb.querySelector("img");if(_hi)_hi.alt=_hb.title;}
+  var _bg=document.getElementById("burger"); if(_bg){_bg.title={ps:"مینو",fa:"منو",en:"Menu"}[lang];_bg.setAttribute("aria-label",_bg.title);}
+  var _js=document.getElementById("job-search"); if(_js)_js.placeholder={ps:"🔍 دنده ولټوئ...",fa:"🔍 وظیفه را جستجو کنید...",en:"🔍 Search jobs..."}[lang];
+  var _jl=document.getElementById("job-location"); if(_jl)_jl.placeholder={ps:"📍 ځای",fa:"📍 محل",en:"📍 Location"}[lang];
+  if(typeof renderJobs==="function"&&latestJobs.length)renderJobs();
   const t = T[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
@@ -1545,9 +1778,9 @@ render(T[startLang] ? startLang : "ps"); showWelcome();
 </script>
 <style>@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}</style>
 <a id="wa-float" href="https://wa.me/93782969523" target="_blank" style="position:fixed;bottom:20px;inset-inline-end:10px;z-index:70;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(37,211,102,.5);font-size:28px;text-decoration:none">💬</a>
-<button id="askai-btn" onclick="toggleAsk()" style="position:fixed;bottom:84px;inset-inline-end:10px;z-index:70;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:800;font-size:12px;opacity:.92;box-shadow:0 6px 20px rgba(0,0,0,.4)">🤖 څه پوښتنه لرې؟</button>
+<button id="askai-btn" onclick="toggleAsk()" style="position:fixed;bottom:84px;inset-inline-end:10px;z-index:70;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:800;font-size:12px;opacity:.92;box-shadow:0 6px 20px rgba(0,0,0,.4)">💬 څه پوښتنه لرې؟</button>
 <div id="askai-panel" style="display:none;position:fixed;inset:auto 10px 150px 10px;z-index:71;background:linear-gradient(165deg,#163a75,#0a1c3d);border:1px solid rgba(245,140,32,.55);border-radius:24px;padding:16px;max-height:68vh;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.55)">
-  <div style="display:flex;justify-content:space-between;align-items:center"><b>🤖 Ask AI — پوښتنه لرئ؟</b><button onclick="toggleAsk()" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><b id="ask-title">💬 پوښتنه لرئ؟</b><button onclick="toggleAsk()" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
   <div id="askai-msgs" style="overflow-y:auto;margin:10px 0;font-size:14px;line-height:1.7;min-height:120px"></div>
   <div style="display:flex;gap:8px">
     <input id="askai-in" placeholder="پوښتنه ولیکئ..." style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff" onkeydown="if(event.key==='Enter')askAI()">
@@ -1559,7 +1792,7 @@ const FAQ=[
  [["قیمت","بیه","څومره","price","cost","قیمتش"],"په خپله CV جوړه کړی ۱۰۰ افغانۍ، له ثبت نام سره ۱۵۰. انساني همکار CV ۱۵۰ افغانۍ، له ثبت نام سره ۲۵۰. وړیا هم شته: ۳۰ نفره راوله CV وړیا، ۵۰ نفره CV + ثبت نام وړیا."],
  [["وړیا","free","رایگان"],"وړیا CV لپاره په خپل لینک ۳۰ نفره چینل سبسکرایب کړه، ۵۰ نفره CV + ثبت نام وړیا کېږي. په عمومي صفحه کې وړیا افشن ووهه، لینک دې هلته دی."],
  [["پیسې","تادیه","حساب","pay","hesabpay","پرداخت"],"پیسې په حساب پې دې شمېرې ته لېږل کېږي: 0779611341. بیا سکرین شاټ په اپ کې واچوه او «امر ولېږه» ووهه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه."],
- [["وخت","څومره وخت","کله","time","when","چقدر"],"بوټ او وړیا CV کې تادیه چې تایید شي، CV بې له ځنډه په «زما امر» کې په Word او PDF کې ډاونلوډ کېږي. انساني همکار برخه کې CV په ۲-۴ ساعتونو کې چمتو کېږي."],
+ [["وخت","څومره وخت","کله","time","when","چقدر"],"په خپله CV جوړه کړی او وړیا CV کې تادیه چې تایید شي، CV بې له ځنډه په «زما امر» کې په Word او PDF کې ډاونلوډ کېږي. انساني همکار برخه کې CV په ۲-۴ ساعتونو کې چمتو کېږي."],
  [["ډاونلوډ","download","دانلود"],"CV چې تیار شي، په اپ کې «زما امر» کې ډاونلوډ بټن راځي. Word او PDF دواړه درکول کېږي."],
  [["ثبت","apply","اپلای","ثبت نام"],"ثبت نام پکیج کې موږ ستا CV او لېټر د ایمیل یا فورم له لارې لېږو او ثبوت درته رالېږو. د دندې لینک یا ایمیل په فورمه کې ولیکه."],
  [["فورمه","form","فورم"],"پکیج وټاکه، فورمه ډکه کړه. تیار انتخابونه مرسته کوي، هر ځای خپله هم لیکلی شې. نوم، شمېره، ولایت، زده کړې او تجربه ضرور دي."],
@@ -1581,17 +1814,17 @@ function viewSample(n){var d=document.createElement("div");d.style.cssText="posi
  d.innerHTML='<div oncontextmenu="return false" style="width:min(92vw,420px);aspect-ratio:0.71;border-radius:16px;background:url(design'+[1,2,5,6][n-1]+'.jpg) center/cover;box-shadow:0 24px 60px rgba(0,0,0,.7);-webkit-touch-callout:none;user-select:none"></div><button style="margin-top:16px;background:#f58c20;color:#fff;border:0;border-radius:99px;padding:12px 34px;font-size:16px;font-weight:800">'+({ps:"✕ بند کړه",fa:"✕ ببند",en:"✕ Close"})[curLang]+'</button>';
  d.onclick=function(){d.remove()};document.body.appendChild(d);}
 function toggleAsk(){const p=document.getElementById("askai-panel");const open=p.style.display==="none";p.style.display=open?"flex":"none";document.getElementById("askai-btn").style.display=open?"none":"";
- if(open&&!document.getElementById("askai-msgs").innerHTML)askSay("سلام! 🤖 پوښتنه لرئ؟ د CV، قیمت یا تادیې په اړه وپوښتئ.",false);}
+ if(open&&!document.getElementById("askai-msgs").innerHTML)askSay({ps:"سلام! 👋 پوښتنه لرئ؟ د CV، قیمت یا تادیې په اړه وپوښتئ.",fa:"سلام! 👋 سؤال دارید؟ درباره CV، قیمت یا پرداخت بپرسید.",en:"Hello! 👋 Have a question? Ask about CVs, prices or payment."}[curLang],false);}
 function askSay(t,me){const m=document.getElementById("askai-msgs");const d=document.createElement("div");
  d.style.cssText="margin:8px 0;padding:11px 14px;border-radius:18px;max-width:86%;font-size:14.5px;line-height:1.8;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:pre-wrap;"+(me?"background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;margin-inline-start:auto;border-end-end-radius:4px":"background:rgba(255,255,255,.96);color:#12264d;border-end-start-radius:4px");
  d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}
 async function askAI(){const inp=document.getElementById("askai-in");const q=inp.value.trim();if(!q)return;inp.value="";askSay(q,true);askSay("⏳...",false);
  const msgs=document.getElementById("askai-msgs");const wait=msgs.lastChild;
  try{const r=await fetch(API+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q})});
-  const d=await r.json(); if(d.ok&&d.a){wait.textContent=d.a;return;} throw 0;}
+  const d=await r.json(); if(d.ok&&d.a){wait.textContent=String(d.a).replace(/Bot CV/gi,"Make Your Own CV").replace(/بوټ CV/g,"په خپله CV جوړه کړی").replace(/ربات CV/g,"خودتان CV بسازید");return;} throw 0;}
  catch(e){const low=q.toLowerCase();let ans=null;
   for(const [keys,a] of FAQ){if(keys.some(k=>low.includes(k))){ans=a;break;}}
-  wait.textContent=ans||"بخښنه، اوس ځواب نه شم درکولی. په واټساپ وپوښته: 0782969523";}}
+  wait.textContent=ans||{ps:"بخښنه، اوس ځواب نه شم درکولی. په واټساپ وپوښته: 0782969523",fa:"ببخشید، حالا جواب داده نمی‌توانم. در واتساپ بپرسید: 0782969523",en:"Sorry, I cannot answer now. Ask on WhatsApp: 0782969523"}[curLang];}}
 </script>
 </body>
 </html>
