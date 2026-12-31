@@ -468,7 +468,16 @@ body.ej-tg-mobile #notif-panel{top:calc(62px + var(--ej-safe-top))!important}
   <div class="steps" id="steps"></div>
   </section>
 
-  <footer>Easyjoob.com<br><span id="t-foot">هره ورځ نوې دندې په ټیلیګرام چینل کې</span><br>@Easyjoob2026</footer>
+  <footer id="ej-footer" style="margin:28px 4px 18px;padding:20px 16px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(18,58,125,.92),rgba(8,18,38,.96));border:1px solid rgba(245,140,32,.45);box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);text-align:center">
+    <div style="display:inline-block;background:linear-gradient(135deg,#ff7a18,#ffb03d);color:#fff;font-weight:900;letter-spacing:.6px;border-radius:99px;padding:6px 18px;font-size:14px;box-shadow:0 6px 16px rgba(245,140,32,.45)">EASYJOOB.COM</div>
+    <div id="t-foot" style="color:#dbeafe;font-size:14.5px;margin:12px 0 14px;line-height:1.9">هره ورځ نوې دندې په ټیلیګرام چینل کې</div>
+    <div style="display:flex;flex-wrap:wrap;gap:9px;justify-content:center">
+      <a href="https://t.me/Easyjoob2026" target="_blank" style="flex:1 1 130px;max-width:190px;background:linear-gradient(135deg,#229ed9,#1b7fb8);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;border-radius:14px;padding:11px 8px;box-shadow:0 7px 18px rgba(34,158,217,.4)">✈️ <span id="foot-tg">ټیلیګرام چینل</span><br><span dir="ltr" style="font-size:13px">@Easyjoob2026</span></a>
+      <a href="https://wa.me/93782969523" target="_blank" style="flex:1 1 130px;max-width:190px;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;border-radius:14px;padding:11px 8px;box-shadow:0 7px 18px rgba(37,211,102,.35)">💬 WhatsApp<br><span dir="ltr" style="font-size:13px">0782969523</span></a>
+      <button onclick="showAbout()" style="flex:1 1 130px;max-width:190px;background:rgba(255,255,255,.1);border:1px solid rgba(255,176,61,.55);color:#ffb03d;font-weight:800;font-size:14.5px;border-radius:14px;padding:11px 8px;cursor:pointer;font-family:inherit">ℹ️ <span id="foot-about">زموږ په اړه</span></button>
+    </div>
+    <div dir="ltr" style="margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.14);color:#8fb0dd;font-size:13px;letter-spacing:.3px">Copyright Easyjoob.com 2027</div>
+  </footer>
 </main>
 <main id="payview" style="display:none;padding-top:64px">
   <button class="back" id="pay-back" onclick="showHome()">⬅ بېرته</button>
@@ -848,8 +857,8 @@ function burgerGo(t){document.getElementById("burger-menu").style.display="none"
 function showAbout(){setNav(false);document.getElementById("homeview").style.display="none";document.querySelector(".hero").style.display="none";
  var hv=document.getElementById("helpview");hv.style.display="block";
  document.getElementById("help-title").textContent={ps:"ℹ️ زموږ په اړه",fa:"ℹ️ درباره ما",en:"ℹ️ About"}[curLang];
- var _ab2={ps:"Easyjoob.com د افغانستان د کار موندنې پلیټفارم دی. هره ورځ نوې دندې په ټیلیګرام چینل @Easyjoob2026 کې خپروو. په دې اپ کې مسلکي CV، کاور لېټر او دندې ته ثبت نام په اسانه ډول امر کولای شئ. واټساپ: 0782969523",fa:"Easyjoob.com پلتفرم کاریابی افغانستان است. هر روز وظایف جدید را در چینل تلگرام @Easyjoob2026 نشر می‌کنیم. در این اپ CV مسلکی، کاور لتر و ثبت‌نام وظیفه را آسان سفارش دهید. واتساپ: 0782969523",en:"Easyjoob.com is an Afghan job platform. We post new jobs daily on Telegram @Easyjoob2026. In this app you can easily order a professional CV, cover letter and job application. WhatsApp: 0782969523"}[curLang];
- document.getElementById("help-body").innerHTML=_ab2.replace("@Easyjoob2026",'<a href="https://t.me/Easyjoob2026" target="_blank" style="color:#ffb03d;font-weight:800">@Easyjoob2026</a>').replace("0782969523",'<a href="https://wa.me/93782969523" target="_blank" style="color:#ffb03d;font-weight:800">0782969523</a>');
+ var _ab2={ps:"Easyjoob.com د افغانستان یو آنلاین دندو پورټل او مسلکي پلیټفارم دی چې دنده لټوونکي له محلي او ملي ګمارونکو سره نښلوي. موږ مسلکي CV، Cover Letter، دندې ته ثبت نام او تازه دندې وړاندې کوو.",fa:"Easyjoob.com یک پورتال آنلاین کاریابی و پلتفرم مسلکی افغانستان است که جویندگان کار را با کارفرمایان محلی و ملی وصل می‌کند. ما CV مسلکی، Cover Letter، ثبت‌نام برای وظیفه و تازه‌ترین وظیفه‌ها را ارائه می‌کنیم.",en:"Easyjoob.com is an Afghan online job portal and career platform focused on connecting job seekers in Afghanistan with local and national employers. We provide professional CVs, cover letters, job application registration, and the latest job vacancies."}[curLang];
+ document.getElementById("help-body").textContent=_ab2;
  window.scrollTo(0,0);}
 function showTab(tab){ setNav(true);
   ["packs","samples","how"].forEach(t => {
@@ -2277,6 +2286,8 @@ function render(lang){
   document.getElementById("t-samples").textContent = t.samples;
   document.getElementById("t-how").textContent = t.how;
   document.getElementById("t-foot").textContent = t.foot;
+  var _ftg=document.getElementById("foot-tg"); if(_ftg)_ftg.textContent={ps:"ټیلیګرام چینل",fa:"کانال تلگرام",en:"Telegram Channel"}[lang];
+  var _fab=document.getElementById("foot-about"); if(_fab)_fab.textContent={ps:"زموږ په اړه",fa:"درباره ما",en:"About"}[lang];
   document.getElementById("t-jobs").textContent={ps:"💼 تازه دندې",fa:"💼 وظیفه‌های تازه",en:"💼 Latest Jobs"}[lang]; loadJobs(); document.getElementById("t-designs").textContent = {ps:"🎨 د CV ډیزاینونه — کلیک وکړئ",fa:"🎨 دیزاین‌های CV — کلیک کنید",en:"🎨 CV Designs — tap to view"}[lang];
   const NAV = {ps:["پکیجونه","نمونې","څنګه کار کوي","مرسته"],fa:["پکیج‌ها","نمونه‌ها","چطور کار می‌کند","کمک"],en:["Packages","Samples","How it works","Help"]}[lang];
   document.getElementById("nav-packs").textContent = NAV[0];
