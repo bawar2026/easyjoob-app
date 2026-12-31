@@ -1712,7 +1712,7 @@ async function checkStatus(){
   } catch(e) {}
 }
 
-let latestJobs=[]; let jobsShown=10;
+let latestJobs=[]; let jobsShown=parseInt(localStorage.getItem('easyjoob_jobs_shown')||'10')||10;
 function jobParts(j){const parts=(j.title||"").split(" — ");return{title:j.jobTitle||parts[0]||"",org:j.org||j.organization||parts.slice(1).join(" — ")||"",location:j.location||j.place||j.city||"",deadline:j.closing_date||j.deadline||j.closing||j.last_date||""};}
 function normJob(x){return String(x||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\p{L}\p{N}]+/gu," ").trim();}
 function jobMatch(hay,q){const h=" "+normJob(hay)+" ";return normJob(q).split(" ").filter(Boolean).every(w=>h.includes(w));}
@@ -1745,7 +1745,7 @@ function renderJobs(){
       </div>`;}).join("")
     :`<div class="note" style="text-align:center">${{ps:"دنده ونه موندل شوه",fa:"وظیفه پیدا نشد",en:"No jobs found"}[curLang]}</div>`;
   const more=document.getElementById("jobs-more");
-  if(more)more.innerHTML=list.length>jobsShown?`<button onclick="jobsShown+=10;renderJobs()" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:12px 34px;font-size:15px;font-weight:800;cursor:pointer">${{ps:"نورې وګوره (View More)",fa:"بیشتر ببینید (View More)",en:"View More"}[curLang]} ⬇</button>`:"";
+  if(more)more.innerHTML=list.length>jobsShown?`<button onclick="jobsShown+=10;localStorage.setItem('easyjoob_jobs_shown',jobsShown);renderJobs()" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:12px 34px;font-size:15px;font-weight:800;cursor:pointer">${{ps:"نورې وګوره (View More)",fa:"بیشتر ببینید (View More)",en:"View More"}[curLang]} ⬇</button>`:"";
 }
 async function loadJobs(){
   try{
