@@ -111,6 +111,23 @@
   button{transition:transform .2s,box-shadow .2s}
   button:active{transform:scale(.97)}
 
+
+  /* v188 package RTL organization */
+  #packs .card{align-items:center}
+  #packs .pack-text{flex:1 1 auto;min-width:0}
+  #packs .pack-title{unicode-bidi:plaintext;line-height:1.55;overflow-wrap:break-word}
+  #packs .pack-title bdi,#packs .pack-sub bdi{unicode-bidi:isolate;direction:ltr}
+  #packs .pack-sub{unicode-bidi:plaintext;line-height:1.6}
+  #packs .price{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:74px;padding:9px 12px;border-radius:16px;background:linear-gradient(135deg,#f58c20,#ffb03d);line-height:1.15;white-space:nowrap}
+  #packs .price.free{background:linear-gradient(135deg,#159a5c,#22c172)}
+  #packs .price-num{font-size:20px;font-weight:900;letter-spacing:.2px}
+  #packs .price-cur{font-size:12px;font-weight:800;opacity:.95}
+  #form-title{unicode-bidi:plaintext;line-height:1.6}
+  #form-title bdi{unicode-bidi:isolate;direction:ltr}
+  #form-title .price{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin-inline-start:8px;padding:6px 14px;border-radius:14px;background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;line-height:1.15}
+  #form-title .price-num{font-size:19px;font-weight:900}
+  #form-title .price-cur{font-size:11.5px;font-weight:800}
+  .bidi-ltr{unicode-bidi:isolate;direction:ltr;display:inline-block}
   /* v185 responsive: all mobiles 320px to large */
   html,body{width:100%;max-width:100%;overflow-x:clip}
   body{min-width:0}
@@ -480,7 +497,7 @@ ps:{dir:"rtl",title:"مسلکي CV",sub:"Cover Letter • دندې ته ثبت �
     ["🎁","free_cv","وړیا CV","په خپل لینک ۳۰ نفره راوله چې چینل سبسکرایب کړي","وړیا","free"],
     ["🎁","free_cv_apply","وړیا CV + ثبت نام","په خپل لینک ۵۰ نفره راوله چې چینل سبسکرایب کړي","وړیا","free"],
     ["📄","paid_cv","په خپله CV جوړه کړی + Cover Letter","په Word او PDF کې","۱۰۰ افغانۍ","hot"],
-    ["📄","paid_cv_apply","په خپله CV جوړه کړی + Letter + ثبت نام","CV، لیک او دندې ته ثبت نام","۱۵۰ افغانۍ","hot"],
+    ["📄","paid_cv_apply","په خپله CV جوړه کړی + Cover Letter + ثبت نام","CV، لیک او دندې ته ثبت نام","۱۵۰ افغانۍ","hot"],
     ["👨‍💼","human_cv","انساني همکار CV + Cover Letter","همکار درسره مرسته کوي، Word او PDF","۱۵۰ افغانۍ","hot"],
     ["👨‍💼","human_cv_apply","انساني همکار CV + ثبت نام","همکار CV جوړوي او ثبت نام کوي","۲۵۰ افغانۍ","hot"]],
   steps:["۱️⃣ پیکج وټاکه","۲️⃣ پیسې په حساب پې ولېږه او سکرین شاټ بوټ ته ورکړه",
@@ -494,7 +511,7 @@ fa:{dir:"rtl",title:"CV مسلکی",sub:"کاور لتر • ثبت‌نام و�
     ["🎁","free_cv_apply","CV رایگان + ثبت‌نام","با لینک خودت ۵۰ نفر را به کانال بیاور","رایگان","free"],
     ["📄","paid_cv","خودتان CV بسازید + کاور لتر","در Word و PDF","۱۰۰ افغانی","hot"],
     ["📄","paid_cv_apply","خودتان CV بسازید + ثبت‌نام","CV، نامه و ثبت‌نام","۱۵۰ افغانی","hot"],
-    ["👨‍💼","human_cv","همکار انسانی CV","در Word و PDF","۱۵۰ افغانی","hot"],
+    ["👨‍💼","human_cv","همکار انسانی CV + کاور لتر","در Word و PDF","۱۵۰ افغانی","hot"],
     ["👨‍💼","human_cv_apply","همکار انسانی CV + ثبت‌نام","CV و ثبت‌نام","۲۵۰ افغانی","hot"]],
   steps:["۱️⃣ پکیج را انتخاب کن","۲️⃣ پول را با حساب‌پی بفرست و اسکرین‌شات را به بوټ بده",
          "۳️⃣ معلوماتت را در فورم بنویس","۴️⃣ CV ات در Word و PDF در بوټ فرستاده می‌شود"],
@@ -692,7 +709,7 @@ function openForm(tier){ editingOrder=""; if(tier.startsWith("human")){curTier=t
   curTier = tier;
   const t = T[curLang], ui = UI[curLang];
   const card = t.cards.find(c => c[1] === tier);
-  document.getElementById("form-title").textContent = card[0] + " " + card[2] + " — " + card[4];
+  document.getElementById("form-title").innerHTML = card[0] + " " + bidiLatin(card[2]) + ' <span class="price">' + priceBadge(card[4]) + '</span>';
   document.getElementById("form-note").textContent = tier.startsWith("paid") ? ui.paid : ui.free;
   document.getElementById("backbtn").textContent = ui.back;
   document.getElementById("submitbtn").textContent = ui.submit;
@@ -1499,7 +1516,7 @@ function showPay(){ setNav(false);
   document.getElementById("pay-title").textContent = ui.payTitle;
   document.getElementById("pay-note").textContent = ui.payNote;
   document.getElementById("pay-box").innerHTML =
-    "💳 <b>HesabPay</b><br><b>0779611341</b><br><b>" + AMOUNT[curTier] + " AFN</b>";
+    "💳 <b class=\"bidi-ltr\">HesabPay</b><br><b class=\"bidi-ltr\">0779611341</b><br><span class=\"price\" style=\"display:inline-flex;flex-direction:column;align-items:center;padding:8px 22px;border-radius:16px;background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;line-height:1.15\"><span style=\"font-size:24px;font-weight:900\">" + (curLang==="en"?AMOUNT[curTier]:({100:"۱۰۰",150:"۱۵۰",250:"۲۵۰"}[AMOUNT[curTier]]||AMOUNT[curTier])) + "</span><span style=\"font-size:12px;font-weight:800\">" + ({ps:"افغانۍ",fa:"افغانی",en:"AFN"}[curLang]) + "</span></span>";
   document.getElementById("shot-label").textContent = ui.shot;
   document.getElementById("pay-submit").textContent = ui.sendOrder;
   document.getElementById("pay-err").textContent = "";
@@ -1969,6 +1986,9 @@ function viewDesignFile(img,label){var d=document.createElement("div");d.classNa
  d.innerHTML='<div oncontextmenu="return false" style="width:min(92vw,420px);aspect-ratio:0.71;border-radius:16px;background:url('+img+') center/cover;box-shadow:0 24px 60px rgba(0,0,0,.7);-webkit-touch-callout:none;user-select:none"></div><div style="color:#ffb03d;font-weight:800;margin-top:12px">'+label+'</div><button style="margin-top:12px;background:#f58c20;color:#fff;border:0;border-radius:99px;padding:12px 34px;font-size:16px;font-weight:800">'+({ps:"✕ بند کړه",fa:"✕ ببند",en:"✕ Close"})[curLang]+'</button>';
  d.onclick=function(){d.remove()};document.body.appendChild(d);}
 
+function bidiLatin(t){return String(t).replace(/(Cover Letter|Make Your Own CV|Human CV|Free CV|Word|PDF|CV|Letter|HesabPay|WhatsApp|Easyjoob\.com|@Easyjoob2026)/g,'<bdi>$1</bdi>');}
+function priceBadge(price,free){var parts=String(price).trim().split(/\s+/);if(parts.length<2)return '<span class="price-num">'+price+'</span>';return '<span class="price-num">'+parts[0]+'</span><span class="price-cur">'+parts.slice(1).join(' ')+'</span>';}
+
 function render(lang){
   curLang = lang;
   var _ab=document.getElementById("askai-btn"); if(_ab)_ab.textContent="💬 "+({ps:"څه پوښتنه لرې؟",fa:"چه سؤالی داری؟",en:"Have a question?"}[lang]||"څه پوښتنه لرې؟");
@@ -1982,8 +2002,8 @@ function render(lang){
   const t = T[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
-  document.getElementById("t-title").textContent = t.title;
-  document.getElementById("t-sub").textContent = t.sub;
+  document.getElementById("t-title").innerHTML = bidiLatin(t.title);
+  document.getElementById("t-sub").innerHTML = bidiLatin(t.sub);
   document.getElementById("t-packs").textContent = t.packs;
   document.getElementById("t-samples").textContent = t.samples;
   document.getElementById("t-how").textContent = t.how;
@@ -2002,8 +2022,8 @@ function render(lang){
   document.getElementById("packs").innerHTML = t.cards.map(c =>
     `<button class="card ${c[5]==='hot'?'hot':''}" onclick="${c[1].startsWith('free') ? `openFree('${c[1]}')` : `openForm('${c[1]}')`}">
        <span class="icon">${c[0]}</span>
-       <span><b>${c[2]}</b><small>${c[3]}</small></span>
-       <span class="price ${c[5]==='free'?'free':''}">${c[4]}</span>
+       <span class="pack-text"><b class="pack-title">${bidiLatin(c[2])}</b><small class="pack-sub">${bidiLatin(c[3])}</small></span>
+       <span class="price ${c[5]==='free'?'free':''}">${priceBadge(c[4],c[5]==='free')}</span>
      </button>`).join("");
   document.getElementById("samples").innerHTML = [1,2,3,4].map(n =>
     `<button class="sample" onclick="viewSample(${n})" style="padding:0;overflow:hidden">
