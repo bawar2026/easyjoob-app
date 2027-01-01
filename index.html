@@ -414,6 +414,8 @@ body.ej-tg-mobile #notif-panel{top:calc(62px + var(--ej-safe-top))!important}
 #jobs-more{margin:18px 0 4px!important}
 #ej-footer{margin:16px 4px 0!important}
 #homeview{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+/* v212 installed app: no download/install option inside the downloaded app */
+@media (display-mode:standalone){#ej-install,#foot-install-btn{display:none!important}#foot-btns{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -481,10 +483,10 @@ body.ej-tg-mobile #notif-panel{top:calc(62px + var(--ej-safe-top))!important}
   <footer id="ej-footer" style="margin:28px 4px 18px;padding:18px 12px 14px;border-radius:24px;background:radial-gradient(circle at 50% -20%,rgba(245,140,32,.35),transparent 55%),linear-gradient(160deg,rgba(18,58,125,.95),rgba(8,18,38,.98));border:1px solid rgba(245,140,32,.5);box-shadow:0 16px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);text-align:center">
     <div style="display:inline-block;background:linear-gradient(135deg,#ff7a18,#ffb03d);color:#fff;font-weight:900;letter-spacing:.6px;border-radius:99px;padding:6px 18px;font-size:14px;box-shadow:0 6px 18px rgba(245,140,32,.5)">EASYJOOB.COM</div>
     <div id="t-foot" style="color:#dbeafe;font-size:14px;margin:11px 0 13px;line-height:1.9">هره ورځ نوې دندې په ټیلیګرام چینل کې</div>
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px">
+    <div id="foot-btns" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px">
       <a href="https://t.me/Easyjoob2026" target="_blank" style="min-width:0;background:linear-gradient(160deg,#2bb3f0,#1673ad);color:#fff;text-decoration:none;font-weight:800;font-size:11.5px;line-height:1.45;border-radius:16px;padding:10px 2px 8px;box-shadow:0 7px 16px rgba(34,158,217,.38),inset 0 1px 0 rgba(255,255,255,.35)"><span style="display:block;font-size:20px;line-height:1.2">✈️</span><span id="foot-tg">ټیلیګرام چینل</span><br><span dir="ltr" style="font-size:9px;opacity:.92">@Easyjoob2026</span></a>
       <a href="https://wa.me/93782969523" target="_blank" style="min-width:0;background:linear-gradient(160deg,#2fe673,#0f7a3d);color:#fff;text-decoration:none;font-weight:800;font-size:11.5px;line-height:1.45;border-radius:16px;padding:10px 2px 8px;box-shadow:0 7px 16px rgba(37,211,102,.34),inset 0 1px 0 rgba(255,255,255,.35)"><span style="display:block;font-size:20px;line-height:1.2">💬</span>WhatsApp<br><span dir="ltr" style="font-size:9.5px;opacity:.92">0782969523</span></a>
-      <button onclick="ejInstallAgain()" style="min-width:0;background:linear-gradient(160deg,#ff9a2e,#f06f0a);border:0;color:#fff;font-weight:800;font-size:11.5px;line-height:1.45;border-radius:16px;padding:10px 2px 8px;cursor:pointer;font-family:inherit;box-shadow:0 7px 16px rgba(245,140,32,.42),inset 0 1px 0 rgba(255,255,255,.4)"><span style="display:block;font-size:20px;line-height:1.2">📲</span><span id="foot-install">اپ انسټال کړه</span></button>
+      <button id="foot-install-btn" onclick="ejInstallAgain()" style="min-width:0;background:linear-gradient(160deg,#ff9a2e,#f06f0a);border:0;color:#fff;font-weight:800;font-size:11.5px;line-height:1.45;border-radius:16px;padding:10px 2px 8px;cursor:pointer;font-family:inherit;box-shadow:0 7px 16px rgba(245,140,32,.42),inset 0 1px 0 rgba(255,255,255,.4)"><span style="display:block;font-size:20px;line-height:1.2">📲</span><span id="foot-install">اپ انسټال کړه</span></button>
       <button onclick="showAbout()" style="min-width:0;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,176,61,.65);color:#ffb03d;font-weight:800;font-size:11.5px;line-height:1.45;border-radius:16px;padding:10px 2px 8px;cursor:pointer;font-family:inherit;box-shadow:0 7px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22)"><span style="display:block;font-size:20px;line-height:1.2">ℹ️</span><span id="foot-about">زموږ په اړه</span></button>
     </div>
     <div dir="ltr" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);color:#8fb0dd;font-size:12.5px;letter-spacing:.3px">Copyright Easyjoob.com 2027</div>
@@ -2435,7 +2437,7 @@ async function askAI(){const inp=document.getElementById("askai-in");const q=inp
 <script>
 (function(){
  if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
- var APP='https://bawar2026.github.io/easyjoob-app/?v=210&install=1';
+ var APP='https://bawar2026.github.io/easyjoob-app/?v=212&install=1';
  var L={ps:["اپ په موبایل کې انسټال کړه","له خپلې صفحې یې مستقیم خلاص کړه","انسټال کړه","لاندې Share ⬆ ووهه، بیا «Add to Home Screen» وټاکه","تڼۍ ووهه — براوزر کې به خلاص شي، هلته «انسټال کړه» ووهه","⋮ مینو کې «Install app» یا «Add to Home screen» ووهه"],fa:["اپ را در موبایل نصب کنید","مستقیم از صفحه خود باز کنید","نصب کنید","پایین Share ⬆ را بزنید، بعد «Add to Home Screen» را انتخاب کنید","دکمه را بزنید — در مرورگر باز می‌شود، آنجا «نصب کنید» را بزنید","در منوی ⋮ گزینه «Install app» یا «Add to Home screen» را بزنید"],en:["Install the app on your phone","Open it directly from your home screen","Install","Tap Share \u2b06 below, then choose Add to Home Screen","Tap the button — it opens in your browser, tap Install there","Tap \u22ee menu \u2192 Install app / Add to Home screen"]};
  var deferred=null,box=document.getElementById('ej-install'),shown=false;
  try{localStorage.removeItem('easyjoob_install_dismissed');}catch(e){}
@@ -2443,10 +2445,13 @@ async function askAI(){const inp=document.getElementById("askai-in");const q=inp
  function tgApp(){try{var t=window.Telegram&&window.Telegram.WebApp;return (t&&(t.initData||/^(android|ios)$/i.test(t.platform||'')))?t:null;}catch(e){return null;}}
  function done(){try{return localStorage.getItem('easyjoob_installed')==='1'||sessionStorage.getItem('easyjoob_install_dismissed')==='1';}catch(e){return false;}}
  function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
+ function installed(){try{return standalone()||localStorage.getItem('easyjoob_installed')==='1';}catch(e){return standalone();}}
+ function hideInstallUI(){box.style.display='none';var b=document.getElementById('foot-install-btn');if(b)b.style.display='none';var g=document.getElementById('foot-btns');if(g)g.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';}
+ if(installed())hideInstallUI();
  function mobile(){var t=tgApp();if(t&&/^(android|ios)$/i.test(t.platform||''))return true;return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent));}
  function isIOS(){return /iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent));}
- function show(){if(shown||done()||standalone()||!mobile())return;shown=true;var t=L[lang()];document.getElementById('ej-install-t').textContent=t[0];document.getElementById('ej-install-s').textContent=tgApp()?t[4]:t[1];document.getElementById('ej-install-btn').textContent=t[2];box.style.display='flex';}
- function hide(mark){if(mark==='easyjoob_install_dismissed'){try{sessionStorage.setItem(mark,'1');}catch(e){}}else if(mark){try{localStorage.setItem(mark,'1');}catch(e){}}box.style.display='none';}
+ function show(){if(shown||done()||installed()||!mobile())return;shown=true;var t=L[lang()];document.getElementById('ej-install-t').textContent=t[0];document.getElementById('ej-install-s').textContent=tgApp()?t[4]:t[1];document.getElementById('ej-install-btn').textContent=t[2];box.style.display='flex';}
+ function hide(mark){if(mark==='easyjoob_install_dismissed'){try{sessionStorage.setItem(mark,'1');}catch(e){}}else if(mark){try{localStorage.setItem(mark,'1');}catch(e){}}box.style.display='none';if(mark==='easyjoob_installed')hideInstallUI();}
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show();});
  window.addEventListener('appinstalled',function(){hide('easyjoob_installed');});
  document.getElementById('ej-install-x').onclick=function(){hide('easyjoob_install_dismissed');};
@@ -2460,7 +2465,7 @@ async function askAI(){const inp=document.getElementById("askai-in");const q=inp
   try{sessionStorage.removeItem('easyjoob_install_dismissed');localStorage.removeItem('easyjoob_install_dismissed');}catch(e){}shown=false;
   var t=tgApp();
   if(t&&t.openLink){try{t.openLink(APP);}catch(e){window.open(APP,'_blank');}return;}
-  if(standalone())return;
+  if(installed()){hideInstallUI();return;}
   show();box.scrollIntoView({behavior:'smooth',block:'end'});
  };
  setTimeout(show,/[?&]install=1/.test(location.search)?600:2000);
