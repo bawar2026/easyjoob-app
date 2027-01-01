@@ -688,6 +688,20 @@ function ejSyncBack(){
   if (!tg || !tg.BackButton) return;
   try { if (ejAtHome()) tg.BackButton.hide(); else tg.BackButton.show(); } catch(e) {}
 }
+// v218: an unsent payment screenshot belongs to ONE payment section only.
+// Clear file+preview+done state whenever leaving payment or entering a
+// (possibly different) package's payment section, so it never leaks across
+// tiers and must be selected fresh on return. Sent orders are unaffected.
+function clearShot(){
+  try{
+    var inp=document.getElementById("shot"); if(inp) inp.value="";
+    var img=document.getElementById("shot-preview");
+    if(img){ img.removeAttribute("src"); img.style.display="none"; }
+    var card=document.getElementById("shot-card"); if(card) card.classList.remove("done");
+    var hint=document.getElementById("shot-hint");
+    if(hint && typeof UI!=="undefined" && UI[curLang]) hint.textContent=UI[curLang].shotHint;
+  }catch(e){}
+}
 function ejInternalBack(){
   var w=document.getElementById("welcome-overlay");
   if (w) { try{localStorage.setItem("easyjoob_welcomed","1");}catch(e){} w.remove(); ejSyncBack(); return true; }
@@ -704,6 +718,7 @@ function ejInternalBack(){
     ejSyncBack(); return true;
   }
   if (ejVisible("payview")) {
+    clearShot();
     if (typeof curTier!=="undefined" && curTier && !curTier.startsWith("human") && document.getElementById("f-full_name")) {
       document.getElementById("payview").style.display="none";
       document.getElementById("formview").style.display="";
@@ -905,13 +920,13 @@ function burgerGo(t){document.getElementById("burger-menu").style.display="none"
  else if(t==="help")showHelp();
  else if(t==="about")showAbout();
  else showTab(t);}
-function showAbout(){setNav(false);document.getElementById("homeview").style.display="none";document.querySelector(".hero").style.display="none";
+function showAbout(){clearShot();setNav(false);document.getElementById("homeview").style.display="none";document.querySelector(".hero").style.display="none";
  var hv=document.getElementById("helpview");hv.style.display="block";
  document.getElementById("help-title").textContent={ps:"ℹ️ زموږ په اړه",fa:"ℹ️ درباره ما",en:"ℹ️ About"}[curLang];
  var _ab2={ps:"Easyjoob.com د افغانستان یو آنلاین دندو پورټل او مسلکي پلیټفارم دی چې دنده لټوونکي له محلي او ملي ګمارونکو سره نښلوي. موږ مسلکي CV، Cover Letter، دندې ته ثبت نام او تازه دندې وړاندې کوو.",fa:"Easyjoob.com یک پورتال آنلاین کاریابی و پلتفرم مسلکی افغانستان است که جویندگان کار را با کارفرمایان محلی و ملی وصل می‌کند. ما CV مسلکی، Cover Letter، ثبت‌نام برای وظیفه و تازه‌ترین وظیفه‌ها را ارائه می‌کنیم.",en:"Easyjoob.com is an Afghan online job portal and career platform focused on connecting job seekers in Afghanistan with local and national employers. We provide professional CVs, cover letters, job application registration, and the latest job vacancies."}[curLang];
  document.getElementById("help-body").textContent=_ab2;
  window.scrollTo(0,0);}
-function showTab(tab){ setNav(true);
+function showTab(tab){ clearShot(); setNav(true);
   ["packs","samples","how"].forEach(t => {
     document.getElementById("tab-" + t).style.display = t === tab ? "" : "none";
   });
@@ -928,7 +943,7 @@ function toggleHelp(){
   if (hv.style.display !== "none") { showHome(); return; }
   showHelp();
 }
-function showHelp(){ setNav(false);
+function showHelp(){ clearShot(); setNav(false);
   const ui = UI[curLang];
   document.getElementById("help-title").textContent = ui.helpTitle;
   document.getElementById("help-body").textContent = ui.helpBody;
@@ -962,7 +977,7 @@ function showWelcome(){
    <button onclick="localStorage.setItem('easyjoob_welcomed','1');document.getElementById('welcome-overlay').remove()" style="width:100%;background:linear-gradient(90deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(245,140,32,.5)">${W[6]}</button></div>`;
   document.body.appendChild(d);
 }
-function showHome(){ setNav(true);
+function showHome(){ clearShot(); setNav(true);
   clearInterval(stPoll); clearInterval(stTick);
   ["formview","payview","statusview","helpview","freeview"].forEach(v => document.getElementById(v).style.display = "none");
   document.getElementById("homeview").style.display = "";
@@ -1775,7 +1790,7 @@ function submitForm(){
 }
 const API = "https://easyjoob-app-api.easyjoob2026.workers.dev";
 const AMOUNT = {paid_cv:100, paid_cv_apply:150, human_cv:150, human_cv_apply:250};
-function showPay(){ setNav(false);
+function showPay(){ clearShot(); setNav(false);
   const ui = UI[curLang];
   document.getElementById("payview").className=pairClass(curTier);
   document.getElementById("pay-title").className=pairClass(curTier); document.getElementById("pay-box").className="pay "+pairClass(curTier); document.getElementById("pay-title").textContent = ui.payTitle;
@@ -1788,7 +1803,6 @@ function showPay(){ setNav(false);
   document.getElementById("shot-label").textContent = ui.shot;
   document.getElementById("shot-hint").textContent = ui.shotHint;
   document.getElementById("shot-btn").textContent = ui.shotBtn;
-  if(document.getElementById("shot").files[0]){document.getElementById("shot-card").classList.add("done");document.getElementById("shot-hint").textContent=ui.shotDone;}
   document.getElementById("pay-submit").textContent = ui.sendOrder;
   document.getElementById("pay-err").textContent = "";
   document.getElementById("formview").style.display = "none";
@@ -1811,11 +1825,18 @@ function readShot(){
     if (!file) return resolve("");
     const img = new Image();
     img.onload = () => {
-      const scale = Math.min(1, 900 / img.width);
-      const c = document.createElement("canvas");
-      c.width = img.width * scale; c.height = img.height * scale;
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      resolve(c.toDataURL("image/jpeg", 0.72));
+      let scale = Math.min(1, 640 / img.width, 1140 / img.height);
+      let out = "";
+      for (let i = 0; i < 4; i++) {
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", 0.62);
+        if (out.length <= 400000) break;
+        scale *= 0.7;
+      }
+      resolve(out);
     };
     img.onerror = () => resolve("");
     img.src = URL.createObjectURL(file);
@@ -1847,9 +1868,10 @@ async function submitOrder(){
     btn.innerHTML='<span class="spin"></span>'+ui.shotChecking;
     errEl.style.color = "#9fe8bb"; errEl.textContent = ui.shotChecking;
     let verdict = null;
-    // v217: one transient network/AI failure must not show "try again" —
-    // automatically retry the check up to 3 times first.
-    for (let attempt = 0; attempt < 3; attempt++) {
+    // v217/v218: one transient network/AI failure must not show "try again" —
+    // automatically retry the check once (worker also falls back to a second
+    // model, so max 4 vision calls per tap instead of 9 burning free quota).
+    for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const ctl = new AbortController();
         const timer = setTimeout(() => ctl.abort(), 60000);
@@ -1860,7 +1882,7 @@ async function submitOrder(){
         verdict = await vr.json().catch(() => null);
       } catch(e) { verdict = null; }
       if (verdict && !verdict.error) break;
-      if (attempt < 2) await new Promise(r => setTimeout(r, 1500));
+      if (attempt < 1) await new Promise(r => setTimeout(r, 1500));
     }
     if (!verdict || verdict.error) {
       sendingOrder=false; btn.disabled=false; btn.textContent=btnText;
@@ -1905,7 +1927,7 @@ function tickTimer(){
   if (!orderCreated) { el.textContent = ""; return; }
   el.textContent = "⏳ " + ui.waited + ": " + fmtWait(Date.now() - orderCreated, ui);
 }
-function showOrdersList(){
+function showOrdersList(){ clearShot();
   const ui=UI[curLang];
   const no={ps:"امر نشته",fa:"سفارش نیست",en:"No orders"}[curLang];
   let orders=myOrders();
@@ -1929,7 +1951,7 @@ function showOrdersList(){
   document.getElementById("st-bar").style.width="0%";document.getElementById("st-barwrap").style.display="none";document.getElementById("st-wait").style.display="none";document.getElementById("st-note").style.display=orders.length?"none":"";document.getElementById("st-timer").style.display="none";document.getElementById("st-steps").style.display="none";
   window.scrollTo(0,0);
 }
-function showStatus(id){ setNav(false);
+function showStatus(id){ clearShot(); setNav(false);
   orderId = id;
   if(id&&!myOrders().find(x=>x.id===id))saveMyOrder({id:id,name:"",tier:"",date:Date.now(),hash:""});
   const ui = UI[curLang];
@@ -2510,7 +2532,7 @@ async function askAI(){const inp=document.getElementById("askai-in");const q=inp
 <script>
 (function(){
  if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
- var APP='https://bawar2026.github.io/easyjoob-app/?v=217&install=1';
+ var APP='https://bawar2026.github.io/easyjoob-app/?v=218&install=1';
  var L={ps:["اپ په موبایل کې انسټال کړه","له خپلې صفحې یې مستقیم خلاص کړه","انسټال کړه","لاندې Share ⬆ ووهه، بیا «Add to Home Screen» وټاکه","تڼۍ ووهه — براوزر کې به خلاص شي، هلته «انسټال کړه» ووهه","⋮ مینو کې «Install app» یا «Add to Home screen» ووهه"],fa:["اپ را در موبایل نصب کنید","مستقیم از صفحه خود باز کنید","نصب کنید","پایین Share ⬆ را بزنید، بعد «Add to Home Screen» را انتخاب کنید","دکمه را بزنید — در مرورگر باز می‌شود، آنجا «نصب کنید» را بزنید","در منوی ⋮ گزینه «Install app» یا «Add to Home screen» را بزنید"],en:["Install the app on your phone","Open it directly from your home screen","Install","Tap Share \u2b06 below, then choose Add to Home Screen","Tap the button — it opens in your browser, tap Install there","Tap \u22ee menu \u2192 Install app / Add to Home screen"]};
  var deferred=null,box=document.getElementById('ej-install'),shown=false;
  try{localStorage.removeItem('easyjoob_install_dismissed');}catch(e){}
