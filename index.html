@@ -544,6 +544,7 @@ body.ej-tg-mobile #notif-panel{top:calc(62px + var(--ej-safe-top))!important}
     <img id="shot-preview" alt=""></div>
   <button class="submit" id="pay-submit" onclick="submitOrder()"></button>
   <p class="err" id="pay-err"></p>
+  <a id="pay-blocked-wa" href="https://wa.me/93782969523" target="_blank" style="display:none;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;font-weight:800;font-size:16px;border-radius:16px;padding:13px;margin:12px 0;text-decoration:none;box-shadow:0 8px 20px rgba(37,211,102,.4)"></a>
 </main>
 <main id="freeview" style="display:none;padding-top:64px">
   <button class="back" onclick="showHome()">⬅</button>
@@ -694,12 +695,59 @@ function ejSyncBack(){
 // tiers and must be selected fresh on return. Sent orders are unaffected.
 function clearShot(){
   try{
-    var inp=document.getElementById("shot"); if(inp) inp.value="";
+    var inp=document.getElementById("shot"); if(inp){ inp.value=""; inp.disabled=false; }
     var img=document.getElementById("shot-preview");
     if(img){ img.removeAttribute("src"); img.style.display="none"; }
     var card=document.getElementById("shot-card"); if(card) card.classList.remove("done");
     var hint=document.getElementById("shot-hint");
     if(hint && typeof UI!=="undefined" && UI[curLang]) hint.textContent=UI[curLang].shotHint;
+    // v219: reset any blocked-payment UI; showPay re-checks the server state.
+    var wa=document.getElementById("pay-blocked-wa"); if(wa) wa.style.display="none";
+    var sb=document.getElementById("shot-btn");
+    if(sb){ sb.style.opacity=""; sb.style.pointerEvents=""; }
+    var ps=document.getElementById("pay-submit"); if(ps) ps.disabled=false;
+  }catch(e){}
+}
+// v219: identity for the wrong-screenshot block. Telegram user id when
+// available (URL uid / initData / stored uid), otherwise a persistent
+// anonymous device id so browser/PWA users are counted too.
+function shotUid(){
+  try{
+    var u=new URLSearchParams(location.search).get("uid")||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.id:"");
+    if(!u&&tg&&tg.initData){try{var x=new URLSearchParams(tg.initData).get("user");if(x)u=JSON.parse(x).id;}catch(e){}}
+    if(!u)u=localStorage.getItem("easyjoob_uid")||"";
+    if(u&&/^\d{5,20}$/.test(String(u))){
+      try{localStorage.setItem("easyjoob_uid",String(u));}catch(e){}
+      return String(u);
+    }
+    var a=localStorage.getItem("easyjoob_anon_id");
+    if(!a){a="anon-"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+      localStorage.setItem("easyjoob_anon_id",a);}
+    return a;
+  }catch(e){return "";}
+}
+// v219: 3 wrong screenshots -> payment option blocked 12 hours (server-side).
+function showShotBlocked(){
+  try{
+    var ui=UI[curLang];
+    var errEl=document.getElementById("pay-err");
+    errEl.style.color="#ffb3b3"; errEl.textContent=ui.shotBlocked;
+    var wa=document.getElementById("pay-blocked-wa");
+    wa.textContent=ui.shotBlockedWa; wa.style.display="flex";
+    document.getElementById("pay-submit").disabled=true;
+    var inp=document.getElementById("shot"); if(inp) inp.disabled=true;
+    var sb=document.getElementById("shot-btn");
+    if(sb){ sb.style.opacity=".45"; sb.style.pointerEvents="none"; }
+    var card=document.getElementById("shot-card"); if(card) card.classList.remove("done");
+  }catch(e){}
+}
+async function checkShotStatus(){
+  try{
+    var uid=shotUid(); if(!uid) return;
+    var r=await fetch(API+"/shot-status?uid="+encodeURIComponent(uid));
+    var d=await r.json().catch(function(){return null;});
+    if(d&&d.blocked&&document.getElementById("payview").style.display!=="none")
+      showShotBlocked();
   }catch(e){}
 }
 function ejInternalBack(){
@@ -856,7 +904,7 @@ const UI = {
      sent:"✅ فورمه ولېږل شوه! بوټ ته لاړ شه.",
      payTitle:"💳 تادیه", shot:"📸 د تادیې سکرین شاټ *", qrScan:"📷 دا کوډ په خپل حساب‌پی کې سکن کړی", shotBtn:"📎 سکرین شاټ وټاکه", shotHint:"د تادیې سکرین شاټ دلته واچوه، بیا «امر ولېږه» ووهه", shotDone:"✅ سکرین شاټ وټاکل شو — اوس «امر ولېږه» ووهه", sendOrder:"✅ امر ولېږه",
      payNote:"پیسې په حساب پې دې شمېرې ته ولېږه، بیا سکرین شاټ دلته واچوه او امر ولېږه. که پوه نه شې، حساب پې نماینده یا صرافۍ ته لاړ شه. که په بلې وسیلې پیسې لېږې، په واټساپ اړیکه ونیسه: 0782969523",
-     needShot:"لومړی د تادیې سکرین شاټ وټاکه.", sending:"لېږل کېږي...", shotChecking:"سکرین‌شاټ کتل کېږي...", shotBad:"⚠️ تاسو غلط معلومات داخل کړي، مهرباني وکړئ تادیه وکړئ او سم معلومات راولېږئ.", shotRetry:"⚠️ بیا هڅه وکړئ",
+     needShot:"لومړی د تادیې سکرین شاټ وټاکه.", sending:"لېږل کېږي...", shotChecking:"سکرین‌شاټ کتل کېږي...", shotBad:"⚠️ تاسو غلط معلومات داخل کړي، مهرباني وکړئ تادیه وکړئ او سم معلومات راولېږئ.", shotRetry:"⚠️ بیا هڅه وکړئ", shotBlocked:"⚠️ تاسو غلط معلومات ډېرې هڅې کړي، تاسو اوس ۱۲ ساعته دا اپشن نه شئ کارولی. مرستې لپاره واټساپ سره اړیکه ونیسئ", shotBlockedWa:"💬 واټساپ: 0782969523",
      stTitle:"🧾 ستاسو امر", refresh:"🔄 حالت وګوره", home:"⬅ لومړۍ پاڼه",
      steps:["📝 فورمه ترلاسه شوه","💳 تادیه تایید شوه","⬇️ CV ډاونلوډ","🎉 چمتو دی"],
      eta:{payment_review:"⏱️ تادیه تاییدېږي — چې تایید شي، CV به بې له ځنډه همدلته ډاونلوډ شي",form_received:"⏱️ لږ انتظار وکړئ",approved:"⬇️ لاندې برخه کې CV ډاونلوډ ته چمتو دی — په Word او PDF کې یې مستقیم ډاونلوډ کړئ.",delivered:"",rejected:"",need_more:""},
@@ -874,7 +922,7 @@ const UI = {
      sent:"✅ فورم فرستاده شد! به بوټ برو.",
      payTitle:"💳 پرداخت", shot:"📸 اسکرین‌شات پرداخت *", qrScan:"📷 این کد را در حساب‌پی خود اسکن کنید", shotBtn:"📎 اسکرین‌شات را انتخاب کن", shotHint:"اسکرین‌شات پرداخت را اینجا بگذار، بعد «سفارش را بفرست» را بزن", shotDone:"✅ اسکرین‌شات انتخاب شد — حالا «سفارش را بفرست» را بزن", sendOrder:"✅ سفارش را بفرست",
      payNote:"پول را با حساب‌پی به این شماره بفرست، بعد اسکرین‌شات را اینجا بگذار و سفارش را بفرست. اگر بلد نیستی، پیش نماینده حساب‌پی یا صرافی برو. اگر با وسیله دیگری پول می‌فرستی، در واتساپ تماس بگیر: 0782969523",
-     needShot:"اول اسکرین‌شات پرداخت را انتخاب کن.", sending:"فرستاده می‌شود...", shotChecking:"اسکرین‌شات بررسی می‌شود...", shotBad:"⚠️ شما معلومات نادرست وارد کرده‌اید، لطفاً پرداخت کنید و معلومات درست را بفرستید.", shotRetry:"⚠️ دوباره کوشش کنید",
+     needShot:"اول اسکرین‌شات پرداخت را انتخاب کن.", sending:"فرستاده می‌شود...", shotChecking:"اسکرین‌شات بررسی می‌شود...", shotBad:"⚠️ شما معلومات نادرست وارد کرده‌اید، لطفاً پرداخت کنید و معلومات درست را بفرستید.", shotRetry:"⚠️ دوباره کوشش کنید", shotBlocked:"⚠️ شما معلومات نادرست را زیاد کوشش کرده‌اید، حالا تا ۱۲ ساعت نمی‌توانید از این گزینه استفاده کنید. برای کمک در واتساپ تماس بگیرید", shotBlockedWa:"💬 واتساپ: 0782969523",
      stTitle:"🧾 سفارش شما", refresh:"🔄 حالت را ببین", home:"⬅ صفحه اول",
      steps:["📝 فورم رسید","💳 پرداخت تایید شد","⬇️ دانلود CV","🎉 آماده است"],
      eta:{payment_review:"⏱️ پرداخت بررسی می‌شود — وقتی تایید شد، CV بدون تأخیر همین‌جا دانلود می‌شود",form_received:"⏱️ کمی صبر کنید",approved:"⬇️ CV شما آماده است — بدون تأخیر پایین در Word و PDF دانلودش کنید.",delivered:"",rejected:"",need_more:""},
@@ -892,7 +940,7 @@ const UI = {
      sent:"✅ Form sent! Go to the bot.",
      payTitle:"💳 Payment", shot:"📸 Payment screenshot *", qrScan:"📷 Scan this code in your HesabPay app", shotBtn:"📎 Choose screenshot", shotHint:"Add the payment screenshot here, then tap \u201cSend the order\u201d", shotDone:"✅ Screenshot chosen — now tap \u201cSend the order\u201d", sendOrder:"✅ Send the order",
      payNote:"Send the money by HesabPay to this number, then add the screenshot here and send the order. If you don't know how, go to a HesabPay agent or money changer. If you pay by another method, contact on WhatsApp: 0782969523",
-     needShot:"First choose the payment screenshot.", sending:"Sending...", shotChecking:"Checking screenshot...", shotBad:"⚠️ You entered incorrect information. Please make the payment and send the correct information.", shotRetry:"⚠️ Please try again",
+     needShot:"First choose the payment screenshot.", sending:"Sending...", shotChecking:"Checking screenshot...", shotBad:"⚠️ You entered incorrect information. Please make the payment and send the correct information.", shotRetry:"⚠️ Please try again", shotBlocked:"⚠️ You have tried incorrect information too many times. You cannot use this option for 12 hours now. Contact us on WhatsApp for help.", shotBlockedWa:"💬 WhatsApp: 0782969523",
      stTitle:"🧾 Your order", refresh:"🔄 Check status", home:"⬅ Home",
      steps:["📝 Form received","💳 Payment approved","⬇️ Download CV","🎉 Ready"],
      eta:{payment_review:"⏱️ Payment is being checked — once approved, your CV downloads here with no delay",form_received:"⏱️ Please wait a little",approved:"⬇️ Your CV is ready — download it below in Word and PDF with no delay.",delivered:"",rejected:"",need_more:""},
@@ -1810,6 +1858,7 @@ function showPay(){ clearShot(); setNav(false);
   document.querySelector(".hero").style.display = "none";
   document.getElementById("payview").style.display = "";
   window.scrollTo(0,0);
+  checkShotStatus(); // v219: show 12h block state without wasting an AI call
 }
 document.addEventListener("change", e => {
   if (e.target.id !== "shot" || !e.target.files[0]) return;
@@ -1877,7 +1926,7 @@ async function submitOrder(){
         const timer = setTimeout(() => ctl.abort(), 60000);
         const vr = await fetch(API + "/verify-shot", {method:"POST",
           headers:{"Content-Type":"application/json"}, signal:ctl.signal,
-          body: JSON.stringify({shot, amount:AMOUNT[curTier]})});
+          body: JSON.stringify({shot, amount:AMOUNT[curTier], uid:shotUid()})});
         clearTimeout(timer);
         verdict = await vr.json().catch(() => null);
       } catch(e) { verdict = null; }
@@ -1890,9 +1939,11 @@ async function submitOrder(){
       return;
     }
     if (!verdict.ok) {
-      sendingOrder=false; btn.disabled=false; btn.textContent=btnText;
-      errEl.style.color = "#ffb3b3"; errEl.textContent = ui.shotBad;
+      sendingOrder=false; btn.textContent=btnText;
       const card=document.getElementById("shot-card"); if(card)card.classList.remove("done");
+      if (verdict.blocked) { showShotBlocked(); return; } // v219: 3rd wrong / already blocked
+      btn.disabled=false;
+      errEl.style.color = "#ffb3b3"; errEl.textContent = ui.shotBad;
       return;
     }
   }
@@ -2532,7 +2583,7 @@ async function askAI(){const inp=document.getElementById("askai-in");const q=inp
 <script>
 (function(){
  if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
- var APP='https://bawar2026.github.io/easyjoob-app/?v=218&install=1';
+ var APP='https://bawar2026.github.io/easyjoob-app/?v=219&install=1';
  var L={ps:["اپ په موبایل کې انسټال کړه","له خپلې صفحې یې مستقیم خلاص کړه","انسټال کړه","لاندې Share ⬆ ووهه، بیا «Add to Home Screen» وټاکه","تڼۍ ووهه — براوزر کې به خلاص شي، هلته «انسټال کړه» ووهه","⋮ مینو کې «Install app» یا «Add to Home screen» ووهه"],fa:["اپ را در موبایل نصب کنید","مستقیم از صفحه خود باز کنید","نصب کنید","پایین Share ⬆ را بزنید، بعد «Add to Home Screen» را انتخاب کنید","دکمه را بزنید — در مرورگر باز می‌شود، آنجا «نصب کنید» را بزنید","در منوی ⋮ گزینه «Install app» یا «Add to Home screen» را بزنید"],en:["Install the app on your phone","Open it directly from your home screen","Install","Tap Share \u2b06 below, then choose Add to Home Screen","Tap the button — it opens in your browser, tap Install there","Tap \u22ee menu \u2192 Install app / Add to Home screen"]};
  var deferred=null,box=document.getElementById('ej-install'),shown=false;
  try{localStorage.removeItem('easyjoob_install_dismissed');}catch(e){}
