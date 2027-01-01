@@ -2468,15 +2468,15 @@ async function askAI(){const inp=document.getElementById("askai-in");const q=inp
 </script>
 <div id="ej-install" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;background:linear-gradient(135deg,#123a7d,#0d2148);border:1.5px solid rgba(245,140,32,.65);border-radius:20px;padding:14px;box-shadow:0 16px 44px rgba(0,0,0,.55);color:#fff;align-items:center;gap:12px">
  <img src="icon-192.png" alt="" style="width:52px;height:52px;border-radius:14px;flex:0 0 52px">
- <div style="flex:1;min-width:0"><b id="ej-install-t" style="display:block;font-size:16px"></b><small id="ej-install-s" style="opacity:.85"></small><button id="ej-install-done" style="display:block;background:none;border:0;color:#ffb03d;font-size:12.5px;font-weight:700;cursor:pointer;padding:5px 0 0;font-family:inherit;text-decoration:underline"></button></div>
+ <div style="flex:1;min-width:0"><b id="ej-install-t" style="display:block;font-size:16px"></b><small id="ej-install-s" style="opacity:.85"></small></div>
  <button id="ej-install-btn" style="background:linear-gradient(135deg,#f58c20,#ffb03d);color:#fff;border:0;border-radius:99px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer"></button>
  <button id="ej-install-x" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:4px">✕</button>
 </div>
 <script>
 (function(){
  if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
- var APP='https://bawar2026.github.io/easyjoob-app/?v=214&install=1';
- var L={ps:["اپ په موبایل کې انسټال کړه","له خپلې صفحې یې مستقیم خلاص کړه","انسټال کړه","لاندې Share ⬆ ووهه، بیا «Add to Home Screen» وټاکه","تڼۍ ووهه — براوزر کې به خلاص شي، هلته «انسټال کړه» ووهه","⋮ مینو کې «Install app» یا «Add to Home screen» ووهه","ما ډاونلوډ کړی دی"],fa:["اپ را در موبایل نصب کنید","مستقیم از صفحه خود باز کنید","نصب کنید","پایین Share ⬆ را بزنید، بعد «Add to Home Screen» را انتخاب کنید","دکمه را بزنید — در مرورگر باز می‌شود، آنجا «نصب کنید» را بزنید","در منوی ⋮ گزینه «Install app» یا «Add to Home screen» را بزنید","من دانلود کرده‌ام"],en:["Install the app on your phone","Open it directly from your home screen","Install","Tap Share \u2b06 below, then choose Add to Home Screen","Tap the button — it opens in your browser, tap Install there","Tap \u22ee menu \u2192 Install app / Add to Home screen","I already downloaded it"]};
+ var APP='https://bawar2026.github.io/easyjoob-app/?v=215&install=1';
+ var L={ps:["اپ په موبایل کې انسټال کړه","له خپلې صفحې یې مستقیم خلاص کړه","انسټال کړه","لاندې Share ⬆ ووهه، بیا «Add to Home Screen» وټاکه","تڼۍ ووهه — براوزر کې به خلاص شي، هلته «انسټال کړه» ووهه","⋮ مینو کې «Install app» یا «Add to Home screen» ووهه"],fa:["اپ را در موبایل نصب کنید","مستقیم از صفحه خود باز کنید","نصب کنید","پایین Share ⬆ را بزنید، بعد «Add to Home Screen» را انتخاب کنید","دکمه را بزنید — در مرورگر باز می‌شود، آنجا «نصب کنید» را بزنید","در منوی ⋮ گزینه «Install app» یا «Add to Home screen» را بزنید"],en:["Install the app on your phone","Open it directly from your home screen","Install","Tap Share \u2b06 below, then choose Add to Home Screen","Tap the button — it opens in your browser, tap Install there","Tap \u22ee menu \u2192 Install app / Add to Home screen"]};
  var deferred=null,box=document.getElementById('ej-install'),shown=false;
  try{localStorage.removeItem('easyjoob_install_dismissed');}catch(e){}
  function lang(){try{return (typeof curLang!=='undefined'&&L[curLang])?curLang:'ps';}catch(e){return 'ps';}}
@@ -2486,24 +2486,29 @@ async function askAI(){const inp=document.getElementById("askai-in");const q=inp
  function installed(){try{return standalone()||localStorage.getItem('easyjoob_installed')==='1'||localStorage.getItem('easyjoob_downloaded')==='1';}catch(e){return standalone();}}
  function hideInstallUI(){box.style.display='none';var b=document.getElementById('foot-install-btn');if(b)b.style.display='none';var g=document.getElementById('foot-btns');if(g)g.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';}
  if(installed())hideInstallUI();
+ var APIURL=(typeof API!=='undefined')?API:'https://easyjoob-app-api.easyjoob2026.workers.dev';
+ function myUid(){try{var u=new URLSearchParams(location.search).get('uid')||'';var t=window.Telegram&&window.Telegram.WebApp;if(!u&&t&&t.initDataUnsafe&&t.initDataUnsafe.user)u=String(t.initDataUnsafe.user.id);if(!u&&t&&t.initData){var x=new URLSearchParams(t.initData).get('user');if(x)u=String(JSON.parse(x).id);}if(!u)u=localStorage.getItem('easyjoob_uid')||'';if(/^\d{5,20}$/.test(u)){try{localStorage.setItem('easyjoob_uid',u);}catch(e){}return u;}}catch(e){}return '';}
+ function appUrl(){var u=myUid();return APP+(u?'&uid='+encodeURIComponent(u):'');}
+ function reportDownloaded(){var u=myUid();if(!u)return;try{if(localStorage.getItem('easyjoob_reported_uid')===u)return;}catch(e){}fetch(APIURL+'/downloaded',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:u})}).then(function(r){if(r.ok){try{localStorage.setItem('easyjoob_reported_uid',u);}catch(e){}}}).catch(function(){});}
+ function checkDownloaded(){if(installed())return;var u=myUid();if(!u)return;fetch(APIURL+'/downloaded?uid='+encodeURIComponent(u)).then(function(r){return r.json();}).then(function(d){if(d&&d.downloaded){try{localStorage.setItem('easyjoob_downloaded','1');}catch(e){}hideInstallUI();}}).catch(function(){});}
+ myUid();if(standalone())reportDownloaded();else checkDownloaded();
  function mobile(){var t=tgApp();if(t&&/^(android|ios)$/i.test(t.platform||''))return true;return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent));}
  function isIOS(){return /iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent));}
- function show(){if(shown||done()||installed()||!mobile())return;shown=true;var t=L[lang()];document.getElementById('ej-install-t').textContent=t[0];document.getElementById('ej-install-s').textContent=tgApp()?t[4]:t[1];document.getElementById('ej-install-btn').textContent=t[2];document.getElementById('ej-install-done').textContent=t[6];box.style.display='flex';}
+ function show(){if(shown||done()||installed()||!mobile())return;shown=true;var t=L[lang()];document.getElementById('ej-install-t').textContent=t[0];document.getElementById('ej-install-s').textContent=tgApp()?t[4]:t[1];document.getElementById('ej-install-btn').textContent=t[2];box.style.display='flex';}
  function hide(mark){if(mark==='easyjoob_install_dismissed'){try{sessionStorage.setItem(mark,'1');}catch(e){}}else if(mark){try{localStorage.setItem(mark,'1');}catch(e){}}box.style.display='none';if(mark==='easyjoob_installed'||mark==='easyjoob_downloaded')hideInstallUI();}
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show();});
- window.addEventListener('appinstalled',function(){hide('easyjoob_installed');});
+ window.addEventListener('appinstalled',function(){hide('easyjoob_installed');reportDownloaded();});
  document.getElementById('ej-install-x').onclick=function(){hide('easyjoob_install_dismissed');};
- document.getElementById('ej-install-done').onclick=function(){hide('easyjoob_downloaded');};
  document.getElementById('ej-install-btn').onclick=function(){
   var t=tgApp();
-  if(t&&t.openLink){hide('easyjoob_downloaded');try{t.openLink(APP);}catch(e){window.open(APP,'_blank');}return;}
-  if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c&&c.outcome==='accepted')hide('easyjoob_installed');else hide('easyjoob_install_dismissed');deferred=null;});return;}
+  if(t&&t.openLink){hide('easyjoob_downloaded');try{t.openLink(appUrl());}catch(e){window.open(appUrl(),'_blank');}return;}
+  if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c&&c.outcome==='accepted'){hide('easyjoob_installed');reportDownloaded();}else hide('easyjoob_install_dismissed');deferred=null;});return;}
   document.getElementById('ej-install-s').textContent=L[lang()][isIOS()?3:5];
  };
  window.ejInstallAgain=function(){
   try{sessionStorage.removeItem('easyjoob_install_dismissed');localStorage.removeItem('easyjoob_install_dismissed');}catch(e){}shown=false;
   var t=tgApp();
-  if(t&&t.openLink){try{localStorage.setItem('easyjoob_downloaded','1');}catch(e){}hideInstallUI();try{t.openLink(APP);}catch(e){window.open(APP,'_blank');}return;}
+  if(t&&t.openLink){try{localStorage.setItem('easyjoob_downloaded','1');}catch(e){}hideInstallUI();try{t.openLink(appUrl());}catch(e){window.open(appUrl(),'_blank');}return;}
   if(installed()){hideInstallUI();return;}
   show();box.scrollIntoView({behavior:'smooth',block:'end'});
  };
