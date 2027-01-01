@@ -416,9 +416,47 @@ body.ej-tg-mobile #notif-panel{top:calc(62px + var(--ej-safe-top))!important}
 #homeview{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
 /* v212 installed app: no download/install option inside the downloaded app */
 @media (display-mode:standalone){#ej-install,#foot-install-btn{display:none!important}#foot-btns{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* v213 splash: downloaded/installed app only (standalone), never Telegram/browser */
+#ej-splash{display:none;position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,#0d2a5c,#185ab4 55%,#0b1e42);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;transition:opacity .35s ease}
+#ej-splash.ej-splash-on{display:flex}
+#ej-splash.ej-splash-out{opacity:0;pointer-events:none}
+#ej-splash img{width:112px;height:112px;border-radius:50%;border:4px solid #f58c20;box-shadow:0 14px 38px rgba(245,140,32,.55);animation:ejSplashPulse 1.1s ease-in-out infinite}
+#ej-splash .ej-splash-name{margin-top:18px;font-size:15px;font-weight:900;letter-spacing:2px;color:#ffb03d}
+#ej-splash .ej-splash-text{margin-top:8px;font-size:18px;font-weight:800;color:#fff;line-height:1.8}
+#ej-splash .ej-splash-bar{margin-top:22px;width:min(220px,70vw);height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+#ej-splash .ej-splash-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#f58c20,#ffb03d);animation:ejSplashBar 1.1s ease-in-out infinite}
+@keyframes ejSplashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes ejSplashBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media (prefers-reduced-motion:reduce){#ej-splash img,#ej-splash .ej-splash-bar i{animation:none}}
 </style>
 </head>
 <body oncontextmenu="return false">
+<div id="ej-splash" aria-hidden="true"><img src="logo.jpg" alt="Easyjoob"><div class="ej-splash-name">EASYJOOB.COM</div><div class="ej-splash-text" id="ej-splash-text">اپ خلاصېږي، لږ صبر وکړئ…</div><div class="ej-splash-bar"><i></i></div></div>
+<script>
+(function(){
+ var standalone=false;
+ try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){}
+ if(!standalone)return;
+ var el=document.getElementById('ej-splash');if(!el)return;
+ var T={ps:'اپ خلاصېږي، لږ صبر وکړئ…',fa:'اپ باز می‌شود، کمی صبر کنید…',en:'Opening the app, please wait…'};
+ var lang='ps';
+ try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('easyjoob_lang')||'ps';}catch(e){}
+ if(!T[lang])lang='ps';
+ document.getElementById('ej-splash-text').textContent=T[lang];
+ el.setAttribute('dir',lang==='en'?'ltr':'rtl');
+ el.classList.add('ej-splash-on');
+ var t0=Date.now(),done=false;
+ function hide(){
+  if(done)return;done=true;
+  var wait=Math.max(0,600-(Date.now()-t0));
+  setTimeout(function(){el.classList.add('ej-splash-out');setTimeout(function(){el.classList.remove('ej-splash-on');el.classList.remove('ej-splash-out');},400);},wait);
+ }
+ if(document.readyState==='complete'||document.readyState==='interactive')hide();
+ else document.addEventListener('DOMContentLoaded',hide);
+ window.addEventListener('load',hide);
+ setTimeout(hide,4000);
+})();
+</script>
 <div id="logo-bar" title="Easyjoob" aria-label="Easyjoob" style="position:fixed;top:10px;inset-inline-start:12px;z-index:50;transition:transform .35s,opacity .35s">
   <img src="logo.jpg" style="width:44px;height:44px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.35)">
 </div>
@@ -2437,7 +2475,7 @@ async function askAI(){const inp=document.getElementById("askai-in");const q=inp
 <script>
 (function(){
  if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
- var APP='https://bawar2026.github.io/easyjoob-app/?v=212&install=1';
+ var APP='https://bawar2026.github.io/easyjoob-app/?v=213&install=1';
  var L={ps:["اپ په موبایل کې انسټال کړه","له خپلې صفحې یې مستقیم خلاص کړه","انسټال کړه","لاندې Share ⬆ ووهه، بیا «Add to Home Screen» وټاکه","تڼۍ ووهه — براوزر کې به خلاص شي، هلته «انسټال کړه» ووهه","⋮ مینو کې «Install app» یا «Add to Home screen» ووهه"],fa:["اپ را در موبایل نصب کنید","مستقیم از صفحه خود باز کنید","نصب کنید","پایین Share ⬆ را بزنید، بعد «Add to Home Screen» را انتخاب کنید","دکمه را بزنید — در مرورگر باز می‌شود، آنجا «نصب کنید» را بزنید","در منوی ⋮ گزینه «Install app» یا «Add to Home screen» را بزنید"],en:["Install the app on your phone","Open it directly from your home screen","Install","Tap Share \u2b06 below, then choose Add to Home Screen","Tap the button — it opens in your browser, tap Install there","Tap \u22ee menu \u2192 Install app / Add to Home screen"]};
  var deferred=null,box=document.getElementById('ej-install'),shown=false;
  try{localStorage.removeItem('easyjoob_install_dismissed');}catch(e){}
